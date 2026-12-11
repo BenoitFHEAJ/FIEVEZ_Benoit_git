@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bbj5md05a21xb"
+path="res://.godot/imported/tap-b.ogg-6318f6fe231a009c14817d43c11957cf.oggvorbisstr"
+
+[deps]
+
+source_file="res://basic-ui/assets/UI Pack/Sounds/tap-b.ogg"
+dest_files=["res://.godot/imported/tap-b.ogg-6318f6fe231a009c14817d43c11957cf.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

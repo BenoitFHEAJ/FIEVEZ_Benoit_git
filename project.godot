@@ -11,13 +11,21 @@ config_version=5
 [application]
 
 config/name="FIEVEZ_Benoit_project"
+run/main_scene="uid://d1cb2s0nfvtsb"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [display]
 
+window/size/viewport_width=1600
+window/size/viewport_height=900
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom="uid://ddy7x27cldfhc"
+theme/custom_font="uid://c4aosmdnuth6d"
 
 [physics]
 

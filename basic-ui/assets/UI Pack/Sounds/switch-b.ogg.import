@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ds4taxi4locs4"
+path="res://.godot/imported/switch-b.ogg-3b61eac6cfe0107df81fdd899619528c.oggvorbisstr"
+
+[deps]
+
+source_file="res://basic-ui/assets/UI Pack/Sounds/switch-b.ogg"
+dest_files=["res://.godot/imported/switch-b.ogg-3b61eac6cfe0107df81fdd899619528c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

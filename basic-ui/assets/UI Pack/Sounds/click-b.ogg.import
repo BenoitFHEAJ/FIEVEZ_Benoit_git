@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b1f6ipjwf14qa"
+path="res://.godot/imported/click-b.ogg-2bb180e6e7c26c7f7ab6988e6037a700.oggvorbisstr"
+
+[deps]
+
+source_file="res://basic-ui/assets/UI Pack/Sounds/click-b.ogg"
+dest_files=["res://.godot/imported/click-b.ogg-2bb180e6e7c26c7f7ab6988e6037a700.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
