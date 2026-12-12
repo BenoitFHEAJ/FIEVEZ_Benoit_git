@@ -21,4 +21,3 @@ func _on_quit_button_pressed() -> void:
 func _on_back_button_pressed() -> void:
 	$Panel/VBoxMenu.visible = true
 	$Panel/VBoxOptions.visible = false
-	
