@@ -1,6 +1,6 @@
 extends Control
 
-# GET SCENE READY case
+# GET SCENE READY casse
 #func _ready() -> void:
 	#$Background.visible = true
 	#$Panel/VBoxMenu.visible = true

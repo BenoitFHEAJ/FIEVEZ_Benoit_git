@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bua4jehp6ipn1" path="res://basic-ui/Logo_Discord.png" id="4_jix8l"]
 [ext_resource type="AudioStream" uid="uid://bxnhp6ai5f2k8" path="res://basic-ui/assets/Drumming Sticks.ogg" id="5_glbon"]
 [ext_resource type="Texture2D" uid="uid://03dixw0fl2om" path="res://basic-ui/assets/UI Pack/Vector/Blue/arrow_basic_w.svg" id="5_qe12f"]
+[ext_resource type="Texture2D" uid="uid://ox0scdrtklqt" path="res://basic-ui/GameName.png" id="8_3k5fx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jxjpr"]
 bg_color = Color(1, 1, 1, 0)
@@ -255,6 +256,11 @@ color = Color(0, 0, 0, 1)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Background" unique_id=643228269]
 libraries/ = SubResource("AnimationLibrary_lv4aj")
 autoplay = &"new_animation"
+
+[node name="GameName" type="Sprite2D" parent="." unique_id=2144343227]
+position = Vector2(6.1035156e-05, -275.99994)
+scale = Vector2(0.28686625, 0.28148147)
+texture = ExtResource("8_3k5fx")
 
 [connection signal="hidden" from="Panel/VBoxMenu" to="." method="_on_v_box_menu_hidden"]
 [connection signal="pressed" from="Panel/VBoxMenu/PlayButton" to="." method="_on_play_button_pressed"]
