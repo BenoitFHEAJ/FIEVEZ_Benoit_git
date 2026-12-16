@@ -20,3 +20,5 @@ Button/fonts/font = ExtResource("1_wdjoe")
 Button/styles/hover = null
 Button/styles/normal = SubResource("StyleBoxFlat_cinkj")
 Button/styles/pressed = SubResource("StyleBoxFlat_wdjoe")
+Label/colors/font_color = Color(0.40392157, 1, 0.99607843, 1)
+Label/fonts/font = ExtResource("1_wdjoe")
