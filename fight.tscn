@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://bvdj7p2cupx8p"]
 
 [ext_resource type="Theme" uid="uid://ddy7x27cldfhc" path="res://basic-ui/ButtonBlueTheme.tres" id="1_3mnov"]
-[ext_resource type="Script" uid="uid://dym37qvoid42p" path="res://player_1.gd" id="2_34m47"]
+[ext_resource type="Script" uid="uid://bltoaxx84sle4" path="res://fight.gd" id="1_562p4"]
 [ext_resource type="Texture2D" uid="uid://blii8dlgubf82" path="res://assets/UI Adventure Pack/PNG/barBack_horizontalMid.png" id="2_hchht"]
 [ext_resource type="Texture2D" uid="uid://cibkrfhaqbty4" path="res://assets/UI Adventure Pack/PNG/barGreen_horizontalMid.png" id="3_34m47"]
 [ext_resource type="Texture2D" uid="uid://c8luj65fvkh1q" path="res://assets/UI Adventure Pack/PNG/barBlue_horizontalBlue.png" id="4_562p4"]
 
+[sub_resource type="GDScript" id="GDScript_34m47"]
+script/source = "extends HBoxContainer
+"
+
 [node name="Node2D" type="Node2D" unique_id=39613130]
+script = ExtResource("1_562p4")
 
 [node name="PlayerUI" type="VBoxContainer" parent="." unique_id=1750803194]
 offset_left = 980.0
@@ -14,10 +19,39 @@ offset_top = 614.0
 offset_right = 1591.0
 offset_bottom = 698.0
 
+[node name="HBoxContainer" type="HBoxContainer" parent="PlayerUI" unique_id=457224421]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PlayerUI/HBoxContainer" unique_id=1438757793]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
+theme_override_font_sizes/font_size = 24
+text = "NAME"
+
+[node name="HSplitContainer3" type="HSplitContainer" parent="PlayerUI/HBoxContainer" unique_id=587921827]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="PlayerUI/HBoxContainer" unique_id=425871640]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
+theme_override_font_sizes/font_size = 24
+text = "HEALTH POINTS"
+
+[node name="HSplitContainer4" type="HSplitContainer" parent="PlayerUI/HBoxContainer" unique_id=61624514]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="PlayerUI/HBoxContainer" unique_id=1102646997]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
+theme_override_font_sizes/font_size = 24
+text = "MP"
+
 [node name="Player 1" type="HBoxContainer" parent="PlayerUI" unique_id=1572432714]
 layout_mode = 2
 theme = ExtResource("1_3mnov")
-script = ExtResource("2_34m47")
+script = SubResource("GDScript_34m47")
 
 [node name="PlayerName" type="Label" parent="PlayerUI/Player 1" unique_id=1643259759]
 layout_mode = 2
@@ -31,6 +65,7 @@ custom_minimum_size = Vector2(5, 0)
 layout_mode = 2
 
 [node name="Health" type="TextureProgressBar" parent="PlayerUI/Player 1" unique_id=2072661592]
+visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 offset_transform_enabled = true
@@ -42,14 +77,16 @@ texture_progress = ExtResource("3_34m47")
 [node name="HP_Text" type="Label" parent="PlayerUI/Player 1" unique_id=976909340]
 layout_mode = 2
 size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "100/100"
 
 [node name="HSplitContainer2" type="HSplitContainer" parent="PlayerUI/Player 1" unique_id=1930361425]
-custom_minimum_size = Vector2(10, 0)
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 
 [node name="Mana" type="TextureProgressBar" parent="PlayerUI/Player 1" unique_id=1472257130]
+visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 offset_transform_enabled = true
@@ -61,8 +98,80 @@ texture_progress = ExtResource("4_562p4")
 [node name="MP_Text" type="Label" parent="PlayerUI/Player 1" unique_id=1059315292]
 layout_mode = 2
 size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 1, 1, 1)
 theme_override_font_sizes/font_size = 24
 text = "100/100"
+
+[node name="EnemyUI" type="VBoxContainer" parent="." unique_id=198054838]
+offset_left = 8.0
+offset_right = 619.0
+offset_bottom = 88.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="EnemyUI" unique_id=1570654972]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="EnemyUI/HBoxContainer" unique_id=1168271857]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
+theme_override_font_sizes/font_size = 24
+text = "NAME"
+
+[node name="HSplitContainer3" type="HSplitContainer" parent="EnemyUI/HBoxContainer" unique_id=1898287379]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="EnemyUI/HBoxContainer" unique_id=489923781]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
+theme_override_font_sizes/font_size = 24
+text = "HEALTH POINTS"
+
+[node name="HSplitContainer4" type="HSplitContainer" parent="EnemyUI/HBoxContainer" unique_id=1397202920]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="EnemyUI/HBoxContainer" unique_id=244969511]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
+theme_override_font_sizes/font_size = 24
+text = "MP"
+
+[node name="Player 1" type="HBoxContainer" parent="EnemyUI" unique_id=872735134]
+layout_mode = 2
+theme = ExtResource("1_3mnov")
+
+[node name="PlayerName" type="Label" parent="EnemyUI/Player 1" unique_id=823698662]
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("1_3mnov")
+theme_override_font_sizes/font_size = 24
+text = "ENEMY 1
+"
+
+[node name="HSplitContainer" type="HSplitContainer" parent="EnemyUI/Player 1" unique_id=738243562]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+
+[node name="Health" type="TextureProgressBar" parent="EnemyUI/Player 1" unique_id=330155804]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+texture_under = ExtResource("2_hchht")
+texture_over = ExtResource("3_34m47")
+texture_progress = ExtResource("3_34m47")
+
+[node name="HP_Text" type="Label" parent="EnemyUI/Player 1" unique_id=1929336160]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "100/100"
+
+[node name="HSplitContainer2" type="HSplitContainer" parent="EnemyUI/Player 1" unique_id=234034147]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
 
 [node name="ACTIONS" type="BoxContainer" parent="." unique_id=139391409]
 offset_left = 549.0
