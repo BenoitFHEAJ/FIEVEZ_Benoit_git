@@ -4,7 +4,15 @@
 [ext_resource type="Script" uid="uid://bltoaxx84sle4" path="res://fight.gd" id="1_562p4"]
 [ext_resource type="Texture2D" uid="uid://blii8dlgubf82" path="res://assets/UI Adventure Pack/PNG/barBack_horizontalMid.png" id="2_hchht"]
 [ext_resource type="Texture2D" uid="uid://cibkrfhaqbty4" path="res://assets/UI Adventure Pack/PNG/barGreen_horizontalMid.png" id="3_34m47"]
+[ext_resource type="Texture2D" uid="uid://bh5d7eemilwge" path="res://nauris-amatnieks-forestbattlebackground.jpg" id="3_a4egk"]
 [ext_resource type="Texture2D" uid="uid://c8luj65fvkh1q" path="res://assets/UI Adventure Pack/PNG/barBlue_horizontalBlue.png" id="4_562p4"]
+[ext_resource type="Texture2D" uid="uid://q3fxdj3hkhua" path="res://RO_KnightOfAbyss29.webp" id="7_1u4tr"]
+[ext_resource type="Texture2D" uid="uid://cot61q5kv6lvb" path="res://RO_Poporing29.webp" id="9_8o1o4"]
+[ext_resource type="Texture2D" uid="uid://d2nphpug2e4ps" path="res://RO_Poring29.webp" id="10_he0cp"]
+[ext_resource type="Texture2D" uid="uid://bv63owtd42sio" path="res://pngegg.png" id="11_5morp"]
+[ext_resource type="Texture2D" uid="uid://dvev3aipu1dpe" path="res://Garnet_Til_Alexandros_XVII_character.png" id="12_i4q7v"]
+[ext_resource type="Texture2D" uid="uid://bxawea7ptv3kx" path="res://pngaaa.com-5059229.png" id="13_a4egk"]
+[ext_resource type="Texture2D" uid="uid://p5rwo07sx0gy" path="res://SteinerMirror-FFIX.PNG.webp" id="14_fwncr"]
 
 [sub_resource type="GDScript" id="GDScript_34m47"]
 script/source = "extends HBoxContainer
@@ -13,11 +21,24 @@ script/source = "extends HBoxContainer
 [node name="Node2D" type="Node2D" unique_id=39613130]
 script = ExtResource("1_562p4")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1161308365]
+position = Vector2(803, 448)
+limit_left = 0
+limit_top = 0
+limit_right = 1600
+limit_bottom = 900
+
+[node name="NaurisAmatnieksForestbattlebackground" type="Sprite2D" parent="." unique_id=1263487548]
+position = Vector2(792, 448)
+scale = Vector2(1.6981478, 1.6981484)
+texture = ExtResource("3_a4egk")
+metadata/_edit_lock_ = true
+
 [node name="PlayerUI" type="VBoxContainer" parent="." unique_id=1750803194]
 offset_left = 980.0
-offset_top = 614.0
-offset_right = 1591.0
-offset_bottom = 698.0
+offset_top = 6.0
+offset_right = 1574.0
+offset_bottom = 90.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PlayerUI" unique_id=457224421]
 layout_mode = 2
@@ -104,8 +125,9 @@ text = "100/100"
 
 [node name="EnemyUI" type="VBoxContainer" parent="." unique_id=198054838]
 offset_left = 8.0
-offset_right = 619.0
-offset_bottom = 88.0
+offset_top = 8.0
+offset_right = 520.0
+offset_bottom = 96.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="EnemyUI" unique_id=1570654972]
 layout_mode = 2
@@ -129,12 +151,6 @@ text = "HEALTH POINTS"
 [node name="HSplitContainer4" type="HSplitContainer" parent="EnemyUI/HBoxContainer" unique_id=1397202920]
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
-
-[node name="Label3" type="Label" parent="EnemyUI/HBoxContainer" unique_id=244969511]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
-theme_override_font_sizes/font_size = 24
-text = "MP"
 
 [node name="Player 1" type="HBoxContainer" parent="EnemyUI" unique_id=872735134]
 layout_mode = 2
@@ -174,35 +190,74 @@ custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 
 [node name="ACTIONS" type="BoxContainer" parent="." unique_id=139391409]
-offset_left = 549.0
-offset_top = 614.0
-offset_right = 958.0
-offset_bottom = 892.0
+top_level = true
+offset_left = 548.0
+offset_top = 8.0
+offset_right = 909.9209
+offset_bottom = 254.0
 theme_override_constants/separation = 10
 vertical = true
 
 [node name="Button" type="Button" parent="ACTIONS" unique_id=374339071]
 layout_mode = 2
 theme = ExtResource("1_3mnov")
-theme_override_font_sizes/font_size = 54
+theme_override_font_sizes/font_size = 48
 text = "Attack"
 
 [node name="Defense" type="Button" parent="ACTIONS" unique_id=267140915]
 layout_mode = 2
 theme = ExtResource("1_3mnov")
-theme_override_font_sizes/font_size = 54
+theme_override_font_sizes/font_size = 48
 text = "Defense"
 
 [node name="Magic" type="MenuButton" parent="ACTIONS" unique_id=2025679317]
 layout_mode = 2
 theme = ExtResource("1_3mnov")
-theme_override_font_sizes/font_size = 54
+theme_override_font_sizes/font_size = 48
 text = "Magic"
 flat = false
 
 [node name="Items" type="MenuButton" parent="ACTIONS" unique_id=1753414351]
 layout_mode = 2
 theme = ExtResource("1_3mnov")
-theme_override_font_sizes/font_size = 54
+theme_override_font_sizes/font_size = 48
 text = "Items"
 flat = false
+
+[node name="RoKnightOfAbyss29" type="Sprite2D" parent="." unique_id=324275938]
+position = Vector2(318, 505)
+scale = Vector2(0.35331976, 0.35331973)
+texture = ExtResource("7_1u4tr")
+flip_h = true
+
+[node name="RoPoporing29" type="Sprite2D" parent="." unique_id=662650499]
+position = Vector2(472, 789)
+scale = Vector2(0.27635783, 0.27635783)
+texture = ExtResource("9_8o1o4")
+flip_h = true
+
+[node name="RoPoring29" type="Sprite2D" parent="." unique_id=1250958404]
+position = Vector2(402.99997, 695)
+scale = Vector2(0.28674138, 0.28674138)
+texture = ExtResource("10_he0cp")
+flip_h = true
+
+[node name="Bibi" type="Sprite2D" parent="." unique_id=1068234819]
+position = Vector2(1304, 377.00003)
+scale = Vector2(0.46557376, 0.46557376)
+texture = ExtResource("11_5morp")
+
+[node name="Steiner" type="Sprite2D" parent="." unique_id=389491613]
+position = Vector2(921.7969, 392.44788)
+scale = Vector2(0.6847085, 0.68470854)
+texture = ExtResource("14_fwncr")
+
+[node name="Dagga" type="Sprite2D" parent="." unique_id=1187875726]
+position = Vector2(1125.9999, 317.00003)
+scale = Vector2(0.7344827, 0.7344829)
+texture = ExtResource("12_i4q7v")
+
+[node name="Djidane" type="Sprite2D" parent="." unique_id=522043962]
+position = Vector2(1154.8251, 586.25)
+scale = Vector2(0.4217627, 0.42176262)
+texture = ExtResource("13_a4egk")
