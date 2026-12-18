@@ -1,26 +1,32 @@
 extends Node2D
 
-var charactername: String
+var character_name: String
 var health: int
 var mana: int
-var namesarray: Array[String] = ["Djidane", "Bibi", "Steiner", "Dagga"]
-var enemylist: Array[String] = ["Blob", "Gobelin", "Dark Knight", "Ghost"]
-var healtharray: Array[int] = [100, 80, 120, 70]
-var manaarray: Array[int] = [50, 150, 30, 120]
-var weaponsarray: Array[String] = ["Dague", "Baton", "Epee", "Masse"]
-var weaponsdamagesarray: Array[int] = [6, 2, 8, 4]
+var player_name_array: Array[String] = ["Djidane", "Bibi", "Steiner", "Dagga"]
+var player_health_array: Array[int] = [100, 80, 120, 70]
+var player_mana_array: Array[int] = [50, 150, 30, 120]
+var weapons_array: Array[String] = ["Dague", "Baton", "Epee", "Masse"]
+var weapons_damages_array: Array[int] = [6, 2, 8, 4]
+var enemy_list: Array[String] = ["Blob", "Gobelin", "Dark Knight", "Ghost"]
 
 func _ready():
-	for n in range(namesarray.size()): #b : 1 pour fichier importé
-		print (namesarray[n])
-		#create player for each
+	#Initialisation de l'UI
+	for n in range(4): #b : 1 pour fichier importé
+		var dynamic_node = get_node("PlayerUI/Player %d" % (n + 1))
+		dynamic_node.visible = true
+		dynamic_node.get_node("PlayerName").text = player_name_array[n]
+		dynamic_node.get_node("HP_Text").text = str(player_health_array[n])
+		dynamic_node.get_node("MP_Text").text = str(player_mana_array[n])
+		
+		#print_debug(DynamicNode)
+	
 		#add UI elements
-	for e in range(enemylist.size()):
-		print (enemylist[e])
+	for e in range(enemy_list.size()):
+		print (enemy_list[e])
 		#create enemy for each
 		#duplicate enemy
 		#add UI elements
-	print ("Fini")
 	
 func turn():
 	#p rend la liste des joueurs et ennemis 

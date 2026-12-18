@@ -14,10 +14,6 @@
 [ext_resource type="Texture2D" uid="uid://bxawea7ptv3kx" path="res://pngaaa.com-5059229.png" id="13_a4egk"]
 [ext_resource type="Texture2D" uid="uid://p5rwo07sx0gy" path="res://SteinerMirror-FFIX.PNG.webp" id="14_fwncr"]
 
-[sub_resource type="GDScript" id="GDScript_34m47"]
-script/source = "extends HBoxContainer
-"
-
 [node name="Node2D" type="Node2D" unique_id=39613130]
 script = ExtResource("1_562p4")
 
@@ -28,10 +24,11 @@ limit_top = 0
 limit_right = 1600
 limit_bottom = 900
 
-[node name="NaurisAmatnieksForestbattlebackground" type="Sprite2D" parent="." unique_id=1263487548]
+[node name="BackgroundForest" type="Sprite2D" parent="." unique_id=1263487548]
 position = Vector2(792, 448)
 scale = Vector2(1.6981478, 1.6981484)
 texture = ExtResource("3_a4egk")
+flip_h = true
 metadata/_edit_lock_ = true
 
 [node name="PlayerUI" type="VBoxContainer" parent="." unique_id=1750803194]
@@ -40,39 +37,39 @@ offset_top = 6.0
 offset_right = 1574.0
 offset_bottom = 90.0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PlayerUI" unique_id=457224421]
+[node name="HboxPlayerTopHud" type="HBoxContainer" parent="PlayerUI" unique_id=457224421]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PlayerUI/HBoxContainer" unique_id=1438757793]
+[node name="Label" type="Label" parent="PlayerUI/HboxPlayerTopHud" unique_id=1438757793]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
 theme_override_font_sizes/font_size = 24
 text = "NAME"
 
-[node name="HSplitContainer3" type="HSplitContainer" parent="PlayerUI/HBoxContainer" unique_id=587921827]
+[node name="HSplitContainer3" type="HSplitContainer" parent="PlayerUI/HboxPlayerTopHud" unique_id=587921827]
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="PlayerUI/HBoxContainer" unique_id=425871640]
+[node name="Label2" type="Label" parent="PlayerUI/HboxPlayerTopHud" unique_id=425871640]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
 theme_override_font_sizes/font_size = 24
 text = "HEALTH POINTS"
 
-[node name="HSplitContainer4" type="HSplitContainer" parent="PlayerUI/HBoxContainer" unique_id=61624514]
+[node name="HSplitContainer4" type="HSplitContainer" parent="PlayerUI/HboxPlayerTopHud" unique_id=61624514]
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 
-[node name="Label3" type="Label" parent="PlayerUI/HBoxContainer" unique_id=1102646997]
+[node name="Label3" type="Label" parent="PlayerUI/HboxPlayerTopHud" unique_id=1102646997]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
 theme_override_font_sizes/font_size = 24
 text = "MP"
 
 [node name="Player 1" type="HBoxContainer" parent="PlayerUI" unique_id=1572432714]
+visible = false
 layout_mode = 2
 theme = ExtResource("1_3mnov")
-script = SubResource("GDScript_34m47")
 
 [node name="PlayerName" type="Label" parent="PlayerUI/Player 1" unique_id=1643259759]
 layout_mode = 2
@@ -85,7 +82,7 @@ text = "PLAYER 1 "
 custom_minimum_size = Vector2(5, 0)
 layout_mode = 2
 
-[node name="Health" type="TextureProgressBar" parent="PlayerUI/Player 1" unique_id=2072661592]
+[node name="HealthBar" type="TextureProgressBar" parent="PlayerUI/Player 1" unique_id=2072661592]
 visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -106,7 +103,7 @@ text = "100/100"
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 
-[node name="Mana" type="TextureProgressBar" parent="PlayerUI/Player 1" unique_id=1472257130]
+[node name="ManaBar" type="TextureProgressBar" parent="PlayerUI/Player 1" unique_id=1472257130]
 visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -117,6 +114,168 @@ texture_over = ExtResource("4_562p4")
 texture_progress = ExtResource("4_562p4")
 
 [node name="MP_Text" type="Label" parent="PlayerUI/Player 1" unique_id=1059315292]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "100/100"
+
+[node name="Player 2" type="HBoxContainer" parent="PlayerUI" unique_id=449055709]
+visible = false
+layout_mode = 2
+theme = ExtResource("1_3mnov")
+
+[node name="PlayerName" type="Label" parent="PlayerUI/Player 2" unique_id=713343358]
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("1_3mnov")
+theme_override_font_sizes/font_size = 24
+text = "PLAYER 2"
+
+[node name="HSplitContainer" type="HSplitContainer" parent="PlayerUI/Player 2" unique_id=678635990]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+
+[node name="HealthBar" type="TextureProgressBar" parent="PlayerUI/Player 2" unique_id=1394808509]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+texture_under = ExtResource("2_hchht")
+texture_over = ExtResource("3_34m47")
+texture_progress = ExtResource("3_34m47")
+
+[node name="HP_Text" type="Label" parent="PlayerUI/Player 2" unique_id=1485101954]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "100/100"
+
+[node name="HSplitContainer2" type="HSplitContainer" parent="PlayerUI/Player 2" unique_id=450309140]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="ManaBar" type="TextureProgressBar" parent="PlayerUI/Player 2" unique_id=1361452018]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+texture_under = ExtResource("2_hchht")
+texture_over = ExtResource("4_562p4")
+texture_progress = ExtResource("4_562p4")
+
+[node name="MP_Text" type="Label" parent="PlayerUI/Player 2" unique_id=527890153]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "100/100"
+
+[node name="Player 3" type="HBoxContainer" parent="PlayerUI" unique_id=1035328694]
+visible = false
+layout_mode = 2
+theme = ExtResource("1_3mnov")
+
+[node name="PlayerName" type="Label" parent="PlayerUI/Player 3" unique_id=484158386]
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("1_3mnov")
+theme_override_font_sizes/font_size = 24
+text = "PLAYER 3"
+
+[node name="HSplitContainer" type="HSplitContainer" parent="PlayerUI/Player 3" unique_id=1957707641]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+
+[node name="HealthBar" type="TextureProgressBar" parent="PlayerUI/Player 3" unique_id=276799798]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+texture_under = ExtResource("2_hchht")
+texture_over = ExtResource("3_34m47")
+texture_progress = ExtResource("3_34m47")
+
+[node name="HP_Text" type="Label" parent="PlayerUI/Player 3" unique_id=1437172504]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "100/100"
+
+[node name="HSplitContainer2" type="HSplitContainer" parent="PlayerUI/Player 3" unique_id=410944056]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="ManaBar" type="TextureProgressBar" parent="PlayerUI/Player 3" unique_id=747243694]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+texture_under = ExtResource("2_hchht")
+texture_over = ExtResource("4_562p4")
+texture_progress = ExtResource("4_562p4")
+
+[node name="MP_Text" type="Label" parent="PlayerUI/Player 3" unique_id=1695185417]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "100/100"
+
+[node name="Player 4" type="HBoxContainer" parent="PlayerUI" unique_id=982158985]
+visible = false
+layout_mode = 2
+theme = ExtResource("1_3mnov")
+
+[node name="PlayerName" type="Label" parent="PlayerUI/Player 4" unique_id=2061170860]
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("1_3mnov")
+theme_override_font_sizes/font_size = 24
+text = "PLAYER 4 "
+
+[node name="HSplitContainer" type="HSplitContainer" parent="PlayerUI/Player 4" unique_id=1609056379]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+
+[node name="Health" type="TextureProgressBar" parent="PlayerUI/Player 4" unique_id=49209403]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+texture_under = ExtResource("2_hchht")
+texture_over = ExtResource("3_34m47")
+texture_progress = ExtResource("3_34m47")
+
+[node name="HP_Text" type="Label" parent="PlayerUI/Player 4" unique_id=634766905]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "100/100"
+
+[node name="HSplitContainer2" type="HSplitContainer" parent="PlayerUI/Player 4" unique_id=359739080]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="Mana" type="TextureProgressBar" parent="PlayerUI/Player 4" unique_id=64245442]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+texture_under = ExtResource("2_hchht")
+texture_over = ExtResource("4_562p4")
+texture_progress = ExtResource("4_562p4")
+
+[node name="MP_Text" type="Label" parent="PlayerUI/Player 4" unique_id=1873504134]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(0, 1, 1, 1)
@@ -152,11 +311,11 @@ text = "HEALTH POINTS"
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 
-[node name="Player 1" type="HBoxContainer" parent="EnemyUI" unique_id=872735134]
+[node name="Enemy 1" type="HBoxContainer" parent="EnemyUI" unique_id=872735134]
 layout_mode = 2
 theme = ExtResource("1_3mnov")
 
-[node name="PlayerName" type="Label" parent="EnemyUI/Player 1" unique_id=823698662]
+[node name="EnemyName" type="Label" parent="EnemyUI/Enemy 1" unique_id=823698662]
 layout_mode = 2
 size_flags_vertical = 0
 theme = ExtResource("1_3mnov")
@@ -164,12 +323,11 @@ theme_override_font_sizes/font_size = 24
 text = "ENEMY 1
 "
 
-[node name="HSplitContainer" type="HSplitContainer" parent="EnemyUI/Player 1" unique_id=738243562]
+[node name="HSplitContainer" type="HSplitContainer" parent="EnemyUI/Enemy 1" unique_id=738243562]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 
-[node name="Health" type="TextureProgressBar" parent="EnemyUI/Player 1" unique_id=330155804]
-visible = false
+[node name="HealthBar" type="TextureProgressBar" parent="EnemyUI/Enemy 1" unique_id=330155804]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 offset_transform_enabled = true
@@ -178,14 +336,14 @@ texture_under = ExtResource("2_hchht")
 texture_over = ExtResource("3_34m47")
 texture_progress = ExtResource("3_34m47")
 
-[node name="HP_Text" type="Label" parent="EnemyUI/Player 1" unique_id=1929336160]
+[node name="HP_Text" type="Label" parent="EnemyUI/Enemy 1" unique_id=1929336160]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "100/100"
 
-[node name="HSplitContainer2" type="HSplitContainer" parent="EnemyUI/Player 1" unique_id=234034147]
+[node name="HSplitContainer2" type="HSplitContainer" parent="EnemyUI/Enemy 1" unique_id=234034147]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 
@@ -225,39 +383,39 @@ text = "Items"
 flat = false
 
 [node name="RoKnightOfAbyss29" type="Sprite2D" parent="." unique_id=324275938]
-position = Vector2(318, 505)
+position = Vector2(421, 334)
 scale = Vector2(0.35331976, 0.35331973)
 texture = ExtResource("7_1u4tr")
 flip_h = true
 
 [node name="RoPoporing29" type="Sprite2D" parent="." unique_id=662650499]
-position = Vector2(472, 789)
+position = Vector2(441, 548)
 scale = Vector2(0.27635783, 0.27635783)
 texture = ExtResource("9_8o1o4")
 flip_h = true
 
 [node name="RoPoring29" type="Sprite2D" parent="." unique_id=1250958404]
-position = Vector2(402.99997, 695)
+position = Vector2(250.99995, 488.99997)
 scale = Vector2(0.28674138, 0.28674138)
 texture = ExtResource("10_he0cp")
 flip_h = true
 
 [node name="Bibi" type="Sprite2D" parent="." unique_id=1068234819]
-position = Vector2(1304, 377.00003)
+position = Vector2(1212, 716)
 scale = Vector2(0.46557376, 0.46557376)
 texture = ExtResource("11_5morp")
 
 [node name="Steiner" type="Sprite2D" parent="." unique_id=389491613]
-position = Vector2(921.7969, 392.44788)
+position = Vector2(1144, 464.99997)
 scale = Vector2(0.6847085, 0.68470854)
 texture = ExtResource("14_fwncr")
 
 [node name="Dagga" type="Sprite2D" parent="." unique_id=1187875726]
-position = Vector2(1125.9999, 317.00003)
+position = Vector2(1409.9999, 591)
 scale = Vector2(0.7344827, 0.7344829)
 texture = ExtResource("12_i4q7v")
 
 [node name="Djidane" type="Sprite2D" parent="." unique_id=522043962]
-position = Vector2(1154.8251, 586.25)
+position = Vector2(980, 647)
 scale = Vector2(0.4217627, 0.42176262)
 texture = ExtResource("13_a4egk")
