@@ -14,7 +14,7 @@ var enemy_health_array: Array[int] = [10, 30, 50, 150]
 func _ready():
 	#Initialisation de l'UI Joueur
 	for n in range(4): #b : 1 pour fichier importé
-		# Récupère de facon dynamique les différents noeuds
+		# Récupère de facon dynamique les noeuds HboxContainer pour chaque joueur
 		var dynamic_node = get_node("PlayerUI/Player %d" % (n + 1))
 		#Affiche le noeud Player correspondant et défini la valeur HP et MP
 		dynamic_node.visible = true
@@ -24,19 +24,33 @@ func _ready():
 		
 	#Initialisation de l'UI des Ennemis
 	for e in range(4): #b : 1 pour fichier importé
-		# Récupère de facon dynamique les différents noeuds
+		# Récupère de facon dynamique les noeuds HboxContainer pour chaque ennemi
 		var dynamic_node = get_node("EnemyUI/Enemy %d" % (e + 1))
-		#Affiche le noeud Enemy correspondant et défini la valeur HP et MP
+		# Affiche le noeud Enemy correspondant et défini la valeur HP et MP
 		dynamic_node.visible = true
 		dynamic_node.get_node("EnemyName").text = enemy_name_array[e]
 		dynamic_node.get_node("HP_Text_Enemy").text = str(enemy_health_array [e])
 	
+	turn()
+	
 func turn():
-	#p rend la liste des joueurs et ennemis 
-	# leur donne une position aléatoire dans le tableau initiative
-	# quand fini incrémente le tour de +1 et recommence
-	pass
-
+	#remove buff def
+	
+	# Fusionne les 2 tableaux pour compter le nombre total de créatures en jeu
+	var everyone: Array[String] = enemy_name_array + player_name_array
+	print(everyone)
+	var nombre_creatures: int = everyone.size()
+	print(str(nombre_creatures))
+	var initiative: Array[String]
+	
+	# une fois sélectionne on retire du tableau pour mettre dans le tableau d'initiative
+	# quand le tableau est vide on recommence
+	for c in range(nombre_creatures):
+		var chosen_name: String = everyone[randi() % everyone.size()]
+		initiative.append(chosen_name)
+		everyone.erase(chosen_name)
+	print(initiative)
+	
 func atk():
 	#read weapon dmg
 	#DMG arme contre target
