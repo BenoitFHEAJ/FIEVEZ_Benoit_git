@@ -31,8 +31,9 @@ func _ready():
 		dynamic_node.get_node("EnemyName").text = enemy_name_array[e]
 		dynamic_node.get_node("HP_Text_Enemy").text = str(enemy_health_array [e])
 	
-	turn()
+ajout classe pour creature	
 	
+	turn()
 func turn():
 	#remove buff def
 	
@@ -50,6 +51,9 @@ func turn():
 		initiative.append(chosen_name)
 		everyone.erase(chosen_name)
 	print(initiative)
+	
+	for t in range(nombre_creatures)
+		initiative
 	
 func atk():
 	#read weapon dmg
