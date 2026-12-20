@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://p5rwo07sx0gy"
-path="res://.godot/imported/SteinerMirror-FFIX.PNG.webp-0f81188cf52fbdaad29c5fffcdeaf96d.ctex"
+uid="uid://q3fxdj3hkhua"
+path="res://.godot/imported/RO_KnightOfAbyss29.webp-3073da6ea50c215c554ff355d404e1dd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://SteinerMirror-FFIX.PNG.webp"
-dest_files=["res://.godot/imported/SteinerMirror-FFIX.PNG.webp-0f81188cf52fbdaad29c5fffcdeaf96d.ctex"]
+source_file="res://assets/PNG/RO_KnightOfAbyss29.webp"
+dest_files=["res://.godot/imported/RO_KnightOfAbyss29.webp-3073da6ea50c215c554ff355d404e1dd.ctex"]
 
 [params]
 

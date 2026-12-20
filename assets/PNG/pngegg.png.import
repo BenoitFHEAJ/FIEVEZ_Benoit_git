@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://q3fxdj3hkhua"
-path="res://.godot/imported/RO_KnightOfAbyss29.webp-9e8bc14e10dabefb7d9fdb9d89e9af50.ctex"
+uid="uid://bv63owtd42sio"
+path="res://.godot/imported/pngegg.png-5fd09ba8521d355156ce3a21f565adbb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://RO_KnightOfAbyss29.webp"
-dest_files=["res://.godot/imported/RO_KnightOfAbyss29.webp-9e8bc14e10dabefb7d9fdb9d89e9af50.ctex"]
+source_file="res://assets/PNG/pngegg.png"
+dest_files=["res://.godot/imported/pngegg.png-5fd09ba8521d355156ce3a21f565adbb.ctex"]
 
 [params]
 

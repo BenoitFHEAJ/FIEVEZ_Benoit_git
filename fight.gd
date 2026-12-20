@@ -31,7 +31,8 @@ func _ready():
 		dynamic_node.get_node("EnemyName").text = enemy_name_array[e]
 		dynamic_node.get_node("HP_Text_Enemy").text = str(enemy_health_array [e])
 	
-ajout classe pour creature	
+#ajout classe pour creature	
+#random weigthed pour décision monstre
 	
 	turn()
 func turn():
@@ -39,10 +40,10 @@ func turn():
 	
 	# Fusionne les 2 tableaux pour compter le nombre total de créatures en jeu
 	var everyone: Array[String] = enemy_name_array + player_name_array
-	print(everyone)
 	var nombre_creatures: int = everyone.size()
-	print(str(nombre_creatures))
 	var initiative: Array[String]
+	print(everyone)
+	print(str(nombre_creatures))
 	
 	# une fois sélectionne on retire du tableau pour mettre dans le tableau d'initiative
 	# quand le tableau est vide on recommence
@@ -52,8 +53,8 @@ func turn():
 		everyone.erase(chosen_name)
 	print(initiative)
 	
-	for t in range(nombre_creatures)
-		initiative
+	for t in range(nombre_creatures):
+		# Check si le nom appartient a player ou enemy
 	
 func atk():
 	#read weapon dmg

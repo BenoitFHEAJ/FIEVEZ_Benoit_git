@@ -4,16 +4,20 @@
 [ext_resource type="Script" uid="uid://bltoaxx84sle4" path="res://fight.gd" id="1_562p4"]
 [ext_resource type="Texture2D" uid="uid://blii8dlgubf82" path="res://assets/UI Adventure Pack/PNG/barBack_horizontalMid.png" id="2_hchht"]
 [ext_resource type="Texture2D" uid="uid://cibkrfhaqbty4" path="res://assets/UI Adventure Pack/PNG/barGreen_horizontalMid.png" id="3_34m47"]
-[ext_resource type="Texture2D" uid="uid://bh5d7eemilwge" path="res://nauris-amatnieks-forestbattlebackground.jpg" id="3_a4egk"]
+[ext_resource type="Texture2D" uid="uid://bh5d7eemilwge" path="res://assets/PNG/nauris-amatnieks-forestbattlebackground.jpg" id="3_a4egk"]
 [ext_resource type="Texture2D" uid="uid://c8luj65fvkh1q" path="res://assets/UI Adventure Pack/PNG/barBlue_horizontalBlue.png" id="4_562p4"]
-[ext_resource type="Texture2D" uid="uid://q3fxdj3hkhua" path="res://RO_KnightOfAbyss29.webp" id="7_1u4tr"]
-[ext_resource type="Texture2D" uid="uid://b2q10dvtbsm88" path="res://RO_Goblin229.webp" id="8_a4egk"]
-[ext_resource type="Texture2D" uid="uid://d3b1ldwpue7jd" path="res://RO_Whisper29.webp" id="9_8o1o4"]
-[ext_resource type="Texture2D" uid="uid://d2nphpug2e4ps" path="res://RO_Poring29.webp" id="10_he0cp"]
-[ext_resource type="Texture2D" uid="uid://bv63owtd42sio" path="res://pngegg.png" id="11_5morp"]
-[ext_resource type="Texture2D" uid="uid://dvev3aipu1dpe" path="res://Garnet_Til_Alexandros_XVII_character.png" id="12_i4q7v"]
-[ext_resource type="Texture2D" uid="uid://bxawea7ptv3kx" path="res://pngaaa.com-5059229.png" id="13_a4egk"]
-[ext_resource type="Texture2D" uid="uid://p5rwo07sx0gy" path="res://SteinerMirror-FFIX.PNG.webp" id="14_fwncr"]
+[ext_resource type="Texture2D" uid="uid://q3fxdj3hkhua" path="res://assets/PNG/RO_KnightOfAbyss29.webp" id="7_1u4tr"]
+[ext_resource type="Texture2D" uid="uid://b2q10dvtbsm88" path="res://assets/PNG/RO_Goblin229.webp" id="8_a4egk"]
+[ext_resource type="Texture2D" uid="uid://d3b1ldwpue7jd" path="res://assets/PNG/RO_Whisper29.webp" id="9_8o1o4"]
+[ext_resource type="Texture2D" uid="uid://d2nphpug2e4ps" path="res://assets/PNG/RO_Poring29.webp" id="10_he0cp"]
+[ext_resource type="Texture2D" uid="uid://bv63owtd42sio" path="res://assets/PNG/pngegg.png" id="11_5morp"]
+[ext_resource type="Texture2D" uid="uid://dvev3aipu1dpe" path="res://assets/PNG/Garnet_Til_Alexandros_XVII_character.png" id="12_i4q7v"]
+[ext_resource type="Script" uid="uid://bk148dp3ce803" path="res://bibi.gd" id="12_xgr32"]
+[ext_resource type="Texture2D" uid="uid://bxawea7ptv3kx" path="res://assets/PNG/pngaaa.com-5059229.png" id="13_a4egk"]
+[ext_resource type="Texture2D" uid="uid://p5rwo07sx0gy" path="res://assets/PNG/SteinerMirror-FFIX.PNG.webp" id="14_fwncr"]
+[ext_resource type="Script" uid="uid://dqdigffcl2fg2" path="res://steiner.gd" id="14_wcprl"]
+[ext_resource type="Script" uid="uid://shtiyge2cuym" path="res://dagga.gd" id="16_fwncr"]
+[ext_resource type="Script" uid="uid://cpxtp0sc5dv5w" path="res://djidane.gd" id="18_xpai3"]
 
 [node name="Node2D" type="Node2D" unique_id=39613130]
 script = ExtResource("1_562p4")
@@ -558,18 +562,22 @@ flip_h = true
 position = Vector2(1212, 716)
 scale = Vector2(0.46557376, 0.46557376)
 texture = ExtResource("11_5morp")
+script = ExtResource("12_xgr32")
 
 [node name="Steiner" type="Sprite2D" parent="." unique_id=389491613]
 position = Vector2(1144, 464.99997)
 scale = Vector2(0.6847085, 0.68470854)
 texture = ExtResource("14_fwncr")
+script = ExtResource("14_wcprl")
 
 [node name="Dagga" type="Sprite2D" parent="." unique_id=1187875726]
 position = Vector2(1409.9999, 591)
 scale = Vector2(0.7344827, 0.7344829)
 texture = ExtResource("12_i4q7v")
+script = ExtResource("16_fwncr")
 
 [node name="Djidane" type="Sprite2D" parent="." unique_id=522043962]
 position = Vector2(980, 647)
 scale = Vector2(0.4217627, 0.42176262)
 texture = ExtResource("13_a4egk")
+script = ExtResource("18_xpai3")
