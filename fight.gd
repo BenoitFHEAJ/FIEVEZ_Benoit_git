@@ -1,38 +1,65 @@
 extends Node2D
 
-var character_name: String
-var health: int
-var mana: int
-var player_name_array: Array[String] = ["Djidane", "Bibi", "Steiner", "Dagga"]
-var player_health_array: Array[int] = [100, 80, 120, 70]
-var player_mana_array: Array[int] = [50, 150, 30, 120]
+var hero_name_array: Array[String] = ["Djidane", "Bibi", "Steiner", "Dagga"]
+var hero_health_array: Array[int] = [100, 80, 120, 70]
+var hero_mana_array: Array[int] = [50, 150, 30, 120]
 var weapons_array: Array[String] = ["Dague", "Baton", "Epee", "Masse"]
 var weapons_damages_array: Array[int] = [6, 2, 8, 4]
+var fixed_damages_array: Array[int] = [5, 10, 15, 25]
 var enemy_name_array: Array[String] = ["Blob", "Gobelin", "Ghost", "Dark Knight"]
 var enemy_health_array: Array[int] = [10, 30, 50, 150]
+var enemy_mana_array: Array[int] = [0, 0, 0, 0]
+var heroes: Array[Character]
+var enemies: Array[Character]
 
 func _ready():
 	
-	#Initialisation de l'UI Joueur
+	# Initialisation des joueurs par la function init de class Character
+	for h in hero_name_array.size():
+		var name: String = hero_name_array.get(h)
+		var max_health: int = hero_health_array.get(h)
+		var max_mana: int  = hero_mana_array.get(h)
+		var hero := Character.new(true, name, max_health, max_mana)
+		heroes.append(hero)
+	
+	# Initialisation des ennemis par la function init de class Character
+	for e in enemy_name_array.size():
+		var name: String = enemy_name_array.get(e)
+		var max_health: int = enemy_health_array.get(e)
+		var max_mana: int  = enemy_mana_array.get(e)
+		var enemy := Character.new(false, name, max_health, max_mana)
+		enemies.append(enemy)
+	
+	# Equipements des armes (Je sépare du init pour avoir une seul fonction qui mets l'arme à jour
+	for w in heroes.size():
+		var weapon_name = weapons_array.get(w)
+		var weapon_damage = weapons_damages_array.get(w)
+		heroes.get(w).equip_weapon(weapon_name, weapon_damage)
+		
+	for w in enemies.size():
+		var weapon_name = "Rien"
+		var weapon_damage = fixed_damages_array.get(w)
+		enemies.get(w).equip_weapon(weapon_name, weapon_damage)
+	
+	# Initialisation de l'UI des Heros
 	for n in range(4): #b : 1 pour fichier importé
 		# Récupère de facon dynamique les noeuds HboxContainer pour chaque joueur
 		var dynamic_node = get_node("PlayerUI/Player %d" % (n + 1))
 		#Affiche le noeud Player correspondant et défini la valeur HP et MP
 		dynamic_node.visible = true
-		dynamic_node.get_node("PlayerName").text = player_name_array[n]
-		dynamic_node.get_node("HP_Text").text = str(player_health_array[n]) + "/" + str(player_health_array[n])
-		dynamic_node.get_node("MP_Text").text = str(player_mana_array[n]) + "/" + str(player_mana_array[n])
+		dynamic_node.get_node("PlayerName").text = hero_name_array.get(n)
+		dynamic_node.get_node("HP_Text").text = str(hero_health_array.get(n)) + "/" + str(hero_health_array.get(n))
+		dynamic_node.get_node("MP_Text").text = str(hero_mana_array.get(n)) + "/" + str(hero_mana_array.get(n))
 		
-	#Initialisation de l'UI des Ennemis
+	# Initialisation de l'UI des Ennemis
 	for e in range(4): #b : 1 pour fichier importé
 		# Récupère de facon dynamique les noeuds HboxContainer pour chaque ennemi
 		var dynamic_node = get_node("EnemyUI/Enemy %d" % (e + 1))
 		# Affiche le noeud Enemy correspondant et défini la valeur HP et MP
 		dynamic_node.visible = true
-		dynamic_node.get_node("EnemyName").text = enemy_name_array[e]
-		dynamic_node.get_node("HP_Text_Enemy").text = str(enemy_health_array [e])
-	
-#ajout classe pour creature	
+		dynamic_node.get_node("EnemyName").text = enemy_name_array.get(e)
+		dynamic_node.get_node("HP_Text_Enemy").text = str(enemy_health_array.get(e))
+		
 #random weigthed pour décision monstre
 	
 	turn()
@@ -47,7 +74,7 @@ func turn():
 	#remove buff def
 	
 	# Fusionne les 2 tableaux pour compter le nombre total de créatures en jeu
-	var everyone: Array[String] = enemy_name_array + player_name_array
+	var everyone: Array[String] = enemy_name_array + hero_name_array
 	var nombre_creatures: int = everyone.size()
 	var initiative: Array[String]
 	print(everyone)
