@@ -12,6 +12,7 @@ var enemy_name_array: Array[String] = ["Blob", "Gobelin", "Ghost", "Dark Knight"
 var enemy_health_array: Array[int] = [10, 30, 50, 150]
 
 func _ready():
+	
 	#Initialisation de l'UI Joueur
 	for n in range(4): #b : 1 pour fichier importé
 		# Récupère de facon dynamique les noeuds HboxContainer pour chaque joueur
@@ -35,6 +36,13 @@ func _ready():
 #random weigthed pour décision monstre
 	
 	turn()
+
+func _process(delta: float) -> void:
+	# Quand c'est à notre tour
+	#is_action_pressed
+	#gauche droite bas haut
+	pass
+
 func turn():
 	#remove buff def
 	
@@ -53,7 +61,7 @@ func turn():
 		everyone.erase(chosen_name)
 	print(initiative)
 	
-	for t in range(nombre_creatures):
+	#for t in range(nombre_creatures):
 		# Check si le nom appartient a player ou enemy
 	
 func atk():

@@ -2,6 +2,9 @@ class_name Character
 extends RefCounted
 
 var isplayer: bool
+@export isplayer
+var isdead: bool
+@export isdead
 var name: String
 var hp: int
 var max_hp: int
@@ -18,19 +21,10 @@ func _ready():
 	
 func healthchange():
 	# DMG
-	received_damage = 1
-	hp = 10
-	hp received_damage = hp
 	# if 0 or less => dead
-	hp <= 0
-	dead
-	hp.received_healing = hp
-	#check ne pas dépasser max health
+	# Check ne pas dépasser max health
 
 func manachange():
-	received_damage = 1
 	#Regen Mana chaque tour ?
-	mp.received_damage = mp
-	mp.received_healing = mp
 
 func dead()

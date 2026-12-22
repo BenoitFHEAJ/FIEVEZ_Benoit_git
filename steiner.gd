@@ -1,12 +1,12 @@
 extends Sprite2D
 
-func MagiLame
-feu
-glace
-foudre
-
-func Escrime
-taillade
+#func MagiLame
+#feu
+#glace
+#foudre
+#
+#func Escrime
+#taillade
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

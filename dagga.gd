@@ -1,9 +1,9 @@
 extends Sprite2D
 
-func magie_blanche
-soin
-dispell
-gros soin
+#func magie_blanche
+#soin
+#dispell
+#gros soin
 
 
 # Called when the node enters the scene tree for the first time.

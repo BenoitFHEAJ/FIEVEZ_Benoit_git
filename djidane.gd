@@ -1,8 +1,8 @@
 extends Sprite2D
 
-func Thief_Skill
-Vol
-Vitesse
+#func Thief_Skill
+#Vol
+#Vitesse
 
 
 # Called when the node enters the scene tree for the first time.

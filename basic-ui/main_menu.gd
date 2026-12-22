@@ -1,7 +1,8 @@
 extends Control
 
-# GET SCENE READY casse
-#func _ready() -> void:
+# Affichage des noeuds par défaut
+# Code commenté car les boutons ne réagissent plus après l'appel de ready
+#func _ready():
 	#$Background.visible = true
 	#$Panel/VBoxMenu.visible = true
 	#$Panel/VBoxOptions.visible = false

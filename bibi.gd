@@ -1,9 +1,9 @@
 extends Sprite2D
 
-func magie_noir
-feu
-glace
-foudre
+#func magie_noir
+#feu
+#glace
+#foudre
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
