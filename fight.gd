@@ -17,17 +17,17 @@ func _ready():
 	# Initialisation des joueurs par la function init de class Character
 	for h in hero_name_array.size():
 		var name: String = hero_name_array.get(h)
-		var max_health: int = hero_health_array.get(h)
-		var max_mana: int  = hero_mana_array.get(h)
-		var hero := Character.new(true, name, max_health, max_mana)
+		var max_hp: int = hero_health_array.get(h)
+		var max_mp: int  = hero_mana_array.get(h)
+		var hero := Character.new(true, name, max_hp, max_mp)
 		heroes.append(hero)
 	
 	# Initialisation des ennemis par la function init de class Character
 	for e in enemy_name_array.size():
 		var name: String = enemy_name_array.get(e)
-		var max_health: int = enemy_health_array.get(e)
-		var max_mana: int  = enemy_mana_array.get(e)
-		var enemy := Character.new(false, name, max_health, max_mana)
+		var max_hp: int = enemy_health_array.get(e)
+		var max_mp: int  = enemy_mana_array.get(e)
+		var enemy := Character.new(false, name, max_hp, max_mp)
 		enemies.append(enemy)
 	
 	# Equipements des armes (Je sépare du init pour avoir une seul fonction qui mets l'arme à jour
@@ -61,7 +61,8 @@ func _ready():
 		dynamic_node.get_node("HP_Text_Enemy").text = str(enemy_health_array.get(e))
 		
 #random weigthed pour décision monstre
-	
+	for w in heroes.size():
+		heroes.get(w).get_status()
 	turn()
 
 func _process(delta: float) -> void:
@@ -72,6 +73,9 @@ func _process(delta: float) -> void:
 
 func turn():
 	#remove buff def
+	
+	var heroes: Array[Character]
+	var enemies: Array[Character]
 	
 	# Fusionne les 2 tableaux pour compter le nombre total de créatures en jeu
 	var everyone: Array[String] = enemy_name_array + hero_name_array
