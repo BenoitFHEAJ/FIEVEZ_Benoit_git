@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bh5d7eemilwge"
-path="res://.godot/imported/nauris-amatnieks-forestbattlebackground.jpg-78f039c3b4d40f7d220b2ee9f7ca0baf.ctex"
+uid="uid://bxawea7ptv3kx"
+path="res://.godot/imported/pngaaa.com-5059229.png-0dcb77eb87bd03214022e208e0ce317c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/PNG/nauris-amatnieks-forestbattlebackground.jpg"
-dest_files=["res://.godot/imported/nauris-amatnieks-forestbattlebackground.jpg-78f039c3b4d40f7d220b2ee9f7ca0baf.ctex"]
+source_file="res://assets/Sprites/pngaaa.com-5059229.png"
+dest_files=["res://.godot/imported/pngaaa.com-5059229.png-0dcb77eb87bd03214022e208e0ce317c.ctex"]
 
 [params]
 

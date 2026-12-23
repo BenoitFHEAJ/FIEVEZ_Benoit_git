@@ -5,7 +5,8 @@ var hero_health_array: Array[int] = [100, 80, 120, 70]
 var hero_mana_array: Array[int] = [50, 150, 30, 120]
 var weapons_array: Array[String] = ["Dague", "Baton", "Epee", "Masse"]
 var weapons_damages_array: Array[int] = [6, 2, 8, 4]
-var fixed_damages_array: Array[int] = [5, 10, 15, 25]
+#var fixed_damages_array: Array[int] = [5, 10, 15, 25]
+var fixed_damages_array: Array[int] = [100, 100,100, 100]
 var enemy_name_array: Array[String] = ["Blob", "Gobelin", "Ghost", "Dark Knight"]
 var enemy_health_array: Array[int] = [10, 30, 50, 150]
 var enemy_mana_array: Array[int] = [0, 0, 0, 0]
@@ -30,26 +31,28 @@ func _ready():
 		var enemy := Character.new(false, name, max_hp, max_mp)
 		enemies.append(enemy)
 	
-	# Equipements des armes (Je sépare du init pour avoir une seul fonction qui mets l'arme à jour
+	# Equipements des armes 
+	# Je sépare du init pour avoir une seul fonction qui mets l'arme à jour
 	for w in heroes.size():
 		var weapon_name = weapons_array.get(w)
 		var weapon_damage = weapons_damages_array.get(w)
 		heroes.get(w).equip_weapon(weapon_name, weapon_damage)
-		
+	
+	# Assignation des dégats pour les ennemies
 	for w in enemies.size():
 		var weapon_name = "Rien"
 		var weapon_damage = fixed_damages_array.get(w)
 		enemies.get(w).equip_weapon(weapon_name, weapon_damage)
 	
 	# Initialisation de l'UI des Heros
-	for n in range(4): #b : 1 pour fichier importé
+	for h in range(4): #b : 1 pour fichier importé
 		# Récupère de facon dynamique les noeuds HboxContainer pour chaque joueur
-		var dynamic_node = get_node("PlayerUI/Player %d" % (n + 1))
+		var dynamic_node = get_node("PlayerUI/Player %d" % (h + 1))
 		#Affiche le noeud Player correspondant et défini la valeur HP et MP
 		dynamic_node.visible = true
-		dynamic_node.get_node("PlayerName").text = hero_name_array.get(n)
-		dynamic_node.get_node("HP_Text").text = str(hero_health_array.get(n)) + "/" + str(hero_health_array.get(n))
-		dynamic_node.get_node("MP_Text").text = str(hero_mana_array.get(n)) + "/" + str(hero_mana_array.get(n))
+		dynamic_node.get_node("PlayerName").text = hero_name_array.get(h)
+		dynamic_node.get_node("HP_Text").text = str(hero_health_array.get(h)) + "/" + str(hero_health_array.get(h))
+		dynamic_node.get_node("MP_Text").text = str(hero_mana_array.get(h)) + "/" + str(hero_mana_array.get(h))
 		
 	# Initialisation de l'UI des Ennemis
 	for e in range(4): #b : 1 pour fichier importé
@@ -59,48 +62,79 @@ func _ready():
 		dynamic_node.visible = true
 		dynamic_node.get_node("EnemyName").text = enemy_name_array.get(e)
 		dynamic_node.get_node("HP_Text_Enemy").text = str(enemy_health_array.get(e))
-		
-#random weigthed pour décision monstre
+	
+	# Check des stats des héros
+	print("\n")
 	for w in heroes.size():
 		heroes.get(w).get_status()
+	
+	# Appel de la fonction "turn" 
 	turn()
 
-func _process(delta: float) -> void:
-	# Quand c'est à notre tour
-	#is_action_pressed
-	#gauche droite bas haut
-	pass
-
 func turn():
-	#remove buff def
-	
-	var heroes: Array[Character]
-	var enemies: Array[Character]
+	# Remove buff def
+	# Random weigthed pour décision monstre
 	
 	# Fusionne les 2 tableaux pour compter le nombre total de créatures en jeu
-	var everyone: Array[String] = enemy_name_array + hero_name_array
+	# Je garde ces variables ici pour moduler en fonction des morts ou nombres de character
+	var everyone: Array[Character] = heroes + enemies
 	var nombre_creatures: int = everyone.size()
-	var initiative: Array[String]
-	print(everyone)
-	print(str(nombre_creatures))
+	var initiative: Array[Character]
 	
-	# une fois sélectionne on retire du tableau pour mettre dans le tableau d'initiative
-	# quand le tableau est vide on recommence
+	# On choisit un Character aléatoire dans la tableau fusionné
+	# On le retire du tableau 'everyone' pour ne plus resélectionner le meme
+	# On ajoute l'élement retirer au second tableau 'initiative'
+	# Quand initiative est vide on recommence un nouveau tour
+	print ("\nOrdre d'initiative : ")
 	for c in range(nombre_creatures):
-		var chosen_name: String = everyone[randi() % everyone.size()]
+		var chosen_name: Character = everyone[randi() % everyone.size()]
 		initiative.append(chosen_name)
 		everyone.erase(chosen_name)
-	print(initiative)
+		print(c + 1,") ", initiative[c].name)
 	
-	#for t in range(nombre_creatures):
-		# Check si le nom appartient a player ou enemy
+	# Annonce le premier tour
+	print ("\nLe tour commence : ")
+	for i in range(nombre_creatures):
+		# Ajout de variable "active_character" pour simplifier la lecture du code
+		var active_character: Character = initiative[i]	
+		print("C'est au tour de ", active_character.name, "")
+		
+		# Si le booléen de la variable membre isplayer est vrai on affiche les actions possible
+		if active_character.isplayer == true:
+			$ACTIONS.visible = true
+			$ACTIONS/HeroTurn.playing
+		# Sinon l'ennemi attaque et choisi aléatoirement son action
+		else:
+			$ACTIONS.visible = false
+			$ACTIONS/EnemiesTurn.playing
+			var rng = RandomNumberGenerator.new()
+			# Possibilité d'actions
+			var actions_array = [atk(active_character), def(active_character)]
+			# Poids/Chance de faire les actions en question
+			var weights = PackedFloat32Array([1, 0.25])
+			# Plus de chance d'attaquer que se défendre
+			print(actions_array[rng.rand_weighted(weights)])
+			actions_array[rng.rand_weighted(weights)]
+			
+func atk(p_character: Character):
+	var attacker = p_character
 	
-func atk():
-	#read weapon dmg
-	#DMG arme contre target
-	pass
+	if attacker.isplayer == true:
+		enemies
+	else:
+		var target_array = heroes
+		var target = target_array[randi() % target_array.size()]
+		print(
+		attacker.name, " attaque ", target.name, " ! ",
+		attacker.name, " inflige ", attacker.weapon_damage, " dégâts...")
+		var dmg_done:int = attacker.weapon_damage
+		# Appel de la fonction de 
+		target.healthchange(dmg_done)
+		# To Do Appliquer une priorité d'attaque en fonction des PV
+		# var weights = PackedFloat32Array([1, 0.25]) 
 	
-func def():
+func def(p_character: Character):
+	print(p_character, "Se défend")
 	#If attacked before next turn
 	#DMG reduced
 	pass
@@ -120,3 +154,7 @@ func win():
 	#award items
 	pass
 	
+
+
+func _on_attack_pressed() -> void:
+	pass # Replace with function body.

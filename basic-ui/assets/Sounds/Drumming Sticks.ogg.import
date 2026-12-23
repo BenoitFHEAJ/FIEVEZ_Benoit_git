@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bxnhp6ai5f2k8"
+path="res://.godot/imported/Drumming Sticks.ogg-2d263568c5c2a68d95b601ab1320301e.oggvorbisstr"
+
+[deps]
+
+source_file="res://basic-ui/assets/Sounds/Drumming Sticks.ogg"
+dest_files=["res://.godot/imported/Drumming Sticks.ogg-2d263568c5c2a68d95b601ab1320301e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

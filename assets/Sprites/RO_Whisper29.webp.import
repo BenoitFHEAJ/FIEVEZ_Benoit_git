@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvev3aipu1dpe"
-path="res://.godot/imported/Garnet_Til_Alexandros_XVII_character.png-38b3e871d2fb048a48a84b1a2d0eba36.ctex"
+uid="uid://d3b1ldwpue7jd"
+path="res://.godot/imported/RO_Whisper29.webp-e2caba6f7c3c9ac12d08e4b459acb836.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/PNG/Garnet_Til_Alexandros_XVII_character.png"
-dest_files=["res://.godot/imported/Garnet_Til_Alexandros_XVII_character.png-38b3e871d2fb048a48a84b1a2d0eba36.ctex"]
+source_file="res://assets/Sprites/RO_Whisper29.webp"
+dest_files=["res://.godot/imported/RO_Whisper29.webp-e2caba6f7c3c9ac12d08e4b459acb836.ctex"]
 
 [params]
 

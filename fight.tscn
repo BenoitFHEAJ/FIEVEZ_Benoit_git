@@ -4,20 +4,22 @@
 [ext_resource type="Script" uid="uid://bltoaxx84sle4" path="res://fight.gd" id="1_562p4"]
 [ext_resource type="Texture2D" uid="uid://blii8dlgubf82" path="res://assets/UI Adventure Pack/PNG/barBack_horizontalMid.png" id="2_hchht"]
 [ext_resource type="Texture2D" uid="uid://cibkrfhaqbty4" path="res://assets/UI Adventure Pack/PNG/barGreen_horizontalMid.png" id="3_34m47"]
-[ext_resource type="Texture2D" uid="uid://bh5d7eemilwge" path="res://assets/PNG/nauris-amatnieks-forestbattlebackground.jpg" id="3_a4egk"]
+[ext_resource type="Texture2D" uid="uid://bh5d7eemilwge" path="res://assets/Sprites/nauris-amatnieks-forestbattlebackground.jpg" id="3_a4egk"]
 [ext_resource type="Texture2D" uid="uid://c8luj65fvkh1q" path="res://assets/UI Adventure Pack/PNG/barBlue_horizontalBlue.png" id="4_562p4"]
-[ext_resource type="Texture2D" uid="uid://q3fxdj3hkhua" path="res://assets/PNG/RO_KnightOfAbyss29.webp" id="7_1u4tr"]
-[ext_resource type="Texture2D" uid="uid://b2q10dvtbsm88" path="res://assets/PNG/RO_Goblin229.webp" id="8_a4egk"]
-[ext_resource type="Texture2D" uid="uid://d3b1ldwpue7jd" path="res://assets/PNG/RO_Whisper29.webp" id="9_8o1o4"]
-[ext_resource type="Texture2D" uid="uid://d2nphpug2e4ps" path="res://assets/PNG/RO_Poring29.webp" id="10_he0cp"]
-[ext_resource type="Texture2D" uid="uid://bv63owtd42sio" path="res://assets/PNG/pngegg.png" id="11_5morp"]
-[ext_resource type="Texture2D" uid="uid://dvev3aipu1dpe" path="res://assets/PNG/Garnet_Til_Alexandros_XVII_character.png" id="12_i4q7v"]
+[ext_resource type="Texture2D" uid="uid://q3fxdj3hkhua" path="res://assets/Sprites/RO_KnightOfAbyss29.webp" id="7_1u4tr"]
+[ext_resource type="AudioStream" uid="uid://5r5kiepbk2oj" path="res://basic-ui/assets/Sounds/impactPlate_medium_000.ogg" id="7_fwncr"]
+[ext_resource type="Texture2D" uid="uid://b2q10dvtbsm88" path="res://assets/Sprites/RO_Goblin229.webp" id="8_a4egk"]
+[ext_resource type="Texture2D" uid="uid://d3b1ldwpue7jd" path="res://assets/Sprites/RO_Whisper29.webp" id="9_8o1o4"]
+[ext_resource type="Texture2D" uid="uid://d2nphpug2e4ps" path="res://assets/Sprites/RO_Poring29.webp" id="10_he0cp"]
+[ext_resource type="Texture2D" uid="uid://bv63owtd42sio" path="res://assets/Sprites/pngegg.png" id="11_5morp"]
+[ext_resource type="Texture2D" uid="uid://dvev3aipu1dpe" path="res://assets/Sprites/Garnet_Til_Alexandros_XVII_character.png" id="12_i4q7v"]
 [ext_resource type="Script" uid="uid://bk148dp3ce803" path="res://bibi.gd" id="12_xgr32"]
-[ext_resource type="Texture2D" uid="uid://bxawea7ptv3kx" path="res://assets/PNG/pngaaa.com-5059229.png" id="13_a4egk"]
-[ext_resource type="Texture2D" uid="uid://p5rwo07sx0gy" path="res://assets/PNG/SteinerMirror-FFIX.PNG.webp" id="14_fwncr"]
+[ext_resource type="Texture2D" uid="uid://bxawea7ptv3kx" path="res://assets/Sprites/pngaaa.com-5059229.png" id="13_a4egk"]
+[ext_resource type="Texture2D" uid="uid://p5rwo07sx0gy" path="res://assets/Sprites/SteinerMirror-FFIX.PNG.webp" id="14_fwncr"]
 [ext_resource type="Script" uid="uid://dqdigffcl2fg2" path="res://steiner.gd" id="14_wcprl"]
 [ext_resource type="Script" uid="uid://shtiyge2cuym" path="res://dagga.gd" id="16_fwncr"]
 [ext_resource type="Script" uid="uid://cpxtp0sc5dv5w" path="res://djidane.gd" id="18_xpai3"]
+[ext_resource type="AudioStream" uid="uid://2p610xlycenv" path="res://basic-ui/assets/Sounds/Retro Comedy.ogg" id="19_wcprl"]
 
 [node name="Node2D" type="Node2D" unique_id=39613130]
 script = ExtResource("1_562p4")
@@ -507,7 +509,7 @@ offset_bottom = 202.0
 theme_override_constants/separation = 10
 vertical = true
 
-[node name="Button" type="Button" parent="ACTIONS" unique_id=374339071]
+[node name="Attack" type="Button" parent="ACTIONS" unique_id=374339071]
 layout_mode = 2
 theme = ExtResource("1_3mnov")
 theme_override_font_sizes/font_size = 36
@@ -534,11 +536,28 @@ theme_override_font_sizes/font_size = 36
 text = "Items"
 flat = false
 
+[node name="HeroTurn" type="AudioStreamPlayer" parent="ACTIONS" unique_id=2074201763]
+stream = ExtResource("7_fwncr")
+
+[node name="EnemiesTurn" type="AudioStreamPlayer" parent="ACTIONS" unique_id=729363145]
+
 [node name="RoKnightOfAbyss29" type="Sprite2D" parent="." unique_id=324275938]
 position = Vector2(520, 377.00003)
 scale = Vector2(0.35331976, 0.35331973)
 texture = ExtResource("7_1u4tr")
 flip_h = true
+
+[node name="TextureButton" type="TextureButton" parent="RoKnightOfAbyss29" unique_id=585924417]
+anchors_preset = -1
+anchor_right = 0.9990001
+anchor_bottom = 1.0400001
+offset_left = -367.9386
+offset_top = -438.69623
+offset_right = -369.3233
+offset_bottom = -439.7102
+action_mode = 0
+texture_hover = ExtResource("7_1u4tr")
+stretch_mode = 3
 
 [node name="RoGoblin229" type="Sprite2D" parent="." unique_id=1783429745]
 position = Vector2(289, 586)
@@ -581,3 +600,11 @@ position = Vector2(980, 647)
 scale = Vector2(0.4217627, 0.42176262)
 texture = ExtResource("13_a4egk")
 script = ExtResource("18_xpai3")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1716712335]
+stream = ExtResource("19_wcprl")
+volume_db = -8.0
+autoplay = true
+parameters/looping = false
+
+[connection signal="pressed" from="ACTIONS/Attack" to="." method="_on_attack_pressed"]

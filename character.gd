@@ -2,7 +2,8 @@ class_name Character
 extends RefCounted
 
 var isplayer: bool
-var isdead: bool
+var isalive: bool = true
+var position: Vector2
 var name: String 
 var hp: int
 var max_hp: int
@@ -10,8 +11,6 @@ var mp: int
 var max_mp: int
 var weapon: String = "Rien"
 var weapon_damage: int = 1
-var received_damage: int
-var received_healing: int
 
 func _init(p_isplayer:bool, p_name:String, p_max_hp:int, p_max_mp:int):
 	isplayer = p_isplayer
@@ -35,15 +34,22 @@ func equip_weapon(p_weapon:String, p_weapon_damage:int):
 	print(name, "\t : a équipé ", weapon, "!\t Infligera : ", str(weapon_damage), " Dégats !")
 	
 func healthchange(p_amount:int):
-	#clampi(amount, 0, max_hp) = hp
-	pass
-	# DMG
-	# if 0 or less => dead
-	# Check ne pas dépasser max health
+	var amount = p_amount
+	hp = hp - amount
+	# Update HP avec clampi pour ne pas avoir de valeur négative ou dépasser les max_hp
+	hp = clampi(hp, 0, max_hp)
+	# Check mort
+	if hp == 0:
+		dead ()
+	else:
+		print (name, " a encore ", hp, "pv")
+		pass
 
 static func manachange():
 	pass
 	#Regen Mana chaque tour ?
 
 func dead():
+	isalive = false
+	print (name, " est mort RIP petite ange")
 	pass

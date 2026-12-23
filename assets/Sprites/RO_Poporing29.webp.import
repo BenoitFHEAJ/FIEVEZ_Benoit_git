@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3b1ldwpue7jd"
-path="res://.godot/imported/RO_Whisper29.webp-eef280c4f63ecacfbeae8563b6b63559.ctex"
+uid="uid://cot61q5kv6lvb"
+path="res://.godot/imported/RO_Poporing29.webp-19c796dd0e523525f30e9ffba7d8485a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/PNG/RO_Whisper29.webp"
-dest_files=["res://.godot/imported/RO_Whisper29.webp-eef280c4f63ecacfbeae8563b6b63559.ctex"]
+source_file="res://assets/Sprites/RO_Poporing29.webp"
+dest_files=["res://.godot/imported/RO_Poporing29.webp-19c796dd0e523525f30e9ffba7d8485a.ctex"]
 
 [params]
 

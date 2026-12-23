@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2q10dvtbsm88"
-path="res://.godot/imported/RO_Goblin229.webp-72eb1393bf3b0c0b961e1f5bd67f73c2.ctex"
+uid="uid://bv63owtd42sio"
+path="res://.godot/imported/pngegg.png-ca956a92e2e38a2b18a410255238cee9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/PNG/RO_Goblin229.webp"
-dest_files=["res://.godot/imported/RO_Goblin229.webp-72eb1393bf3b0c0b961e1f5bd67f73c2.ctex"]
+source_file="res://assets/Sprites/pngegg.png"
+dest_files=["res://.godot/imported/pngegg.png-ca956a92e2e38a2b18a410255238cee9.ctex"]
 
 [params]
 

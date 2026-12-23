@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2nphpug2e4ps"
-path="res://.godot/imported/RO_Poring29.webp-bf3415a12cec2695bb35ca5c1554310c.ctex"
+uid="uid://dvev3aipu1dpe"
+path="res://.godot/imported/Garnet_Til_Alexandros_XVII_character.png-990415153a737395ee3105dcb18480cd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/PNG/RO_Poring29.webp"
-dest_files=["res://.godot/imported/RO_Poring29.webp-bf3415a12cec2695bb35ca5c1554310c.ctex"]
+source_file="res://assets/Sprites/Garnet_Til_Alexandros_XVII_character.png"
+dest_files=["res://.godot/imported/Garnet_Til_Alexandros_XVII_character.png-990415153a737395ee3105dcb18480cd.ctex"]
 
 [params]
 
