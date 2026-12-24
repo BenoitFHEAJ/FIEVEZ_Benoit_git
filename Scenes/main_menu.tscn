@@ -2,10 +2,10 @@
 
 [ext_resource type="FontFile" uid="uid://c4aosmdnuth6d" path="res://basic-ui/assets/UI Pack/Font/Kenney Future.ttf" id="1_7vrkn"]
 [ext_resource type="Theme" uid="uid://biyb7qpqc325k" path="res://basic-ui/ButtonOrangeTheme.tres" id="1_fu7sn"]
-[ext_resource type="Script" uid="uid://sm3h5agciudc" path="res://basic-ui/main_menu.gd" id="1_nlkkf"]
+[ext_resource type="Script" uid="uid://sm3h5agciudc" path="res://Scripts/main_menu.gd" id="1_nlkkf"]
 [ext_resource type="Theme" uid="uid://ddy7x27cldfhc" path="res://basic-ui/ButtonBlueTheme.tres" id="2_jix8l"]
 [ext_resource type="Texture2D" uid="uid://bua4jehp6ipn1" path="res://basic-ui/Logo_Discord.png" id="4_jix8l"]
-[ext_resource type="AudioStream" uid="uid://bxnhp6ai5f2k8" path="res://basic-ui/assets/Drumming Sticks.ogg" id="5_glbon"]
+[ext_resource type="AudioStream" uid="uid://bxnhp6ai5f2k8" path="res://basic-ui/assets/Sounds/Drumming Sticks.ogg" id="5_glbon"]
 [ext_resource type="Texture2D" uid="uid://03dixw0fl2om" path="res://basic-ui/assets/UI Pack/Vector/Blue/arrow_basic_w.svg" id="5_qe12f"]
 [ext_resource type="Texture2D" uid="uid://ox0scdrtklqt" path="res://basic-ui/GameName.png" id="8_3k5fx"]
 

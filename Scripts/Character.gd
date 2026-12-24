@@ -3,6 +3,7 @@ extends RefCounted
 
 var isplayer: bool
 var isalive: bool = true
+var isdefending: bool = false
 var position: Vector2
 var name: String 
 var hp: int

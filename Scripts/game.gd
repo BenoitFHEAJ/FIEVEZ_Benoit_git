@@ -9,6 +9,6 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	# Quand c'est à notre tour
-	is_action_pressed
-	gauche droite bas haut
+	#is_action_pressed
+	#gauche droite bas haut
 	pass

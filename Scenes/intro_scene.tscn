@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://d1cb2s0nfvtsb"]
 
 [ext_resource type="Texture2D" uid="uid://hsh3fu3uyuo7" path="res://basic-ui/Logo_WBF.png" id="1_fqpck"]
-[ext_resource type="Script" uid="uid://d4jj87jhwncws" path="res://basic-ui/intro_scene.gd" id="1_x3ncd"]
-[ext_resource type="AudioStream" uid="uid://b0ehxmpytg1yn" path="res://basic-ui/assets/rumble3.ogg" id="3_2glrg"]
+[ext_resource type="Script" uid="uid://d4jj87jhwncws" path="res://Scripts/intro_scene.gd" id="1_x3ncd"]
+[ext_resource type="AudioStream" uid="uid://b0ehxmpytg1yn" path="res://basic-ui/assets/Sounds/rumble3.ogg" id="3_2glrg"]
 
 [sub_resource type="Animation" id="Animation_2glrg"]
 resource_name = "Intro_Animation"

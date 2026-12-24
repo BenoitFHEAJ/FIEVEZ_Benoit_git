@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://b3p210j2ghe2q"]
 
 [ext_resource type="Texture2D" uid="uid://dddu13setsici" path="res://assets/RTS Medieval (Pixel)/Tilemap/tilemap.png" id="1_80nbo"]
-[ext_resource type="Script" uid="uid://dscglgsyqm0mq" path="res://game.gd" id="1_feb5d"]
+[ext_resource type="Script" uid="uid://dscglgsyqm0mq" path="res://Scripts/game.gd" id="1_feb5d"]
 [ext_resource type="Texture2D" uid="uid://cl32wvp5ymw16" path="res://assets/Micro Roguelike/Tilemap/colored_tilemap.png" id="2_e2o6t"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2o6t"]
