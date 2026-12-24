@@ -1,11 +1,13 @@
 extends TextureButton
 
 func _ready() -> void:
-	$GobelinButton.mouse_entered.connect(_on_dark_knight_hovered)
-	$GobelinButton.mouse_exited.connect(_on_dark_knight_unhovered)
+	$GobelinButton.mouse_entered.connect(_on_mouse_entered)
+	$GobelinButton.mouse_exited.connect(_on_mouse_exited)
 
-func _on_dark_knight_hovered() -> void:
+# Hovered
+func _on_mouse_entered() -> void: 
 	$GobelinButton.material.set_shader_parameter("outline_enabled", true)
 
-func _on_dark_knight_unhovered() -> void:
+# Un-Hovered
+func _on_mouse_exited() -> void:
 	$GobelinButton.material.set_shader_parameter("outline_enabled", false)

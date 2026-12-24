@@ -26,7 +26,25 @@
 [ext_resource type="AudioStream" uid="uid://5r5kiepbk2oj" path="res://basic-ui/assets/Sounds/impactPlate_medium_000.ogg" id="20_btpul"]
 [ext_resource type="Script" uid="uid://dakb6pdqfiu4m" path="res://Scripts/blob_button.gd" id="25_f1m3e"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_b1qpm"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nwqqt"]
+shader = ExtResource("8_x3o65")
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 0.8, 0, 1)
+shader_parameter/outline_width = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f1m3e"]
+shader = ExtResource("8_x3o65")
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 0.8, 0, 1)
+shader_parameter/outline_width = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_balwp"]
+shader = ExtResource("8_x3o65")
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 0.8, 0, 1)
+shader_parameter/outline_width = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1mhqg"]
 shader = ExtResource("8_x3o65")
 shader_parameter/outline_enabled = false
 shader_parameter/outline_color = Color(1, 0.8, 0, 1)
@@ -547,36 +565,21 @@ theme_override_font_sizes/font_size = 36
 text = "Items"
 flat = false
 
-[node name="DarkKnightButton" type="TextureButton" parent="." unique_id=585924417]
-material = SubResource("ShaderMaterial_b1qpm")
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 125.8017
-offset_top = 201.71597
-offset_right = 863.8017
-offset_bottom = 1081.716
-grow_horizontal = 2
-grow_vertical = 2
-mouse_default_cursor_shape = 2
-action_mode = 0
-texture_normal = ExtResource("7_nwqqt")
+[node name="GhostSprite" type="Sprite2D" parent="." unique_id=1922640718]
+position = Vector2(174.99997, 401.99997)
+scale = Vector2(0.4464668, 0.4464668)
+texture = ExtResource("9_1mhqg")
 flip_h = true
-script = ExtResource("8_ie2cm")
 
-[node name="GhostButton" type="TextureButton" parent="." unique_id=769390055]
-material = SubResource("ShaderMaterial_b1qpm")
+[node name="GhostButton" type="TextureButton" parent="GhostSprite" unique_id=769390055]
+material = SubResource("ShaderMaterial_nwqqt")
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 125.8017
-offset_top = 201.71597
-offset_right = 863.8017
-offset_bottom = 1081.716
+offset_left = -467.0
+offset_top = -495.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_default_cursor_shape = 2
@@ -585,17 +588,44 @@ texture_normal = ExtResource("9_1mhqg")
 flip_h = true
 script = ExtResource("11_balwp")
 
-[node name="GobelinButton" type="TextureButton" parent="." unique_id=1832520421]
-material = SubResource("ShaderMaterial_b1qpm")
+[node name="DarkKnightSprite" type="Sprite2D" parent="." unique_id=512512611]
+position = Vector2(481, 727)
+scale = Vector2(0.40785912, 0.40785912)
+texture = ExtResource("7_nwqqt")
+flip_h = true
+
+[node name="DarkKnightButton" type="TextureButton" parent="DarkKnightSprite" unique_id=585924417]
+material = SubResource("ShaderMaterial_f1m3e")
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 125.8017
-offset_top = 201.71597
-offset_right = 863.8017
-offset_bottom = 1081.716
+offset_left = -738.0
+offset_top = -880.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+action_mode = 0
+texture_normal = ExtResource("7_nwqqt")
+flip_h = true
+script = ExtResource("8_ie2cm")
+
+[node name="GobelinSprite" type="Sprite2D" parent="." unique_id=1663666325]
+position = Vector2(109, 754)
+scale = Vector2(0.5217984, 0.5217984)
+texture = ExtResource("8_f1m3e")
+flip_h = true
+
+[node name="GobelinButton" type="TextureButton" parent="GobelinSprite" unique_id=1832520421]
+material = SubResource("ShaderMaterial_balwp")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -367.0
+offset_top = -454.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_default_cursor_shape = 2
@@ -604,19 +634,18 @@ texture_normal = ExtResource("8_f1m3e")
 flip_h = true
 script = ExtResource("13_nwqqt")
 
-[node name="BlobButton" type="TextureButton" parent="." unique_id=2137980315]
-material = SubResource("ShaderMaterial_b1qpm")
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 125.8017
-offset_top = 201.71597
-offset_right = 863.8017
-offset_bottom = 1081.716
-grow_horizontal = 2
-grow_vertical = 2
+[node name="BlobSprite" type="Sprite2D" parent="." unique_id=894565598]
+position = Vector2(461, 367)
+scale = Vector2(0.672524, 0.672524)
+texture = ExtResource("10_vc7yv")
+flip_h = true
+
+[node name="BlobButton" type="TextureButton" parent="BlobSprite" unique_id=2137980315]
+material = SubResource("ShaderMaterial_1mhqg")
+offset_left = -184.0
+offset_top = -156.5
+offset_right = 184.0
+offset_bottom = 156.5
 mouse_default_cursor_shape = 2
 action_mode = 0
 texture_normal = ExtResource("10_vc7yv")
@@ -660,4 +689,11 @@ stream = ExtResource("20_btpul")
 
 [node name="EnemiesTurn" type="AudioStreamPlayer" parent="Sounds" unique_id=729363145]
 
-[connection signal="focus_entered" from="DarkKnightButton" to="DarkKnightButton" method="_on_focus_entered"]
+[connection signal="mouse_entered" from="GhostSprite/GhostButton" to="GhostSprite/GhostButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="GhostSprite/GhostButton" to="GhostSprite/GhostButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="DarkKnightSprite/DarkKnightButton" to="DarkKnightSprite/DarkKnightButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="DarkKnightSprite/DarkKnightButton" to="DarkKnightSprite/DarkKnightButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="GobelinSprite/GobelinButton" to="GobelinSprite/GobelinButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="GobelinSprite/GobelinButton" to="GobelinSprite/GobelinButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="BlobSprite/BlobButton" to="BlobSprite/BlobButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="BlobSprite/BlobButton" to="BlobSprite/BlobButton" method="_on_mouse_exited"]
