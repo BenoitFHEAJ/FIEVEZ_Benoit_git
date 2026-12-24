@@ -1,5 +1,6 @@
 extends Node2D
 
+# TO DO générer les hero name via fichier
 var hero_name_array: Array[String] = ["Djidane", "Bibi", "Steiner", "Dagga"]
 var hero_health_array: Array[int] = [100, 80, 120, 70]
 var hero_mana_array: Array[int] = [50, 150, 30, 120]
@@ -10,8 +11,10 @@ var fixed_damages_array: Array[int] = [5, 10, 15, 25]
 var enemy_name_array: Array[String] = ["Blob", "Gobelin", "Ghost", "Dark Knight"]
 var enemy_health_array: Array[int] = [10, 30, 50, 150]
 var enemy_mana_array: Array[int] = [0, 0, 0, 0]
+# Sont remplie dans turn()
 var heroes: Array[Character]
 var enemies: Array[Character]
+
 
 func _ready():
 	
@@ -101,12 +104,13 @@ func turn():
 		if active_character.isplayer == true:
 			$ACTIONS.visible = true
 			$ACTIONS/HeroTurn.playing
-			await atk(active_character) or def(active_character) or popo() or magie()
+			await atk(active_character)
+			atk(active_character) or def(active_character) or popo() or magie()
 		# Si tout les ennemis sont mort
 		if enemies.size() == 0:
 			win()
 		# Sinon l'ennemi attaque et choisi aléatoirement son action
-		else:
+		else: 
 			$ACTIONS.visible = false
 			$ACTIONS/EnemiesTurn.playing
 			var rng = RandomNumberGenerator.new()
@@ -119,7 +123,7 @@ func turn():
 			# Si tout les héros sont mort
 			if heroes.size() == 0:
 				lose()
-		# On recommence un tour
+		# On recommence un tour si au moins un character est en vie dans une équipe
 		turn()
 		
 			
@@ -127,7 +131,10 @@ func atk(p_character: Character):
 	var attacker = p_character
 	
 	if attacker.isplayer == true:
-		enemies
+		# Sélectionne une cible parmis les enemies
+		var target_array = enemies
+		#var target = 
+		var dmg_done:int = attacker.weapon_damage
 	else:
 		# Sélectionne une cible aléatoire parmis les héros
 		var target_array = heroes
@@ -143,15 +150,13 @@ func atk(p_character: Character):
 		#Affiche Un message indiquant qui tape qui et les dégats
 		print( 
 		attacker.name, " attaque ", target.name, " ! ",
-		attacker.name, " inflige ", attacker.weapon_damage, " dégâts...")
+		attacker.name, " inflige ", attacker.weapon_damage, " dégâts...",
+		)
 		
-
-	
 func def(p_character: Character):
 	print(p_character.name, "Se défend")
 	# Quand la variable isdefending est vrai le joueur recevra moitié moins de dégats.
 	p_character.isdefending = true
-
 
 func magie():
 	#DMG const contre targets
@@ -163,11 +168,10 @@ func popo():
 	pass
 	
 func win():
-	#if win
-	#award level
-	#award items
-	#Go Back to 
-	
+	# award level
+	# award items
+	# Goes Back to game scene
+	get_tree().change_scene_to_file("res://game.tscn")
 	pass
 	
 func lose():
