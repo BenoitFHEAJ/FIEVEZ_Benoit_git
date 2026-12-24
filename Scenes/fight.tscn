@@ -8,11 +8,15 @@
 [ext_resource type="Texture2D" uid="uid://c8luj65fvkh1q" path="res://assets/UI Adventure Pack/PNG/barBlue_horizontalBlue.png" id="6_balwp"]
 [ext_resource type="Texture2D" uid="uid://q3fxdj3hkhua" path="res://assets/Sprites/RO_KnightOfAbyss29.webp" id="7_nwqqt"]
 [ext_resource type="Texture2D" uid="uid://b2q10dvtbsm88" path="res://assets/Sprites/RO_Goblin229.webp" id="8_f1m3e"]
+[ext_resource type="Script" uid="uid://d1beoi3ca7053" path="res://Scripts/dark_knight_button.gd" id="8_ie2cm"]
+[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scenes/outline.gdshader" id="8_x3o65"]
 [ext_resource type="Texture2D" uid="uid://d3b1ldwpue7jd" path="res://assets/Sprites/RO_Whisper29.webp" id="9_1mhqg"]
 [ext_resource type="Texture2D" uid="uid://d2nphpug2e4ps" path="res://assets/Sprites/RO_Poring29.webp" id="10_vc7yv"]
 [ext_resource type="Texture2D" uid="uid://bv63owtd42sio" path="res://assets/Sprites/pngegg.png" id="11_3j1g4"]
+[ext_resource type="Script" uid="uid://b60aopxhave25" path="res://Scripts/ghost_button.gd" id="11_balwp"]
 [ext_resource type="Script" uid="uid://bk148dp3ce803" path="res://Scripts/bibi.gd" id="12_hqdwo"]
 [ext_resource type="Texture2D" uid="uid://p5rwo07sx0gy" path="res://assets/Sprites/SteinerMirror-FFIX.PNG.webp" id="13_5648d"]
+[ext_resource type="Script" uid="uid://cu3i08y6i3ido" path="res://Scripts/gobelin_button.gd" id="13_nwqqt"]
 [ext_resource type="Script" uid="uid://dqdigffcl2fg2" path="res://Scripts/steiner.gd" id="14_upfy7"]
 [ext_resource type="Texture2D" uid="uid://dvev3aipu1dpe" path="res://assets/Sprites/Garnet_Til_Alexandros_XVII_character.png" id="15_vckhy"]
 [ext_resource type="Script" uid="uid://shtiyge2cuym" path="res://Scripts/dagga.gd" id="16_h11eq"]
@@ -20,6 +24,13 @@
 [ext_resource type="Script" uid="uid://cpxtp0sc5dv5w" path="res://Scripts/djidane.gd" id="18_mbfv3"]
 [ext_resource type="AudioStream" uid="uid://2p610xlycenv" path="res://basic-ui/assets/Sounds/Retro Comedy.ogg" id="19_sshml"]
 [ext_resource type="AudioStream" uid="uid://5r5kiepbk2oj" path="res://basic-ui/assets/Sounds/impactPlate_medium_000.ogg" id="20_btpul"]
+[ext_resource type="Script" uid="uid://dakb6pdqfiu4m" path="res://Scripts/blob_button.gd" id="25_f1m3e"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b1qpm"]
+shader = ExtResource("8_x3o65")
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 0.8, 0, 1)
+shader_parameter/outline_width = 2.0
 
 [node name="Node2D" type="Node2D" unique_id=39613130]
 script = ExtResource("1_b1qpm")
@@ -536,41 +547,81 @@ theme_override_font_sizes/font_size = 36
 text = "Items"
 flat = false
 
-[node name="RoKnightOfAbyss29" type="Sprite2D" parent="." unique_id=324275938]
-position = Vector2(520, 377.00003)
-scale = Vector2(0.35331976, 0.35331973)
-texture = ExtResource("7_nwqqt")
-flip_h = true
-
-[node name="TextureButton" type="TextureButton" parent="RoKnightOfAbyss29" unique_id=585924417]
-anchors_preset = -1
-anchor_right = 0.9990001
-anchor_bottom = 1.0400001
-offset_left = -367.9386
-offset_top = -438.69623
-offset_right = -369.3233
-offset_bottom = -439.7102
+[node name="DarkKnightButton" type="TextureButton" parent="." unique_id=585924417]
+material = SubResource("ShaderMaterial_b1qpm")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 125.8017
+offset_top = 201.71597
+offset_right = 863.8017
+offset_bottom = 1081.716
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
 action_mode = 0
-texture_hover = ExtResource("7_nwqqt")
-stretch_mode = 3
-
-[node name="RoGoblin229" type="Sprite2D" parent="." unique_id=1783429745]
-position = Vector2(289, 586)
-scale = Vector2(0.3773842, 0.37738422)
-texture = ExtResource("8_f1m3e")
+texture_normal = ExtResource("7_nwqqt")
 flip_h = true
+script = ExtResource("8_ie2cm")
 
-[node name="RoWhisper29" type="Sprite2D" parent="." unique_id=1560388807]
-position = Vector2(265, 312)
-scale = Vector2(0.3672377, 0.3672377)
-texture = ExtResource("9_1mhqg")
+[node name="GhostButton" type="TextureButton" parent="." unique_id=769390055]
+material = SubResource("ShaderMaterial_b1qpm")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 125.8017
+offset_top = 201.71597
+offset_right = 863.8017
+offset_bottom = 1081.716
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+action_mode = 0
+texture_normal = ExtResource("9_1mhqg")
 flip_h = true
+script = ExtResource("11_balwp")
 
-[node name="RoPoring29" type="Sprite2D" parent="." unique_id=1250958404]
-position = Vector2(133.99997, 466.99997)
-scale = Vector2(0.28674138, 0.28674138)
-texture = ExtResource("10_vc7yv")
+[node name="GobelinButton" type="TextureButton" parent="." unique_id=1832520421]
+material = SubResource("ShaderMaterial_b1qpm")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 125.8017
+offset_top = 201.71597
+offset_right = 863.8017
+offset_bottom = 1081.716
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+action_mode = 0
+texture_normal = ExtResource("8_f1m3e")
 flip_h = true
+script = ExtResource("13_nwqqt")
+
+[node name="BlobButton" type="TextureButton" parent="." unique_id=2137980315]
+material = SubResource("ShaderMaterial_b1qpm")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 125.8017
+offset_top = 201.71597
+offset_right = 863.8017
+offset_bottom = 1081.716
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+action_mode = 0
+texture_normal = ExtResource("10_vc7yv")
+flip_h = true
+script = ExtResource("25_f1m3e")
 
 [node name="Bibi" type="Sprite2D" parent="." unique_id=1068234819]
 position = Vector2(1212, 716)
@@ -609,4 +660,4 @@ stream = ExtResource("20_btpul")
 
 [node name="EnemiesTurn" type="AudioStreamPlayer" parent="Sounds" unique_id=729363145]
 
-[connection signal="pressed" from="ACTIONS/Attack" to="." method="_on_attack_pressed"]
+[connection signal="focus_entered" from="DarkKnightButton" to="DarkKnightButton" method="_on_focus_entered"]

@@ -78,7 +78,7 @@ func turn():
 	# Fusionne les 2 tableaux pour compter le nombre total de créatures en jeu
 	# Je garde ces variables ici pour moduler en fonction des morts ou nombres de character
 	var everyone: Array[Character] = heroes + enemies
-	var nombre_creatures: int = everyone.size()
+	var character_number: int = everyone.size()
 	var initiative: Array[Character]
 	
 	# On choisit un Character aléatoire dans la tableau fusionné
@@ -86,7 +86,7 @@ func turn():
 	# On ajoute l'élement retirer au second tableau 'initiative'
 	# Quand initiative est vide on recommence un nouveau tour
 	print ("\nOrdre d'initiative : ")
-	for c in range(nombre_creatures):
+	for c in range(character_number):
 		var chosen_name: Character = everyone[randi() % everyone.size()]
 		initiative.append(chosen_name)
 		everyone.erase(chosen_name)
@@ -94,7 +94,9 @@ func turn():
 	
 	# Annonce le début du tour
 	print ("\nLe tour commence : ")
-	for i in range(nombre_creatures):
+	
+	# Compte le nom
+	for i in range(character_number):
 		# Ajout de variable "active_character" pour simplifier la lecture du code
 		var active_character: Character = initiative[i]	
 		print("C'est au tour de ", active_character.name, " ! ")
@@ -103,16 +105,13 @@ func turn():
 		# Si le booléen de la variable membre isplayer est vrai on affiche les actions possible
 		if active_character.isplayer == true:
 			$ACTIONS.visible = true
-			$ACTIONS/HeroTurn.playing
-			await atk(active_character)
-			atk(active_character) or def(active_character) or popo() or magie()
+			# await atk(active_character) or def(active_character) or popo() or magie()
 		# Si tout les ennemis sont mort
 		if enemies.size() == 0:
 			win()
 		# Sinon l'ennemi attaque et choisi aléatoirement son action
 		else: 
 			$ACTIONS.visible = false
-			$ACTIONS/EnemiesTurn.playing
 			var rng = RandomNumberGenerator.new()
 			# Possibilité d'actions
 			var actions_array = [atk(active_character), def(active_character)]
@@ -124,17 +123,19 @@ func turn():
 			if heroes.size() == 0:
 				lose()
 		# On recommence un tour si au moins un character est en vie dans une équipe
-		turn()
+		# turn()
 		
 			
 func atk(p_character: Character):
 	var attacker = p_character
 	
+	# Si le character est un joueur
 	if attacker.isplayer == true:
 		# Sélectionne une cible parmis les enemies
 		var target_array = enemies
 		#var target = 
 		var dmg_done:int = attacker.weapon_damage
+	# Si le character n'est PAS un joueur
 	else:
 		# Sélectionne une cible aléatoire parmis les héros
 		var target_array = heroes
@@ -154,7 +155,7 @@ func atk(p_character: Character):
 		)
 		
 func def(p_character: Character):
-	print(p_character.name, "Se défend")
+	print(p_character.name, " Se défend")
 	# Quand la variable isdefending est vrai le joueur recevra moitié moins de dégats.
 	p_character.isdefending = true
 
@@ -176,8 +177,3 @@ func win():
 	
 func lose():
 	pass
-	
-
-
-func _on_attack_pressed() -> void:
-	pass # Replace with function body.
