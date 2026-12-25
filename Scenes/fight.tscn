@@ -722,9 +722,10 @@ parameters/looping = false
 
 [node name="HeroTurn" type="AudioStreamPlayer" parent="Sounds" unique_id=2074201763]
 stream = ExtResource("20_btpul")
-volume_db = 5.0
+volume_db = -80.0
 
 [node name="EnemiesTurn" type="AudioStreamPlayer" parent="Sounds" unique_id=729363145]
+volume_db = -80.0
 
 [connection signal="draw" from="TourMessage" to="TourMessage" method="_on_draw"]
 [connection signal="pressed" from="ACTIONS/AttackButton" to="." method="_on_attack_button_pressed"]

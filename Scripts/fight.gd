@@ -8,7 +8,7 @@ var hero_mana_array: Array[int] = [50, 150, 30, 120]
 var weapons_array: Array[String] = ["Dague", "Baton", "Epee", "Masse"]
 var weapons_damages_array: Array[int] = [6, 2, 8, 4]
 # Variables enemies
-var enemy_name_array: Array[String] = ["Blob", "Gobelin", "Ghost", "Dark Knight"]
+var enemy_name_array: Array[String] = ["Blob"] #"Gobelin", "Ghost", "Dark Knight"]
 var enemy_health_array: Array[int] = [10, 30, 50, 150]
 var enemy_mana_array: Array[int] = [0, 0, 0, 0]
 var fixed_damages_array: Array[int] = [5, 10, 15, 25]
@@ -19,7 +19,7 @@ var enemies: Array[Character]
 
 func _ready():
 	
-	# Initialisation des heros avec class Character
+	# Initialisation Character et remplissage du tableau heroes
 	for h in hero_name_array.size():
 		var name: String = hero_name_array.get(h)
 		var max_hp: int = hero_health_array.get(h)
@@ -27,7 +27,7 @@ func _ready():
 		var hero := Character.new(true, name, max_hp, max_mp)
 		heroes.append(hero)
 	
-	# Initialisation des ennemis avec class Character
+	# Initialisation Character et remplissage du tableau ennemies
 	for e in enemy_name_array.size():
 		var name: String = enemy_name_array.get(e)
 		var max_hp: int = enemy_health_array.get(e)
@@ -49,7 +49,7 @@ func _ready():
 		enemies.get(w).equip_weapon(weapon_name, weapon_damage)
 	
 	# Initialisation de l'UI des Heros
-	for h in range(4): #b : 1 pour fichier importé
+	for h in heroes.size(): #b : 1 pour fichier importé
 		# Récupère de facon dynamique les noeuds HboxContainer pour chaque joueur
 		var dynamic_node = get_node("PlayerUI/Player %d" % (h + 1))
 		#Affiche le noeud Player correspondant et défini la valeur HP et MP
@@ -59,7 +59,7 @@ func _ready():
 		dynamic_node.get_node("MP_Text").text = str(hero_mana_array.get(h)) + "/" + str(hero_mana_array.get(h))
 		
 	# Initialisation de l'UI des Ennemis
-	for e in range(4): #b : 1 pour fichier importé
+	for e in enemies.size(): #b : 1 pour fichier importé
 		# Récupère de facon dynamique les noeuds HboxContainer pour chaque ennemi
 		var dynamic_node = get_node("EnemyUI/Enemy %d" % (e + 1))
 		# Affiche le noeud Enemy correspondant et défini la valeur HP et MP
@@ -76,6 +76,13 @@ func _ready():
 	turn()
 
 func turn():
+	
+	if enemies.size() == 0:
+		win()
+		return
+	elif heroes.size() == 0:
+		lose()
+		return
 	# Fusionne les 2 tableaux pour compter le nombre total de character en jeu
 	# Je garde ces variables ici pour moduler en fonction des morts ou nombres de character
 	var everyone: Array[Character] = heroes + enemies
@@ -97,6 +104,12 @@ func turn():
 	
 	# Chaque character effectue 1 action par tour
 	for i in range(character_number):
+		if enemies.size() == 0:
+			win()
+			return
+		elif heroes.size() == 0:
+			lose()
+			return
 		# Ajout de variable "active_character" pour simplifier la lecture du code
 		var active_character: Character = initiative[i]
 		print("C'est au tour de ", active_character.name, " ! ")
@@ -107,11 +120,7 @@ func turn():
 			$ACTIONS.visible = true
 			$Sounds/HeroTurn.playing = true
 			$TourMessage.visible = true
-			return
-		
-		# Si tout les ennemis sont mort on lance l'écran de victoire
-		if enemies.size() == 0:
-			win()
+			atk(active_character)
 		# Sinon l'ennemi attaque et choisi aléatoirement son action
 		else: 
 			$ACTIONS.visible = false 
@@ -122,42 +131,35 @@ func turn():
 			var weights = PackedFloat32Array([1, 0.25])
 			# Plus de chance d'attaquer que se défendre
 			actions_array[rng.rand_weighted(weights)]
-			# Si tout les héros sont mort on lance l'écran de game over
-			if heroes.size() == 0:
-				lose()
-			# Sinon on recommence un tour
-			else:
-				turn()
-
+	turn()
 		
 func atk(p_character: Character):
 	var attacker = p_character
-	
+	var target_array
+
 	# Si le character est un joueur
 	if attacker.isplayer == true:
-		# Sélectionne une cible parmis les enemies
-		var target_array = enemies
-		#var target = 
-		var dmg_done:int = attacker.weapon_damage
+		target_array = enemies
 	# Si le character n'est PAS un joueur
 	else:
-		# Sélectionne une cible aléatoire parmis les héros
-		var target_array = heroes
-		var target = target_array[randi() % target_array.size()] # Cible Alea
-		var dmg_done:int = attacker.weapon_damage
-		
-		# To Do Appliquer une priorité d'attaque en fonction des PV
-		# var weights = PackedFloat32Array([1, 0.25]) 
-		
-		# Les PV de la cible vont etre changé dans la classe
-		target.healthchange(dmg_done) 
-		
-		#Affiche Un message indiquant qui tape qui et les dégats
-		print( 
-		attacker.name, " attaque ", target.name, " ! ",
-		attacker.name, " inflige ", attacker.weapon_damage, " dégâts...",
-		)
-		
+		target_array = heroes
+	
+	# To Do Appliquer une priorité d'attaque en fonction des PV
+	# var weights = PackedFloat32Array([1, 0.25]) 
+	var target = target_array[randi() % target_array.size()] # Cible Alea
+	var dmg_done:int = attacker.weapon_damage
+	
+	#Affiche Un message indiquant qui tape qui et les dégats
+	print( 
+	attacker.name, " attaque ", target.name, " ! ",
+	attacker.name, " inflige ", attacker.weapon_damage, " dégâts...",
+	)
+	
+	# Les PV de la cible vont etre changé dans la classe
+	target.healthchange(dmg_done) 
+	if target.isalive == false:
+		target_array.erase(target) # Efface la cible du tableau
+
 func def(p_character: Character):
 	print(p_character.name, " Se défend")
 	# Quand la variable isdefending est vrai le joueur recevra moitié moins de dégats.
@@ -172,16 +174,26 @@ func popo():
 	#Rend X pv a target
 	pass
 	
+func wincheck():
+	pass
+	if enemies.size() == 0:
+		win()
+		return
+	elif heroes.size() == 0:
+		lose()
+		return
+	
 func win():
 	# award level
 	# award items
 	# Goes Back to game scene
-	get_tree().change_scene_to_file("res://game.tscn")
-	pass
+	print ("GG t'as gagné !")
+	get_tree().change_scene_to_file("res://Scenes/game.tscn")
+	return
 	
 func lose():
-	get_tree().change_scene_to_file("res://gameover.tscn")
-	pass
+	print ("Bouuuh t'as perdu gros nul !")
+	get_tree().change_scene_to_file("res://Scenes/gameover.tscn")
 	
 # Signal
 func _on_attack_button_pressed() -> void:

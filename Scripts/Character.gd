@@ -44,7 +44,6 @@ func healthchange(p_amount:int):
 		dead ()
 	else:
 		print (name, " a encore ", hp, "pv")
-		pass
 
 static func manachange():
 	pass
@@ -53,4 +52,3 @@ static func manachange():
 func dead():
 	isalive = false
 	print (name, " est mort RIP petite ange")
-	pass
