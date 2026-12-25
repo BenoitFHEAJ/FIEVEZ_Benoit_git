@@ -102,11 +102,12 @@ func turn():
 		print("C'est au tour de ", active_character.name, " ! ")
 		# Remove buff def si le personnage se défendait
 		active_character.isdefending = false
-		# On vérifie si le character est un joueur
+		# On vérifie si le character est un joueur et on stop jusqu'à l'action
 		if active_character.isplayer == true:
 			$ACTIONS.visible = true
-			await _on_attack_button_pressed()
-			# await atk(active_character) or def(active_character) or popo() or magie()
+			$Sounds/HeroTurn.playing = true
+			$TourMessage.visible = true
+			return
 		
 		# Si tout les ennemis sont mort on lance l'écran de victoire
 		if enemies.size() == 0:

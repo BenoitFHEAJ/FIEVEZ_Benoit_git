@@ -6,9 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://blii8dlgubf82" path="res://assets/UI Adventure Pack/PNG/barBack_horizontalMid.png" id="4_snmxj"]
 [ext_resource type="Texture2D" uid="uid://cibkrfhaqbty4" path="res://assets/UI Adventure Pack/PNG/barGreen_horizontalMid.png" id="5_jllt1"]
 [ext_resource type="Texture2D" uid="uid://c8luj65fvkh1q" path="res://assets/UI Adventure Pack/PNG/barBlue_horizontalBlue.png" id="6_balwp"]
-[ext_resource type="Script" uid="uid://qnx2bh3w4rb" path="res://Scenes/items_button.gd" id="7_1mhqg"]
 [ext_resource type="Texture2D" uid="uid://bbbgrirhvo6tp" path="res://assets/Micro Roguelike/Tiles/Colored/tile_0135.png" id="7_f1m3e"]
 [ext_resource type="Texture2D" uid="uid://q3fxdj3hkhua" path="res://assets/Sprites/RO_KnightOfAbyss29.webp" id="7_nwqqt"]
+[ext_resource type="Script" uid="uid://bqc3m5ykj75f6" path="res://Scenes/tour_message.gd" id="7_snmxj"]
 [ext_resource type="Texture2D" uid="uid://b2q10dvtbsm88" path="res://assets/Sprites/RO_Goblin229.webp" id="8_f1m3e"]
 [ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scenes/outline.gdshader" id="8_x3o65"]
 [ext_resource type="Texture2D" uid="uid://d3b1ldwpue7jd" path="res://assets/Sprites/RO_Whisper29.webp" id="9_1mhqg"]
@@ -23,6 +23,9 @@
 [ext_resource type="Script" uid="uid://cpxtp0sc5dv5w" path="res://Scripts/djidane.gd" id="18_mbfv3"]
 [ext_resource type="AudioStream" uid="uid://2p610xlycenv" path="res://basic-ui/assets/Sounds/Retro Comedy.ogg" id="19_sshml"]
 [ext_resource type="AudioStream" uid="uid://5r5kiepbk2oj" path="res://basic-ui/assets/Sounds/impactPlate_medium_000.ogg" id="20_btpul"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dkuow"]
+bg_color = Color(7.7608867, 2.821938, 2.9962537, 0.25882354)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nwqqt"]
 shader = ExtResource("8_x3o65")
@@ -529,6 +532,19 @@ theme_override_font_sizes/font_size = 24
 text = "100/100"
 horizontal_alignment = 2
 
+[node name="TourMessage" type="Label" parent="." unique_id=656111465]
+visible = false
+offset_left = 430.0
+offset_top = 230.0
+offset_right = 1222.0
+offset_bottom = 319.00003
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 78
+theme_override_styles/normal = SubResource("StyleBoxFlat_dkuow")
+text = "A VOTRE TOUR ! "
+script = ExtResource("7_snmxj")
+
 [node name="ACTIONS" type="BoxContainer" parent="." unique_id=139391409]
 top_level = true
 offset_left = 664.0
@@ -569,37 +585,18 @@ offset_bottom = 41.0
 item_count = 1
 popup/item_0/id = 0
 
-[node name="ItemsButton" type="Button" parent="ACTIONS" unique_id=1742160317]
+[node name="ItemsMenu" type="OptionButton" parent="ACTIONS" unique_id=365574744]
 layout_mode = 2
-theme = ExtResource("3_ie2cm")
-theme_override_font_sizes/font_size = 36
-text = "ITEMS
-"
-script = ExtResource("7_1mhqg")
-metadata/_edit_group_ = true
-
-[node name="ItemsMenu" type="OptionButton" parent="ACTIONS/ItemsButton" unique_id=365574744]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -117.5
-offset_top = -3.5
-offset_right = 167.5
-offset_bottom = 23.5
-grow_horizontal = 2
-grow_vertical = 2
-offset_transform_enabled = true
-theme_override_colors/font_color = Color(0.9845558, 0.43437687, 0.5638835, 1)
-theme_override_font_sizes/font_size = 16
 expand_icon = true
-selected = 0
-item_count = 1
-popup/item_0/text = "HealthPotion"
-popup/item_0/icon = ExtResource("7_f1m3e")
+item_count = 3
+popup/item_0/text = "ITEMS"
 popup/item_0/id = 0
+popup/item_1/text = "HealthPotion"
+popup/item_1/icon = ExtResource("7_f1m3e")
+popup/item_1/id = 1
+popup/item_2/text = "ManaPotion"
+popup/item_2/icon = ExtResource("7_f1m3e")
+popup/item_2/id = 2
 
 [node name="GhostSprite" type="Sprite2D" parent="." unique_id=1922640718]
 position = Vector2(174.99997, 401.99997)
@@ -719,19 +716,18 @@ script = ExtResource("18_mbfv3")
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1716712335]
 stream = ExtResource("19_sshml")
 volume_db = -8.0
-autoplay = true
 parameters/looping = false
 
 [node name="Sounds" type="Node2D" parent="." unique_id=495522175]
 
 [node name="HeroTurn" type="AudioStreamPlayer" parent="Sounds" unique_id=2074201763]
 stream = ExtResource("20_btpul")
+volume_db = 5.0
 
 [node name="EnemiesTurn" type="AudioStreamPlayer" parent="Sounds" unique_id=729363145]
 
+[connection signal="draw" from="TourMessage" to="TourMessage" method="_on_draw"]
 [connection signal="pressed" from="ACTIONS/AttackButton" to="." method="_on_attack_button_pressed"]
-[connection signal="pressed" from="ACTIONS/ItemsButton" to="ACTIONS/ItemsButton" method="_on_pressed"]
-[connection signal="mouse_exited" from="ACTIONS/ItemsButton/ItemsMenu" to="ACTIONS/ItemsButton" method="_on_items_menu_mouse_exited"]
 [connection signal="mouse_entered" from="GhostSprite/GhostButton" to="GhostSprite/GhostButton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="GhostSprite/GhostButton" to="GhostSprite/GhostButton" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="DarkKnightSprite/DarkKnightButton" to="DarkKnightSprite/DarkKnightButton" method="_on_mouse_entered"]
