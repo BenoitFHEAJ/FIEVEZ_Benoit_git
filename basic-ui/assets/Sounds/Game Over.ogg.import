@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://brq6qr05074hu"
+path="res://.godot/imported/Game Over.ogg-682f03347e79849e66bade549252d73a.oggvorbisstr"
+
+[deps]
+
+source_file="res://basic-ui/assets/Sounds/Game Over.ogg"
+dest_files=["res://.godot/imported/Game Over.ogg-682f03347e79849e66bade549252d73a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

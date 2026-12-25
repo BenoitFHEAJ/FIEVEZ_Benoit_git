@@ -6,17 +6,16 @@
 [ext_resource type="Texture2D" uid="uid://blii8dlgubf82" path="res://assets/UI Adventure Pack/PNG/barBack_horizontalMid.png" id="4_snmxj"]
 [ext_resource type="Texture2D" uid="uid://cibkrfhaqbty4" path="res://assets/UI Adventure Pack/PNG/barGreen_horizontalMid.png" id="5_jllt1"]
 [ext_resource type="Texture2D" uid="uid://c8luj65fvkh1q" path="res://assets/UI Adventure Pack/PNG/barBlue_horizontalBlue.png" id="6_balwp"]
+[ext_resource type="Script" uid="uid://qnx2bh3w4rb" path="res://Scenes/items_button.gd" id="7_1mhqg"]
+[ext_resource type="Texture2D" uid="uid://bbbgrirhvo6tp" path="res://assets/Micro Roguelike/Tiles/Colored/tile_0135.png" id="7_f1m3e"]
 [ext_resource type="Texture2D" uid="uid://q3fxdj3hkhua" path="res://assets/Sprites/RO_KnightOfAbyss29.webp" id="7_nwqqt"]
 [ext_resource type="Texture2D" uid="uid://b2q10dvtbsm88" path="res://assets/Sprites/RO_Goblin229.webp" id="8_f1m3e"]
-[ext_resource type="Script" uid="uid://d1beoi3ca7053" path="res://Scripts/dark_knight_button.gd" id="8_ie2cm"]
 [ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scenes/outline.gdshader" id="8_x3o65"]
 [ext_resource type="Texture2D" uid="uid://d3b1ldwpue7jd" path="res://assets/Sprites/RO_Whisper29.webp" id="9_1mhqg"]
 [ext_resource type="Texture2D" uid="uid://d2nphpug2e4ps" path="res://assets/Sprites/RO_Poring29.webp" id="10_vc7yv"]
 [ext_resource type="Texture2D" uid="uid://bv63owtd42sio" path="res://assets/Sprites/pngegg.png" id="11_3j1g4"]
-[ext_resource type="Script" uid="uid://b60aopxhave25" path="res://Scripts/ghost_button.gd" id="11_balwp"]
 [ext_resource type="Script" uid="uid://bk148dp3ce803" path="res://Scripts/bibi.gd" id="12_hqdwo"]
 [ext_resource type="Texture2D" uid="uid://p5rwo07sx0gy" path="res://assets/Sprites/SteinerMirror-FFIX.PNG.webp" id="13_5648d"]
-[ext_resource type="Script" uid="uid://cu3i08y6i3ido" path="res://Scripts/gobelin_button.gd" id="13_nwqqt"]
 [ext_resource type="Script" uid="uid://dqdigffcl2fg2" path="res://Scripts/steiner.gd" id="14_upfy7"]
 [ext_resource type="Texture2D" uid="uid://dvev3aipu1dpe" path="res://assets/Sprites/Garnet_Til_Alexandros_XVII_character.png" id="15_vckhy"]
 [ext_resource type="Script" uid="uid://shtiyge2cuym" path="res://Scripts/dagga.gd" id="16_h11eq"]
@@ -24,7 +23,6 @@
 [ext_resource type="Script" uid="uid://cpxtp0sc5dv5w" path="res://Scripts/djidane.gd" id="18_mbfv3"]
 [ext_resource type="AudioStream" uid="uid://2p610xlycenv" path="res://basic-ui/assets/Sounds/Retro Comedy.ogg" id="19_sshml"]
 [ext_resource type="AudioStream" uid="uid://5r5kiepbk2oj" path="res://basic-ui/assets/Sounds/impactPlate_medium_000.ogg" id="20_btpul"]
-[ext_resource type="Script" uid="uid://dakb6pdqfiu4m" path="res://Scripts/blob_button.gd" id="25_f1m3e"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nwqqt"]
 shader = ExtResource("8_x3o65")
@@ -72,6 +70,7 @@ offset_left = 980.0
 offset_top = 6.0
 offset_right = 1574.0
 offset_bottom = 90.0
+metadata/_edit_use_anchors_ = true
 
 [node name="HBoxPlayerHUD" type="HBoxContainer" parent="PlayerUI" unique_id=457224421]
 layout_mode = 2
@@ -360,6 +359,7 @@ offset_left = 8.0
 offset_top = 8.0
 offset_right = 520.0
 offset_bottom = 96.0
+metadata/_edit_use_anchors_ = true
 
 [node name="HBoxEnemyHUD" type="HBoxContainer" parent="EnemyUI" unique_id=1570654972]
 layout_mode = 2
@@ -537,39 +537,76 @@ offset_right = 949.4173
 offset_bottom = 202.0
 theme_override_constants/separation = 10
 vertical = true
+metadata/_edit_use_anchors_ = true
 
-[node name="Attack" type="Button" parent="ACTIONS" unique_id=374339071]
+[node name="AttackButton" type="Button" parent="ACTIONS" unique_id=374339071]
 layout_mode = 2
 theme = ExtResource("3_ie2cm")
 theme_override_font_sizes/font_size = 36
 text = "Attack"
 
-[node name="Defense" type="Button" parent="ACTIONS" unique_id=267140915]
+[node name="DefenseButton" type="Button" parent="ACTIONS" unique_id=267140915]
 layout_mode = 2
 theme = ExtResource("3_ie2cm")
 theme_override_font_sizes/font_size = 36
 text = "Defense"
 
-[node name="Magic" type="MenuButton" parent="ACTIONS" unique_id=2025679317]
+[node name="SkillsButton" type="Button" parent="ACTIONS" unique_id=1389383908]
 layout_mode = 2
 theme = ExtResource("3_ie2cm")
 theme_override_font_sizes/font_size = 36
-text = "Skills
+text = "SKILLS
 "
-flat = false
+metadata/_edit_group_ = true
 
-[node name="Items" type="MenuButton" parent="ACTIONS" unique_id=1753414351]
+[node name="SkillsMenu" type="OptionButton" parent="ACTIONS/SkillsButton" unique_id=834838485]
+visible = false
+layout_mode = 0
+offset_left = 25.0
+offset_top = 20.0
+offset_right = 310.0
+offset_bottom = 41.0
+item_count = 1
+popup/item_0/id = 0
+
+[node name="ItemsButton" type="Button" parent="ACTIONS" unique_id=1742160317]
 layout_mode = 2
 theme = ExtResource("3_ie2cm")
 theme_override_font_sizes/font_size = 36
-text = "Items"
-flat = false
+text = "ITEMS
+"
+script = ExtResource("7_1mhqg")
+metadata/_edit_group_ = true
+
+[node name="ItemsMenu" type="OptionButton" parent="ACTIONS/ItemsButton" unique_id=365574744]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -117.5
+offset_top = -3.5
+offset_right = 167.5
+offset_bottom = 23.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.9845558, 0.43437687, 0.5638835, 1)
+theme_override_font_sizes/font_size = 16
+expand_icon = true
+selected = 0
+item_count = 1
+popup/item_0/text = "HealthPotion"
+popup/item_0/icon = ExtResource("7_f1m3e")
+popup/item_0/id = 0
 
 [node name="GhostSprite" type="Sprite2D" parent="." unique_id=1922640718]
 position = Vector2(174.99997, 401.99997)
 scale = Vector2(0.4464668, 0.4464668)
 texture = ExtResource("9_1mhqg")
 flip_h = true
+metadata/_edit_group_ = true
 
 [node name="GhostButton" type="TextureButton" parent="GhostSprite" unique_id=769390055]
 material = SubResource("ShaderMaterial_nwqqt")
@@ -586,13 +623,14 @@ mouse_default_cursor_shape = 2
 action_mode = 0
 texture_normal = ExtResource("9_1mhqg")
 flip_h = true
-script = ExtResource("11_balwp")
+metadata/_edit_use_anchors_ = true
 
 [node name="DarkKnightSprite" type="Sprite2D" parent="." unique_id=512512611]
 position = Vector2(481, 727)
 scale = Vector2(0.40785912, 0.40785912)
 texture = ExtResource("7_nwqqt")
 flip_h = true
+metadata/_edit_group_ = true
 
 [node name="DarkKnightButton" type="TextureButton" parent="DarkKnightSprite" unique_id=585924417]
 material = SubResource("ShaderMaterial_f1m3e")
@@ -609,13 +647,14 @@ mouse_default_cursor_shape = 2
 action_mode = 0
 texture_normal = ExtResource("7_nwqqt")
 flip_h = true
-script = ExtResource("8_ie2cm")
+metadata/_edit_use_anchors_ = true
 
 [node name="GobelinSprite" type="Sprite2D" parent="." unique_id=1663666325]
 position = Vector2(109, 754)
 scale = Vector2(0.5217984, 0.5217984)
 texture = ExtResource("8_f1m3e")
 flip_h = true
+metadata/_edit_group_ = true
 
 [node name="GobelinButton" type="TextureButton" parent="GobelinSprite" unique_id=1832520421]
 material = SubResource("ShaderMaterial_balwp")
@@ -632,13 +671,14 @@ mouse_default_cursor_shape = 2
 action_mode = 0
 texture_normal = ExtResource("8_f1m3e")
 flip_h = true
-script = ExtResource("13_nwqqt")
+metadata/_edit_use_anchors_ = true
 
 [node name="BlobSprite" type="Sprite2D" parent="." unique_id=894565598]
 position = Vector2(461, 367)
 scale = Vector2(0.672524, 0.672524)
 texture = ExtResource("10_vc7yv")
 flip_h = true
+metadata/_edit_group_ = true
 
 [node name="BlobButton" type="TextureButton" parent="BlobSprite" unique_id=2137980315]
 material = SubResource("ShaderMaterial_1mhqg")
@@ -650,7 +690,7 @@ mouse_default_cursor_shape = 2
 action_mode = 0
 texture_normal = ExtResource("10_vc7yv")
 flip_h = true
-script = ExtResource("25_f1m3e")
+metadata/_edit_use_anchors_ = true
 
 [node name="Bibi" type="Sprite2D" parent="." unique_id=1068234819]
 position = Vector2(1212, 716)
@@ -689,6 +729,9 @@ stream = ExtResource("20_btpul")
 
 [node name="EnemiesTurn" type="AudioStreamPlayer" parent="Sounds" unique_id=729363145]
 
+[connection signal="pressed" from="ACTIONS/AttackButton" to="." method="_on_attack_button_pressed"]
+[connection signal="pressed" from="ACTIONS/ItemsButton" to="ACTIONS/ItemsButton" method="_on_pressed"]
+[connection signal="mouse_exited" from="ACTIONS/ItemsButton/ItemsMenu" to="ACTIONS/ItemsButton" method="_on_items_menu_mouse_exited"]
 [connection signal="mouse_entered" from="GhostSprite/GhostButton" to="GhostSprite/GhostButton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="GhostSprite/GhostButton" to="GhostSprite/GhostButton" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="DarkKnightSprite/DarkKnightButton" to="DarkKnightSprite/DarkKnightButton" method="_on_mouse_entered"]

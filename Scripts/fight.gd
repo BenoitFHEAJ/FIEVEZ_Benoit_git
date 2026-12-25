@@ -1,24 +1,25 @@
 extends Node2D
 
-# TO DO générer les hero name via fichier
+# TO DO générer les array de stat hero name via fichier
+# Variables heros
 var hero_name_array: Array[String] = ["Djidane", "Bibi", "Steiner", "Dagga"]
 var hero_health_array: Array[int] = [100, 80, 120, 70]
 var hero_mana_array: Array[int] = [50, 150, 30, 120]
 var weapons_array: Array[String] = ["Dague", "Baton", "Epee", "Masse"]
 var weapons_damages_array: Array[int] = [6, 2, 8, 4]
-var fixed_damages_array: Array[int] = [5, 10, 15, 25]
-#var fixed_damages_array: Array[int] = [100, 100,100, 100] # Hard Mode LOL
+# Variables enemies
 var enemy_name_array: Array[String] = ["Blob", "Gobelin", "Ghost", "Dark Knight"]
 var enemy_health_array: Array[int] = [10, 30, 50, 150]
 var enemy_mana_array: Array[int] = [0, 0, 0, 0]
+var fixed_damages_array: Array[int] = [5, 10, 15, 25]
+#var fixed_damages_array: Array[int] = [100, 100,100, 100] # Hard Mode LOL
 # Sont remplie dans turn()
 var heroes: Array[Character]
 var enemies: Array[Character]
 
-
 func _ready():
 	
-	# Initialisation des joueurs par la function init de class Character
+	# Initialisation des heros avec class Character
 	for h in hero_name_array.size():
 		var name: String = hero_name_array.get(h)
 		var max_hp: int = hero_health_array.get(h)
@@ -26,7 +27,7 @@ func _ready():
 		var hero := Character.new(true, name, max_hp, max_mp)
 		heroes.append(hero)
 	
-	# Initialisation des ennemis par la function init de class Character
+	# Initialisation des ennemis avec class Character
 	for e in enemy_name_array.size():
 		var name: String = enemy_name_array.get(e)
 		var max_hp: int = enemy_health_array.get(e)
@@ -71,11 +72,11 @@ func _ready():
 	for w in heroes.size():
 		heroes.get(w).get_status()
 	
-	# Appel de la fonction "turn" 
+	# Démarrage du combat avec la fonction "turn" 
 	turn()
 
 func turn():
-	# Fusionne les 2 tableaux pour compter le nombre total de créatures en jeu
+	# Fusionne les 2 tableaux pour compter le nombre total de character en jeu
 	# Je garde ces variables ici pour moduler en fonction des morts ou nombres de character
 	var everyone: Array[Character] = heroes + enemies
 	var character_number: int = everyone.size()
@@ -84,7 +85,6 @@ func turn():
 	# On choisit un Character aléatoire dans la tableau fusionné
 	# On le retire du tableau 'everyone' pour ne plus resélectionner le meme
 	# On ajoute l'élement retirer au second tableau 'initiative'
-	# Quand initiative est vide on recommence un nouveau tour
 	print ("\nOrdre d'initiative : ")
 	for c in range(character_number):
 		var chosen_name: Character = everyone[randi() % everyone.size()]
@@ -95,23 +95,25 @@ func turn():
 	# Annonce le début du tour
 	print ("\nLe tour commence : ")
 	
-	# Compte le nom
+	# Chaque character effectue 1 action par tour
 	for i in range(character_number):
 		# Ajout de variable "active_character" pour simplifier la lecture du code
-		var active_character: Character = initiative[i]	
+		var active_character: Character = initiative[i]
 		print("C'est au tour de ", active_character.name, " ! ")
 		# Remove buff def si le personnage se défendait
 		active_character.isdefending = false
-		# Si le booléen de la variable membre isplayer est vrai on affiche les actions possible
+		# On vérifie si le character est un joueur
 		if active_character.isplayer == true:
 			$ACTIONS.visible = true
+			await _on_attack_button_pressed()
 			# await atk(active_character) or def(active_character) or popo() or magie()
-		# Si tout les ennemis sont mort
+		
+		# Si tout les ennemis sont mort on lance l'écran de victoire
 		if enemies.size() == 0:
 			win()
 		# Sinon l'ennemi attaque et choisi aléatoirement son action
 		else: 
-			$ACTIONS.visible = false
+			$ACTIONS.visible = false 
 			var rng = RandomNumberGenerator.new()
 			# Possibilité d'actions
 			var actions_array = [atk(active_character), def(active_character)]
@@ -119,13 +121,14 @@ func turn():
 			var weights = PackedFloat32Array([1, 0.25])
 			# Plus de chance d'attaquer que se défendre
 			actions_array[rng.rand_weighted(weights)]
-			# Si tout les héros sont mort
+			# Si tout les héros sont mort on lance l'écran de game over
 			if heroes.size() == 0:
 				lose()
-		# On recommence un tour si au moins un character est en vie dans une équipe
-		# turn()
+			# Sinon on recommence un tour
+			else:
+				turn()
+
 		
-			
 func atk(p_character: Character):
 	var attacker = p_character
 	
@@ -176,4 +179,9 @@ func win():
 	pass
 	
 func lose():
+	get_tree().change_scene_to_file("res://gameover.tscn")
 	pass
+	
+# Signal
+func _on_attack_button_pressed() -> void:
+	pass # Replace with function body.

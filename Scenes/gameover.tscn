@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://buqwbc64dcos5"]
+
+[ext_resource type="Script" uid="uid://d4jj87jhwncws" path="res://Scripts/intro_scene.gd" id="1_2oltb"]
+[ext_resource type="AudioStream" uid="uid://brq6qr05074hu" path="res://basic-ui/assets/Sounds/Game Over.ogg" id="3_2oltb"]
+[ext_resource type="Texture2D" uid="uid://dun8f1c181lou" path="res://assets/Sprites/nauris-amatnieks-plainscastlelandscape4x.jpg" id="3_vnjje"]
+
+[sub_resource type="Animation" id="Animation_2glrg"]
+resource_name = "Intro_Animation"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_o8unc"]
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b1u3c"]
+_data = {
+&"Intro_Animation": SubResource("Animation_2glrg"),
+&"RESET": SubResource("Animation_o8unc")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2oltb"]
+bg_color = Color(1, 1, 1, 0.45882353)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bsoon"]
+bg_color = Color(0.8474744, 0.84747446, 0.8474743, 1)
+border_width_left = 25
+border_width_top = 5
+border_width_right = 25
+border_width_bottom = 5
+border_color = Color(0.76240367, 0.76240367, 0.7624038, 1)
+border_blend = true
+corner_detail = 10
+
+[node name="Game Over" type="Control" unique_id=1552356944]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2oltb")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=819955973]
+visible = false
+top_level = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -50.0
+offset_right = 100.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="Background2" type="Sprite2D" parent="." unique_id=761069939]
+position = Vector2(812.33325, 462.18756)
+scale = Vector2(0.85335654, 0.85335654)
+texture = ExtResource("3_vnjje")
+metadata/_edit_lock_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=840219970]
+root_node = NodePath("../Overlay")
+libraries/ = SubResource("AnimationLibrary_b1u3c")
+autoplay = &"Intro_Animation"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1294360383]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -361.0
+offset_top = -87.5
+offset_right = 361.0
+offset_bottom = 87.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverMessage" type="Label" parent="VBoxContainer" unique_id=2081281233]
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.0031562939, 0.0014438524, 0, 1)
+theme_override_font_sizes/font_size = 100
+theme_override_styles/normal = SubResource("StyleBoxFlat_2oltb")
+text = "GAME OVER"
+
+[node name="RetryButton" type="Button" parent="VBoxContainer" unique_id=1429671985]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_bsoon")
+action_mode = 0
+text = "Try Again ?"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1854221956]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_bsoon")
+action_mode = 0
+text = "Quit"
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="VBoxContainer/QuitButton" unique_id=1359263153]
+oversampling_override = 1.0
+initial_position = 1
+size = Vector2i(400, 150)
+visible = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=720649922]
+stream = ExtResource("3_2oltb")
+volume_db = -10.0
+autoplay = true
+parameters/looping = true
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="pressed" from="VBoxContainer/RetryButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="canceled" from="VBoxContainer/QuitButton/ConfirmationDialog" to="." method="_on_confirmation_dialog_canceled"]
+[connection signal="confirmed" from="VBoxContainer/QuitButton/ConfirmationDialog" to="." method="_on_confirmation_dialog_confirmed"]
