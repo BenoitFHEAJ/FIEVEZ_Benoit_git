@@ -3,12 +3,14 @@ extends Node2D
 # TO DO générer les array de stat hero name via fichier
 # Variables heros
 var hero_name_array: Array[String] = ["Djidane", "Bibi", "Steiner", "Dagga"]
+var hero_node_array: Array[Node]
 var hero_health_array: Array[int] = [100, 80, 120, 70]
 var hero_mana_array: Array[int] = [50, 150, 30, 120]
 var weapons_array: Array[String] = ["Dague", "Baton", "Epee", "Masse"]
 var weapons_damages_array: Array[int] = [6, 2, 8, 4]
 # Variables enemies
 var enemy_name_array: Array[String] = ["Blob"] #"Gobelin", "Ghost", "Dark Knight"]
+var enemy_node_array: Array[Node]
 var enemy_health_array: Array[int] = [10, 30, 50, 150]
 var enemy_mana_array: Array[int] = [0, 0, 0, 0]
 var fixed_damages_array: Array[int] = [5, 10, 15, 25]
@@ -18,21 +20,27 @@ var heroes: Array[Character]
 var enemies: Array[Character]
 
 func _ready():
+	hero_node_array = [$DjidaneSprite, $BibiSprite, $SteinerSprite, $DaggaSprite]
+	enemy_node_array = [$BlobSprite, $GobelinSprite, $GhostSprite, $DarkKnightSprite]
 	
-	# Initialisation Character et remplissage du tableau heroes
+	# Initialisation instance Character et remplissage du tableau heroes
 	for h in hero_name_array.size():
 		var name: String = hero_name_array.get(h)
+		var node = hero_node_array.get(h) 
+		var vec2: Vector2 = node.global_position
 		var max_hp: int = hero_health_array.get(h)
 		var max_mp: int  = hero_mana_array.get(h)
-		var hero := Character.new(true, name, max_hp, max_mp)
+		var hero := Character.new(true, vec2, name, max_hp, max_mp)
 		heroes.append(hero)
 	
-	# Initialisation Character et remplissage du tableau ennemies
+	# Initialisation instance Character et remplissage du tableau ennemies
 	for e in enemy_name_array.size():
 		var name: String = enemy_name_array.get(e)
+		var node = enemy_node_array.get(e) 
+		var vec2: Vector2 = node.global_position
 		var max_hp: int = enemy_health_array.get(e)
 		var max_mp: int  = enemy_mana_array.get(e)
-		var enemy := Character.new(false, name, max_hp, max_mp)
+		var enemy := Character.new(false, vec2, name, max_hp, max_mp)
 		enemies.append(enemy)
 	
 	# Equipements des armes 
@@ -77,6 +85,7 @@ func _ready():
 
 func turn():
 	
+	# Check si une équipe est éliminée
 	if enemies.size() == 0:
 		win()
 		return
@@ -104,6 +113,7 @@ func turn():
 	
 	# Chaque character effectue 1 action par tour
 	for i in range(character_number):
+		# Check si une équipe est éliminée
 		if enemies.size() == 0:
 			win()
 			return
@@ -131,6 +141,7 @@ func turn():
 			var weights = PackedFloat32Array([1, 0.25])
 			# Plus de chance d'attaquer que se défendre
 			actions_array[rng.rand_weighted(weights)]
+	# Recommence un tour
 	turn()
 		
 func atk(p_character: Character):
@@ -146,8 +157,11 @@ func atk(p_character: Character):
 	
 	# To Do Appliquer une priorité d'attaque en fonction des PV
 	# var weights = PackedFloat32Array([1, 0.25]) 
+	
+	# Choix d'une cible aléatoire
 	var target = target_array[randi() % target_array.size()] # Cible Alea
-	var dmg_done:int = attacker.weapon_damage
+	# Rempli la variable avec dégats arme du character
+	var dmg_done:int = attacker.weapon_damage 
 	
 	#Affiche Un message indiquant qui tape qui et les dégats
 	print( 
@@ -165,24 +179,15 @@ func def(p_character: Character):
 	# Quand la variable isdefending est vrai le joueur recevra moitié moins de dégats.
 	p_character.isdefending = true
 
-func magie():
+func magie(p_character: Character):
 	#DMG const contre targets
 	#DMG augmente avec niveaux +1 par NIV
 	pass
 
-func popo():
+func popo(p_character: Character):
 	#Rend X pv a target
 	pass
-	
-func wincheck():
-	pass
-	if enemies.size() == 0:
-		win()
-		return
-	elif heroes.size() == 0:
-		lose()
-		return
-	
+
 func win():
 	# award level
 	# award items
@@ -192,7 +197,7 @@ func win():
 	return
 	
 func lose():
-	print ("Bouuuh t'as perdu gros nul !")
+	print ("Bouuuh t'as perdu...")
 	get_tree().change_scene_to_file("res://Scenes/gameover.tscn")
 	
 # Signal

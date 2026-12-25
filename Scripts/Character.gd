@@ -13,8 +13,9 @@ var max_mp: int
 var weapon: String = "Rien"
 var weapon_damage: int = 1
 
-func _init(p_isplayer:bool, p_name:String, p_max_hp:int, p_max_mp:int):
+func _init(p_isplayer:bool,p_vec2:Vector2, p_name:String, p_max_hp:int, p_max_mp:int):
 	isplayer = p_isplayer
+	position = p_vec2
 	name = p_name
 	hp = p_max_hp
 	max_hp = p_max_hp
@@ -23,6 +24,7 @@ func _init(p_isplayer:bool, p_name:String, p_max_hp:int, p_max_mp:int):
 
 func get_status():
 	print(
+	"Position", position,
 	"Status : \t", name,
 	"\t HP ", str(hp), "/", str(max_hp),
 	"\t MP ", str(mp), "/", str(max_mp),
@@ -45,10 +47,16 @@ func healthchange(p_amount:int):
 	else:
 		print (name, " a encore ", hp, "pv")
 
-static func manachange():
-	pass
-	#Regen Mana chaque tour ?
+func manachange(p_amount:int):
+	var amount = p_amount
+	mp = mp - amount
+	# Update mp avec clampi pour ne pas avoir de valeur négative ou dépasser les max_mp
+	mp = clampi(mp, 0, max_mp)
 
 func dead():
 	isalive = false
 	print (name, " est mort RIP petite ange")
+	
+func rez():
+	isalive = true
+	print (name, " a été ramené à la vie !")
