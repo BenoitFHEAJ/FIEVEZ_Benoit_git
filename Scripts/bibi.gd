@@ -1,5 +1,11 @@
 extends TextureRect
 
+@export var character_name: String = "Bibi"
+@export var health: int = 80
+@export var mana: int = 150
+@export var weapon_name: String = "Baton"
+@export var weapon_damage: int = 2
+
 #func magie_noir
 #feu
 #glace

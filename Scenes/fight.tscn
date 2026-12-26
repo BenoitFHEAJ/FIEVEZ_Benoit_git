@@ -4,56 +4,24 @@
 [ext_resource type="Texture2D" uid="uid://bh5d7eemilwge" path="res://assets/Sprites/nauris-amatnieks-forestbattlebackground.jpg" id="2_x3o65"]
 [ext_resource type="Theme" uid="uid://ddy7x27cldfhc" path="res://basic-ui/ButtonBlueTheme.tres" id="3_ie2cm"]
 [ext_resource type="PackedScene" uid="uid://bbmucq5rgl3jh" path="res://Scenes/player_ui.tscn" id="3_snmxj"]
-[ext_resource type="Texture2D" uid="uid://blii8dlgubf82" path="res://assets/UI Adventure Pack/PNG/barBack_horizontalMid.png" id="4_snmxj"]
-[ext_resource type="Texture2D" uid="uid://cibkrfhaqbty4" path="res://assets/UI Adventure Pack/PNG/barGreen_horizontalMid.png" id="5_jllt1"]
+[ext_resource type="PackedScene" uid="uid://cj2y0xn1o03fy" path="res://Scenes/enemy_ui.tscn" id="4_k0v31"]
 [ext_resource type="Texture2D" uid="uid://bbbgrirhvo6tp" path="res://assets/Micro Roguelike/Tiles/Colored/tile_0135.png" id="7_f1m3e"]
-[ext_resource type="Texture2D" uid="uid://q3fxdj3hkhua" path="res://assets/Sprites/RO_KnightOfAbyss29.webp" id="7_nwqqt"]
 [ext_resource type="Script" uid="uid://bqc3m5ykj75f6" path="res://Scripts/tour_message.gd" id="7_snmxj"]
-[ext_resource type="Texture2D" uid="uid://b2q10dvtbsm88" path="res://assets/Sprites/RO_Goblin229.webp" id="8_f1m3e"]
-[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scripts/outline.gdshader" id="8_x3o65"]
-[ext_resource type="Texture2D" uid="uid://d3b1ldwpue7jd" path="res://assets/Sprites/RO_Whisper29.webp" id="9_1mhqg"]
-[ext_resource type="Texture2D" uid="uid://4po2sbgdw5i8" path="res://assets/Sprites/steiner.png" id="10_snmxj"]
-[ext_resource type="Texture2D" uid="uid://d2nphpug2e4ps" path="res://assets/Sprites/RO_Poring29.webp" id="10_vc7yv"]
-[ext_resource type="Script" uid="uid://bk148dp3ce803" path="res://Scripts/bibi.gd" id="12_hqdwo"]
-[ext_resource type="Script" uid="uid://dqdigffcl2fg2" path="res://Scripts/steiner.gd" id="14_upfy7"]
-[ext_resource type="Texture2D" uid="uid://dvev3aipu1dpe" path="res://assets/Sprites/dagga.png" id="15_vckhy"]
-[ext_resource type="Script" uid="uid://shtiyge2cuym" path="res://Scripts/dagga.gd" id="16_h11eq"]
-[ext_resource type="Texture2D" uid="uid://jy53km41tmyx" path="res://assets/Sprites/djidane.png" id="17_dxg1v"]
-[ext_resource type="Script" uid="uid://cpxtp0sc5dv5w" path="res://Scripts/djidane.gd" id="18_mbfv3"]
+[ext_resource type="PackedScene" uid="uid://cnbeixq2qg2x6" path="res://Scenes/steiner.tscn" id="8_etm4k"]
+[ext_resource type="PackedScene" uid="uid://d3ong7lhp3sc2" path="res://Scenes/bibi.tscn" id="9_uaijm"]
+[ext_resource type="PackedScene" uid="uid://dxhm33l7atjki" path="res://Scenes/djidane.tscn" id="10_b1qpm"]
+[ext_resource type="PackedScene" uid="uid://dnxyout66hphw" path="res://Scenes/dagga.tscn" id="11_x3o65"]
+[ext_resource type="PackedScene" uid="uid://bvglvsni1hidm" path="res://Scenes/blob.tscn" id="12_ie2cm"]
+[ext_resource type="PackedScene" uid="uid://wf03ocadwabl" path="res://Scenes/black_knight.tscn" id="13_snmxj"]
+[ext_resource type="PackedScene" uid="uid://l8501eel7eo0" path="res://Scenes/ghost.tscn" id="14_jllt1"]
+[ext_resource type="PackedScene" uid="uid://dvx1igrx25hc6" path="res://Scenes/gobelin.tscn" id="15_balwp"]
 [ext_resource type="AudioStream" uid="uid://2p610xlycenv" path="res://basic-ui/assets/Sounds/Retro Comedy.ogg" id="19_sshml"]
 [ext_resource type="AudioStream" uid="uid://5r5kiepbk2oj" path="res://basic-ui/assets/Sounds/impactPlate_medium_000.ogg" id="20_btpul"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dkuow"]
 bg_color = Color(7.7608867, 2.821938, 2.9962537, 0.25882354)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_f1m3e"]
-shader = ExtResource("8_x3o65")
-shader_parameter/outline_enabled = false
-shader_parameter/outline_color = Color(1, 0.8, 0, 1)
-shader_parameter/outline_width = 2.0
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jllt1"]
-load_path = "res://.godot/imported/bibi.png-639baa44bc729dcf802b1e0ca819ad51.ctex"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1mhqg"]
-shader = ExtResource("8_x3o65")
-shader_parameter/outline_enabled = false
-shader_parameter/outline_color = Color(1, 0.8, 0, 1)
-shader_parameter/outline_width = 2.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_nwqqt"]
-shader = ExtResource("8_x3o65")
-shader_parameter/outline_enabled = false
-shader_parameter/outline_color = Color(1, 0.8, 0, 1)
-shader_parameter/outline_width = 2.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_balwp"]
-shader = ExtResource("8_x3o65")
-shader_parameter/outline_enabled = false
-shader_parameter/outline_color = Color(1, 0.8, 0, 1)
-shader_parameter/outline_width = 2.0
-
-[node name="Node2D" type="Node2D" unique_id=39613130]
+[node name="FightScene" type="Node2D" unique_id=39613130]
 script = ExtResource("1_b1qpm")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1161308365]
@@ -72,180 +40,7 @@ metadata/_edit_lock_ = true
 
 [node name="PlayerUI" parent="." unique_id=1818909360 instance=ExtResource("3_snmxj")]
 
-[node name="EnemyUI" type="VBoxContainer" parent="." unique_id=198054838]
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 520.0
-offset_bottom = 96.0
-metadata/_edit_use_anchors_ = true
-
-[node name="HBoxEnemyHUD" type="HBoxContainer" parent="EnemyUI" unique_id=1570654972]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="EnemyUI/HBoxEnemyHUD" unique_id=1168271857]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
-theme_override_font_sizes/font_size = 24
-text = "NAME"
-
-[node name="HSplitContainer" type="HSplitContainer" parent="EnemyUI/HBoxEnemyHUD" unique_id=1898287379]
-custom_minimum_size = Vector2(120, 0)
-layout_mode = 2
-
-[node name="Label2" type="Label" parent="EnemyUI/HBoxEnemyHUD" unique_id=489923781]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
-theme_override_font_sizes/font_size = 24
-text = "HEALTH"
-horizontal_alignment = 2
-
-[node name="Enemy 1" type="HBoxContainer" parent="EnemyUI" unique_id=872735134]
-layout_mode = 2
-theme = ExtResource("3_ie2cm")
-
-[node name="EnemyName" type="Label" parent="EnemyUI/Enemy 1" unique_id=823698662]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-layout_mode = 2
-size_flags_vertical = 0
-theme = ExtResource("3_ie2cm")
-theme_override_font_sizes/font_size = 24
-text = "ENEMY 1"
-
-[node name="HSplitContainer" type="HSplitContainer" parent="EnemyUI/Enemy 1" unique_id=1017171635]
-custom_minimum_size = Vector2(30, 0)
-layout_mode = 2
-
-[node name="HealthBar" type="TextureProgressBar" parent="EnemyUI/Enemy 1" unique_id=330155804]
-visible = false
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 5)
-texture_under = ExtResource("4_snmxj")
-texture_over = ExtResource("5_jllt1")
-texture_progress = ExtResource("5_jllt1")
-
-[node name="HP_Text_Enemy" type="Label" parent="EnemyUI/Enemy 1" unique_id=1929336160]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
-theme_override_font_sizes/font_size = 24
-text = "100/100"
-horizontal_alignment = 2
-
-[node name="Enemy 2" type="HBoxContainer" parent="EnemyUI" unique_id=221049452]
-layout_mode = 2
-theme = ExtResource("3_ie2cm")
-
-[node name="EnemyName" type="Label" parent="EnemyUI/Enemy 2" unique_id=1178481420]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-layout_mode = 2
-size_flags_vertical = 0
-theme = ExtResource("3_ie2cm")
-theme_override_font_sizes/font_size = 24
-text = "ENEMY 2"
-
-[node name="HSplitContainer" type="HSplitContainer" parent="EnemyUI/Enemy 2" unique_id=888532968]
-custom_minimum_size = Vector2(30, 0)
-layout_mode = 2
-
-[node name="HealthBar" type="TextureProgressBar" parent="EnemyUI/Enemy 2" unique_id=1795809147]
-visible = false
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 5)
-texture_under = ExtResource("4_snmxj")
-texture_over = ExtResource("5_jllt1")
-texture_progress = ExtResource("5_jllt1")
-
-[node name="HP_Text_Enemy" type="Label" parent="EnemyUI/Enemy 2" unique_id=122300190]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
-theme_override_font_sizes/font_size = 24
-text = "100/100"
-horizontal_alignment = 2
-
-[node name="Enemy 3" type="HBoxContainer" parent="EnemyUI" unique_id=427465309]
-layout_mode = 2
-theme = ExtResource("3_ie2cm")
-
-[node name="EnemyName" type="Label" parent="EnemyUI/Enemy 3" unique_id=1734120407]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-layout_mode = 2
-size_flags_vertical = 0
-theme = ExtResource("3_ie2cm")
-theme_override_font_sizes/font_size = 24
-text = "ENEMY 3"
-
-[node name="HSplitContainer" type="HSplitContainer" parent="EnemyUI/Enemy 3" unique_id=976572702]
-custom_minimum_size = Vector2(30, 0)
-layout_mode = 2
-
-[node name="HealthBar" type="TextureProgressBar" parent="EnemyUI/Enemy 3" unique_id=291070448]
-visible = false
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 5)
-texture_under = ExtResource("4_snmxj")
-texture_over = ExtResource("5_jllt1")
-texture_progress = ExtResource("5_jllt1")
-
-[node name="HP_Text_Enemy" type="Label" parent="EnemyUI/Enemy 3" unique_id=267331110]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
-theme_override_font_sizes/font_size = 24
-text = "100/100"
-horizontal_alignment = 2
-
-[node name="Enemy 4" type="HBoxContainer" parent="EnemyUI" unique_id=780325504]
-layout_mode = 2
-theme = ExtResource("3_ie2cm")
-
-[node name="EnemyName" type="Label" parent="EnemyUI/Enemy 4" unique_id=567278209]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-layout_mode = 2
-size_flags_vertical = 0
-theme = ExtResource("3_ie2cm")
-theme_override_font_sizes/font_size = 24
-text = "ENEMY 4"
-
-[node name="HSplitContainer" type="HSplitContainer" parent="EnemyUI/Enemy 4" unique_id=279365955]
-custom_minimum_size = Vector2(30, 0)
-layout_mode = 2
-
-[node name="HealthBar" type="TextureProgressBar" parent="EnemyUI/Enemy 4" unique_id=364840586]
-visible = false
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 5)
-texture_under = ExtResource("4_snmxj")
-texture_over = ExtResource("5_jllt1")
-texture_progress = ExtResource("5_jllt1")
-
-[node name="HP_Text_Enemy" type="Label" parent="EnemyUI/Enemy 4" unique_id=773461523]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
-theme_override_font_sizes/font_size = 24
-text = "100/100"
-horizontal_alignment = 2
+[node name="EnemyUI" parent="." unique_id=1315698215 instance=ExtResource("4_k0v31")]
 
 [node name="TourMessage" type="Label" parent="." unique_id=656111465]
 visible = false
@@ -328,91 +123,22 @@ custom_minimum_size = Vector2(600, 300)
 custom_maximum_size = Vector2(600, 300)
 layout_mode = 2
 
-[node name="SteinerSprite" type="TextureRect" parent="HeroesSpriteContainer/TopHBoxContainer" unique_id=138460611]
+[node name="SteinerSprite" parent="HeroesSpriteContainer/TopHBoxContainer" unique_id=1525079387 instance=ExtResource("8_etm4k")]
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_scale = Vector2(1.2, 1.2)
-texture = ExtResource("10_snmxj")
-expand_mode = 2
-stretch_mode = 5
-script = ExtResource("14_upfy7")
 
-[node name="SteinerButton" type="TextureButton" parent="HeroesSpriteContainer/TopHBoxContainer/SteinerSprite" unique_id=838235304]
-material = SubResource("ShaderMaterial_f1m3e")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_default_cursor_shape = 2
-action_mode = 0
-
-[node name="BibiSprite" type="TextureRect" parent="HeroesSpriteContainer/TopHBoxContainer" unique_id=2086341470]
+[node name="BibiSprite" parent="HeroesSpriteContainer/TopHBoxContainer" unique_id=1883307887 instance=ExtResource("9_uaijm")]
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.9, 0.9)
-texture = SubResource("CompressedTexture2D_jllt1")
-expand_mode = 2
-stretch_mode = 5
-script = ExtResource("12_hqdwo")
-
-[node name="BibiButton" type="TextureButton" parent="HeroesSpriteContainer/TopHBoxContainer/BibiSprite" unique_id=1717549014]
-material = SubResource("ShaderMaterial_1mhqg")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-mouse_default_cursor_shape = 2
-action_mode = 0
 
 [node name="BotHBoxContainer" type="HBoxContainer" parent="HeroesSpriteContainer" unique_id=521553047]
 custom_minimum_size = Vector2(600, 300)
 custom_maximum_size = Vector2(600, 300)
 layout_mode = 2
 
-[node name="DjidaneSprite" type="TextureRect" parent="HeroesSpriteContainer/BotHBoxContainer" unique_id=211793523]
+[node name="DjidaneSprite" parent="HeroesSpriteContainer/BotHBoxContainer" unique_id=995769544 instance=ExtResource("10_b1qpm")]
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_scale = Vector2(1.1, 1.1)
-texture = ExtResource("17_dxg1v")
-expand_mode = 2
-stretch_mode = 5
-script = ExtResource("18_mbfv3")
 
-[node name="DjidaneButton" type="TextureButton" parent="HeroesSpriteContainer/BotHBoxContainer/DjidaneSprite" unique_id=1565999074]
-material = SubResource("ShaderMaterial_nwqqt")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_default_cursor_shape = 2
-action_mode = 0
-
-[node name="DaggaSprite" type="TextureRect" parent="HeroesSpriteContainer/BotHBoxContainer" unique_id=942476659]
+[node name="DaggaSprite" parent="HeroesSpriteContainer/BotHBoxContainer" unique_id=594861158 instance=ExtResource("11_x3o65")]
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.9, 0.9)
-texture = ExtResource("15_vckhy")
-stretch_mode = 5
-script = ExtResource("16_h11eq")
-
-[node name="DaggaButton" type="TextureButton" parent="HeroesSpriteContainer/BotHBoxContainer/DaggaSprite" unique_id=669315952]
-material = SubResource("ShaderMaterial_balwp")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_default_cursor_shape = 2
-action_mode = 0
 
 [node name="EnemiesSpriteContainer" type="VBoxContainer" parent="." unique_id=355951596]
 custom_minimum_size = Vector2(600, 600)
@@ -429,95 +155,22 @@ custom_minimum_size = Vector2(600, 300)
 custom_maximum_size = Vector2(600, 300)
 layout_mode = 2
 
-[node name="BlackNightSprite" type="TextureRect" parent="EnemiesSpriteContainer/TopHBoxContainer" unique_id=1725490094]
+[node name="BlobSprite" parent="EnemiesSpriteContainer/TopHBoxContainer" unique_id=35825020 instance=ExtResource("12_ie2cm")]
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_scale = Vector2(1.2, 1.2)
-texture = ExtResource("7_nwqqt")
-expand_mode = 2
-stretch_mode = 5
-flip_h = true
-script = ExtResource("14_upfy7")
 
-[node name="BlackKnightButton" type="TextureButton" parent="EnemiesSpriteContainer/TopHBoxContainer/BlackNightSprite" unique_id=628714140]
-material = SubResource("ShaderMaterial_f1m3e")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_default_cursor_shape = 2
-action_mode = 0
-
-[node name="BlobSprite" type="TextureRect" parent="EnemiesSpriteContainer/TopHBoxContainer" unique_id=846975833]
+[node name="BlackKnightSprite" parent="EnemiesSpriteContainer/TopHBoxContainer" unique_id=1745213313 instance=ExtResource("13_snmxj")]
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.5, 0.5)
-texture = ExtResource("10_vc7yv")
-expand_mode = 2
-stretch_mode = 5
-flip_h = true
-script = ExtResource("12_hqdwo")
-
-[node name="BlobButton" type="TextureButton" parent="EnemiesSpriteContainer/TopHBoxContainer/BlobSprite" unique_id=101736688]
-material = SubResource("ShaderMaterial_1mhqg")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-mouse_default_cursor_shape = 2
-action_mode = 0
 
 [node name="BotHBoxContainer" type="HBoxContainer" parent="EnemiesSpriteContainer" unique_id=86570190]
 custom_minimum_size = Vector2(600, 300)
 custom_maximum_size = Vector2(600, 300)
 layout_mode = 2
 
-[node name="GhostSprite" type="TextureRect" parent="EnemiesSpriteContainer/BotHBoxContainer" unique_id=1667699108]
+[node name="GhostSprite" parent="EnemiesSpriteContainer/BotHBoxContainer" unique_id=1866763339 instance=ExtResource("14_jllt1")]
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.7, 0.7)
-texture = ExtResource("9_1mhqg")
-expand_mode = 2
-stretch_mode = 5
-flip_h = true
-script = ExtResource("18_mbfv3")
 
-[node name="GhostButton" type="TextureButton" parent="EnemiesSpriteContainer/BotHBoxContainer/GhostSprite" unique_id=826408902]
-material = SubResource("ShaderMaterial_nwqqt")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_default_cursor_shape = 2
-action_mode = 0
-
-[node name="GobelinSprite" type="TextureRect" parent="EnemiesSpriteContainer/BotHBoxContainer" unique_id=631309159]
+[node name="GobelinSprite" parent="EnemiesSpriteContainer/BotHBoxContainer" unique_id=396736659 instance=ExtResource("15_balwp")]
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.7, 0.7)
-texture = ExtResource("8_f1m3e")
-stretch_mode = 5
-flip_h = true
-script = ExtResource("16_h11eq")
-
-[node name="GobelinButton" type="TextureButton" parent="EnemiesSpriteContainer/BotHBoxContainer/GobelinSprite" unique_id=334515746]
-material = SubResource("ShaderMaterial_balwp")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_default_cursor_shape = 2
-action_mode = 0
 
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1716712335]
 stream = ExtResource("19_sshml")
@@ -535,19 +188,3 @@ volume_db = -80.0
 
 [connection signal="draw" from="TourMessage" to="TourMessage" method="_on_draw"]
 [connection signal="pressed" from="ACTIONS/AttackButton" to="." method="_on_attack_button_pressed"]
-[connection signal="mouse_entered" from="HeroesSpriteContainer/TopHBoxContainer/SteinerSprite/SteinerButton" to="HeroesSpriteContainer/TopHBoxContainer/SteinerSprite/SteinerButton" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="HeroesSpriteContainer/TopHBoxContainer/SteinerSprite/SteinerButton" to="HeroesSpriteContainer/TopHBoxContainer/SteinerSprite/SteinerButton" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="HeroesSpriteContainer/TopHBoxContainer/BibiSprite/BibiButton" to="HeroesSpriteContainer/TopHBoxContainer/BibiSprite/BibiButton" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="HeroesSpriteContainer/TopHBoxContainer/BibiSprite/BibiButton" to="HeroesSpriteContainer/TopHBoxContainer/BibiSprite/BibiButton" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="HeroesSpriteContainer/BotHBoxContainer/DjidaneSprite/DjidaneButton" to="HeroesSpriteContainer/BotHBoxContainer/DjidaneSprite/DjidaneButton" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="HeroesSpriteContainer/BotHBoxContainer/DjidaneSprite/DjidaneButton" to="HeroesSpriteContainer/BotHBoxContainer/DjidaneSprite/DjidaneButton" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="HeroesSpriteContainer/BotHBoxContainer/DaggaSprite/DaggaButton" to="HeroesSpriteContainer/BotHBoxContainer/DaggaSprite/DaggaButton" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="HeroesSpriteContainer/BotHBoxContainer/DaggaSprite/DaggaButton" to="HeroesSpriteContainer/BotHBoxContainer/DaggaSprite/DaggaButton" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="EnemiesSpriteContainer/TopHBoxContainer/BlackNightSprite/BlackKnightButton" to="EnemiesSpriteContainer/TopHBoxContainer/BlackNightSprite/BlackKnightButton" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="EnemiesSpriteContainer/TopHBoxContainer/BlackNightSprite/BlackKnightButton" to="EnemiesSpriteContainer/TopHBoxContainer/BlackNightSprite/BlackKnightButton" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="EnemiesSpriteContainer/TopHBoxContainer/BlobSprite/BlobButton" to="EnemiesSpriteContainer/TopHBoxContainer/BlobSprite/BlobButton" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="EnemiesSpriteContainer/TopHBoxContainer/BlobSprite/BlobButton" to="EnemiesSpriteContainer/TopHBoxContainer/BlobSprite/BlobButton" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="EnemiesSpriteContainer/BotHBoxContainer/GhostSprite/GhostButton" to="EnemiesSpriteContainer/BotHBoxContainer/GhostSprite/GhostButton" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="EnemiesSpriteContainer/BotHBoxContainer/GhostSprite/GhostButton" to="EnemiesSpriteContainer/BotHBoxContainer/GhostSprite/GhostButton" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="EnemiesSpriteContainer/BotHBoxContainer/GobelinSprite/GobelinButton" to="EnemiesSpriteContainer/BotHBoxContainer/GobelinSprite/GobelinButton" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="EnemiesSpriteContainer/BotHBoxContainer/GobelinSprite/GobelinButton" to="EnemiesSpriteContainer/BotHBoxContainer/GobelinSprite/GobelinButton" method="_on_mouse_exited"]

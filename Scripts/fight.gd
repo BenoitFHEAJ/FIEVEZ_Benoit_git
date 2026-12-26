@@ -1,5 +1,15 @@
 extends Node2D
 
+@export var hero_1 : PackedScene
+@export var hero_2 : PackedScene
+@export var hero_3 : PackedScene
+@export var hero_4 : PackedScene
+
+@export var enemy_1 : PackedScene
+@export var enemy_2 : PackedScene
+@export var enemy_3 : PackedScene
+@export var enemy_4 : PackedScene
+
 # TODO générer les array de stat hero name via fichier
 # Variables heros
 var hero_name_array: Array[String] = ["Djidane", "Bibi", "Steiner", "Dagga"]
@@ -264,7 +274,7 @@ func win():
 	# award items
 	# Goes Back to game scene
 	print ("GG t'as gagné !")
-	@onready get_tree().change_scene_to_file("res://Scenes/game.tscn")
+	get_tree().change_scene_to_file("res://Scenes/game.tscn")
 	return
 	
 func lose():

@@ -1,5 +1,11 @@
 extends TextureRect
 
+@export var character_name: String = "Djidane"
+@export var health: int = 100
+@export var mana: int = 50
+@export var weapon_name: String = "Dague"
+@export var weapon_damage: int = 6
+
 #func Thief_Skill
 #Vol
 #Vitesse
