@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dnxyout66hphw"]
+
+[ext_resource type="Texture2D" uid="uid://dvev3aipu1dpe" path="res://assets/Sprites/dagga.png" id="1_ws70e"]
+[ext_resource type="Script" uid="uid://shtiyge2cuym" path="res://Scripts/dagga.gd" id="2_fnere"]
+[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scripts/outline.gdshader" id="3_tgamw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_balwp"]
+shader = ExtResource("3_tgamw")
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 0.8, 0, 1)
+shader_parameter/outline_width = 2.0
+
+[node name="DaggaSprite" type="TextureRect" unique_id=594861158]
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.9, 0.9)
+texture = ExtResource("1_ws70e")
+stretch_mode = 5
+script = ExtResource("2_fnere")
+
+[node name="DaggaButton" type="TextureButton" parent="." unique_id=75922445]
+material = SubResource("ShaderMaterial_balwp")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+action_mode = 0
+
+[connection signal="mouse_entered" from="DaggaButton" to="DaggaButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="DaggaButton" to="DaggaButton" method="_on_mouse_exited"]

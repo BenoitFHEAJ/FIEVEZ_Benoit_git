@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://bltoaxx84sle4" path="res://Scripts/fight.gd" id="1_b1qpm"]
 [ext_resource type="Texture2D" uid="uid://bh5d7eemilwge" path="res://assets/Sprites/nauris-amatnieks-forestbattlebackground.jpg" id="2_x3o65"]
 [ext_resource type="Theme" uid="uid://ddy7x27cldfhc" path="res://basic-ui/ButtonBlueTheme.tres" id="3_ie2cm"]
+[ext_resource type="PackedScene" uid="uid://bbmucq5rgl3jh" path="res://Scenes/player_ui.tscn" id="3_snmxj"]
 [ext_resource type="Texture2D" uid="uid://blii8dlgubf82" path="res://assets/UI Adventure Pack/PNG/barBack_horizontalMid.png" id="4_snmxj"]
 [ext_resource type="Texture2D" uid="uid://cibkrfhaqbty4" path="res://assets/UI Adventure Pack/PNG/barGreen_horizontalMid.png" id="5_jllt1"]
-[ext_resource type="Texture2D" uid="uid://c8luj65fvkh1q" path="res://assets/UI Adventure Pack/PNG/barBlue_horizontalBlue.png" id="6_balwp"]
 [ext_resource type="Texture2D" uid="uid://bbbgrirhvo6tp" path="res://assets/Micro Roguelike/Tiles/Colored/tile_0135.png" id="7_f1m3e"]
 [ext_resource type="Texture2D" uid="uid://q3fxdj3hkhua" path="res://assets/Sprites/RO_KnightOfAbyss29.webp" id="7_nwqqt"]
 [ext_resource type="Script" uid="uid://bqc3m5ykj75f6" path="res://Scripts/tour_message.gd" id="7_snmxj"]
@@ -70,294 +70,7 @@ texture = ExtResource("2_x3o65")
 flip_h = true
 metadata/_edit_lock_ = true
 
-[node name="PlayerUI" type="VBoxContainer" parent="." unique_id=1750803194]
-offset_left = 980.0
-offset_top = 6.0
-offset_right = 1574.0
-offset_bottom = 90.0
-metadata/_edit_use_anchors_ = true
-
-[node name="HBoxPlayerHUD" type="HBoxContainer" parent="PlayerUI" unique_id=457224421]
-layout_mode = 2
-
-[node name="NAME" type="Label" parent="PlayerUI/HBoxPlayerHUD" unique_id=1438757793]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
-theme_override_font_sizes/font_size = 24
-text = "NAME"
-
-[node name="HSplitContainer3" type="HSplitContainer" parent="PlayerUI/HBoxPlayerHUD" unique_id=587921827]
-custom_minimum_size = Vector2(185, 0)
-layout_mode = 2
-
-[node name="HEALTH" type="Label" parent="PlayerUI/HBoxPlayerHUD" unique_id=425871640]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
-theme_override_font_sizes/font_size = 24
-text = "HEALTH"
-
-[node name="HSplitContainer4" type="HSplitContainer" parent="PlayerUI/HBoxPlayerHUD" unique_id=61624514]
-custom_minimum_size = Vector2(110, 0)
-layout_mode = 2
-
-[node name="MANA" type="Label" parent="PlayerUI/HBoxPlayerHUD" unique_id=1102646997]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
-theme_override_font_sizes/font_size = 24
-text = "MANA"
-horizontal_alignment = 2
-
-[node name="Player 1" type="HBoxContainer" parent="PlayerUI" unique_id=1572432714]
-layout_mode = 2
-theme = ExtResource("3_ie2cm")
-
-[node name="PlayerName" type="Label" parent="PlayerUI/Player 1" unique_id=1643259759]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-layout_mode = 2
-size_flags_vertical = 0
-theme = ExtResource("3_ie2cm")
-theme_override_font_sizes/font_size = 24
-text = "PLAYER 1 "
-
-[node name="HSplitContainer" type="HSplitContainer" parent="PlayerUI/Player 1" unique_id=942514030]
-custom_minimum_size = Vector2(90, 0)
-layout_mode = 2
-
-[node name="HealthBar" type="TextureProgressBar" parent="PlayerUI/Player 1" unique_id=2072661592]
-visible = false
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 5)
-texture_under = ExtResource("4_snmxj")
-texture_over = ExtResource("5_jllt1")
-texture_progress = ExtResource("5_jllt1")
-
-[node name="HP_Text" type="Label" parent="PlayerUI/Player 1" unique_id=976909340]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-clip_contents = true
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
-theme_override_font_sizes/font_size = 24
-text = "100/100"
-horizontal_alignment = 2
-
-[node name="HSplitContainer2" type="HSplitContainer" parent="PlayerUI/Player 1" unique_id=1930361425]
-custom_minimum_size = Vector2(45, 0)
-layout_mode = 2
-
-[node name="ManaBar" type="TextureProgressBar" parent="PlayerUI/Player 1" unique_id=1472257130]
-visible = false
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 5)
-texture_under = ExtResource("4_snmxj")
-texture_over = ExtResource("6_balwp")
-texture_progress = ExtResource("6_balwp")
-
-[node name="MP_Text" type="Label" parent="PlayerUI/Player 1" unique_id=1059315292]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-clip_contents = true
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0, 1, 1, 1)
-theme_override_font_sizes/font_size = 24
-text = "100/100"
-horizontal_alignment = 2
-
-[node name="Player 2" type="HBoxContainer" parent="PlayerUI" unique_id=449055709]
-layout_mode = 2
-theme = ExtResource("3_ie2cm")
-
-[node name="PlayerName" type="Label" parent="PlayerUI/Player 2" unique_id=713343358]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-layout_mode = 2
-size_flags_vertical = 0
-theme = ExtResource("3_ie2cm")
-theme_override_font_sizes/font_size = 24
-text = "PLAYER 2"
-
-[node name="HSplitContainer" type="HSplitContainer" parent="PlayerUI/Player 2" unique_id=678635990]
-custom_minimum_size = Vector2(90, 0)
-layout_mode = 2
-
-[node name="HealthBar" type="TextureProgressBar" parent="PlayerUI/Player 2" unique_id=1394808509]
-visible = false
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 5)
-texture_under = ExtResource("4_snmxj")
-texture_over = ExtResource("5_jllt1")
-texture_progress = ExtResource("5_jllt1")
-
-[node name="HP_Text" type="Label" parent="PlayerUI/Player 2" unique_id=1485101954]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-clip_contents = true
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
-theme_override_font_sizes/font_size = 24
-text = "100/100"
-horizontal_alignment = 2
-
-[node name="HSplitContainer2" type="HSplitContainer" parent="PlayerUI/Player 2" unique_id=450309140]
-custom_minimum_size = Vector2(45, 0)
-layout_mode = 2
-
-[node name="ManaBar" type="TextureProgressBar" parent="PlayerUI/Player 2" unique_id=1361452018]
-visible = false
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 5)
-texture_under = ExtResource("4_snmxj")
-texture_over = ExtResource("6_balwp")
-texture_progress = ExtResource("6_balwp")
-
-[node name="MP_Text" type="Label" parent="PlayerUI/Player 2" unique_id=527890153]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-clip_contents = true
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0, 1, 1, 1)
-theme_override_font_sizes/font_size = 24
-text = "100/100"
-horizontal_alignment = 2
-
-[node name="Player 3" type="HBoxContainer" parent="PlayerUI" unique_id=1035328694]
-layout_mode = 2
-theme = ExtResource("3_ie2cm")
-
-[node name="PlayerName" type="Label" parent="PlayerUI/Player 3" unique_id=484158386]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-layout_mode = 2
-size_flags_vertical = 0
-theme = ExtResource("3_ie2cm")
-theme_override_font_sizes/font_size = 24
-text = "PLAYER 3"
-
-[node name="HSplitContainer" type="HSplitContainer" parent="PlayerUI/Player 3" unique_id=1957707641]
-custom_minimum_size = Vector2(90, 0)
-layout_mode = 2
-
-[node name="HealthBar" type="TextureProgressBar" parent="PlayerUI/Player 3" unique_id=276799798]
-visible = false
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 5)
-texture_under = ExtResource("4_snmxj")
-texture_over = ExtResource("5_jllt1")
-texture_progress = ExtResource("5_jllt1")
-
-[node name="HP_Text" type="Label" parent="PlayerUI/Player 3" unique_id=1437172504]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-clip_contents = true
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
-theme_override_font_sizes/font_size = 24
-text = "100/100"
-horizontal_alignment = 2
-
-[node name="HSplitContainer2" type="HSplitContainer" parent="PlayerUI/Player 3" unique_id=410944056]
-custom_minimum_size = Vector2(45, 0)
-layout_mode = 2
-
-[node name="ManaBar" type="TextureProgressBar" parent="PlayerUI/Player 3" unique_id=747243694]
-visible = false
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 5)
-texture_under = ExtResource("4_snmxj")
-texture_over = ExtResource("6_balwp")
-texture_progress = ExtResource("6_balwp")
-
-[node name="MP_Text" type="Label" parent="PlayerUI/Player 3" unique_id=1695185417]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-clip_contents = true
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0, 1, 1, 1)
-theme_override_font_sizes/font_size = 24
-text = "100/100"
-horizontal_alignment = 2
-
-[node name="Player 4" type="HBoxContainer" parent="PlayerUI" unique_id=982158985]
-layout_mode = 2
-theme = ExtResource("3_ie2cm")
-
-[node name="PlayerName" type="Label" parent="PlayerUI/Player 4" unique_id=2061170860]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-layout_mode = 2
-size_flags_vertical = 0
-theme = ExtResource("3_ie2cm")
-theme_override_font_sizes/font_size = 24
-text = "PLAYER 4 "
-
-[node name="HSplitContainer" type="HSplitContainer" parent="PlayerUI/Player 4" unique_id=1609056379]
-custom_minimum_size = Vector2(90, 0)
-layout_mode = 2
-
-[node name="Health" type="TextureProgressBar" parent="PlayerUI/Player 4" unique_id=49209403]
-visible = false
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 5)
-texture_under = ExtResource("4_snmxj")
-texture_over = ExtResource("5_jllt1")
-texture_progress = ExtResource("5_jllt1")
-
-[node name="HP_Text" type="Label" parent="PlayerUI/Player 4" unique_id=634766905]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-clip_contents = true
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
-theme_override_font_sizes/font_size = 24
-text = "100/100"
-horizontal_alignment = 2
-
-[node name="HSplitContainer2" type="HSplitContainer" parent="PlayerUI/Player 4" unique_id=359739080]
-custom_minimum_size = Vector2(45, 0)
-layout_mode = 2
-
-[node name="ManaBar" type="TextureProgressBar" parent="PlayerUI/Player 4" unique_id=64245442]
-visible = false
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 5)
-texture_under = ExtResource("4_snmxj")
-texture_over = ExtResource("6_balwp")
-texture_progress = ExtResource("6_balwp")
-
-[node name="MP_Text" type="Label" parent="PlayerUI/Player 4" unique_id=1873504134]
-custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(150, -1)
-clip_contents = true
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0, 1, 1, 1)
-theme_override_font_sizes/font_size = 24
-text = "100/100"
-horizontal_alignment = 2
+[node name="PlayerUI" parent="." unique_id=1818909360 instance=ExtResource("3_snmxj")]
 
 [node name="EnemyUI" type="VBoxContainer" parent="." unique_id=198054838]
 offset_left = 8.0
@@ -726,7 +439,7 @@ stretch_mode = 5
 flip_h = true
 script = ExtResource("14_upfy7")
 
-[node name="BlackNightButton" type="TextureButton" parent="EnemiesSpriteContainer/TopHBoxContainer/BlackNightSprite" unique_id=628714140]
+[node name="BlackKnightButton" type="TextureButton" parent="EnemiesSpriteContainer/TopHBoxContainer/BlackNightSprite" unique_id=628714140]
 material = SubResource("ShaderMaterial_f1m3e")
 layout_mode = 1
 anchors_preset = 15
@@ -830,8 +543,8 @@ volume_db = -80.0
 [connection signal="mouse_exited" from="HeroesSpriteContainer/BotHBoxContainer/DjidaneSprite/DjidaneButton" to="HeroesSpriteContainer/BotHBoxContainer/DjidaneSprite/DjidaneButton" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="HeroesSpriteContainer/BotHBoxContainer/DaggaSprite/DaggaButton" to="HeroesSpriteContainer/BotHBoxContainer/DaggaSprite/DaggaButton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="HeroesSpriteContainer/BotHBoxContainer/DaggaSprite/DaggaButton" to="HeroesSpriteContainer/BotHBoxContainer/DaggaSprite/DaggaButton" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="EnemiesSpriteContainer/TopHBoxContainer/BlackNightSprite/BlackNightButton" to="EnemiesSpriteContainer/TopHBoxContainer/BlackNightSprite/BlackNightButton" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="EnemiesSpriteContainer/TopHBoxContainer/BlackNightSprite/BlackNightButton" to="EnemiesSpriteContainer/TopHBoxContainer/BlackNightSprite/BlackNightButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="EnemiesSpriteContainer/TopHBoxContainer/BlackNightSprite/BlackKnightButton" to="EnemiesSpriteContainer/TopHBoxContainer/BlackNightSprite/BlackKnightButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="EnemiesSpriteContainer/TopHBoxContainer/BlackNightSprite/BlackKnightButton" to="EnemiesSpriteContainer/TopHBoxContainer/BlackNightSprite/BlackKnightButton" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="EnemiesSpriteContainer/TopHBoxContainer/BlobSprite/BlobButton" to="EnemiesSpriteContainer/TopHBoxContainer/BlobSprite/BlobButton" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="EnemiesSpriteContainer/TopHBoxContainer/BlobSprite/BlobButton" to="EnemiesSpriteContainer/TopHBoxContainer/BlobSprite/BlobButton" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="EnemiesSpriteContainer/BotHBoxContainer/GhostSprite/GhostButton" to="EnemiesSpriteContainer/BotHBoxContainer/GhostSprite/GhostButton" method="_on_mouse_entered"]

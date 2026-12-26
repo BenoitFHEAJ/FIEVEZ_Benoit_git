@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://wf03ocadwabl"]
+
+[ext_resource type="Texture2D" uid="uid://q3fxdj3hkhua" path="res://assets/Sprites/RO_KnightOfAbyss29.webp" id="1_8upe8"]
+[ext_resource type="Script" uid="uid://dqdigffcl2fg2" path="res://Scripts/steiner.gd" id="2_546vb"]
+[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scripts/outline.gdshader" id="3_7f2p1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f1m3e"]
+shader = ExtResource("3_7f2p1")
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 0.8, 0, 1)
+shader_parameter/outline_width = 2.0
+
+[node name="BlackKnightSprite" type="TextureRect" unique_id=1745213313]
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.2, 1.2)
+texture = ExtResource("1_8upe8")
+expand_mode = 2
+stretch_mode = 5
+flip_h = true
+script = ExtResource("2_546vb")
+
+[node name="BlackKnightButton" type="TextureButton" parent="." unique_id=1561585129]
+material = SubResource("ShaderMaterial_f1m3e")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+action_mode = 0
+
+[connection signal="mouse_entered" from="BlackKnightButton" to="BlackKnightButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="BlackKnightButton" to="BlackKnightButton" method="_on_mouse_exited"]

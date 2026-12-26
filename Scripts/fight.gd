@@ -264,7 +264,7 @@ func win():
 	# award items
 	# Goes Back to game scene
 	print ("GG t'as gagné !")
-	get_tree().change_scene_to_file("res://Scenes/game.tscn")
+	@onready get_tree().change_scene_to_file("res://Scenes/game.tscn")
 	return
 	
 func lose():
