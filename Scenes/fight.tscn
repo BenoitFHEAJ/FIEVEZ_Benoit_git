@@ -12,14 +12,14 @@
 [ext_resource type="Texture2D" uid="uid://b2q10dvtbsm88" path="res://assets/Sprites/RO_Goblin229.webp" id="8_f1m3e"]
 [ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scenes/outline.gdshader" id="8_x3o65"]
 [ext_resource type="Texture2D" uid="uid://d3b1ldwpue7jd" path="res://assets/Sprites/RO_Whisper29.webp" id="9_1mhqg"]
+[ext_resource type="Script" uid="uid://bjvd3kmlaw320" path="res://Scenes/heroes_sprite_container.gd" id="9_snmxj"]
 [ext_resource type="Texture2D" uid="uid://d2nphpug2e4ps" path="res://assets/Sprites/RO_Poring29.webp" id="10_vc7yv"]
-[ext_resource type="Texture2D" uid="uid://bv63owtd42sio" path="res://assets/Sprites/pngegg.png" id="11_3j1g4"]
 [ext_resource type="Script" uid="uid://bk148dp3ce803" path="res://Scripts/bibi.gd" id="12_hqdwo"]
 [ext_resource type="Texture2D" uid="uid://p5rwo07sx0gy" path="res://assets/Sprites/SteinerMirror-FFIX.PNG.webp" id="13_5648d"]
 [ext_resource type="Script" uid="uid://dqdigffcl2fg2" path="res://Scripts/steiner.gd" id="14_upfy7"]
 [ext_resource type="Texture2D" uid="uid://dvev3aipu1dpe" path="res://assets/Sprites/Garnet_Til_Alexandros_XVII_character.png" id="15_vckhy"]
 [ext_resource type="Script" uid="uid://shtiyge2cuym" path="res://Scripts/dagga.gd" id="16_h11eq"]
-[ext_resource type="Texture2D" uid="uid://bxawea7ptv3kx" path="res://assets/Sprites/pngaaa.com-5059229.png" id="17_dxg1v"]
+[ext_resource type="Texture2D" uid="uid://bxawea7ptv3kx" path="res://assets/Sprites/Djidane.png" id="17_dxg1v"]
 [ext_resource type="Script" uid="uid://cpxtp0sc5dv5w" path="res://Scripts/djidane.gd" id="18_mbfv3"]
 [ext_resource type="AudioStream" uid="uid://2p610xlycenv" path="res://basic-ui/assets/Sounds/Retro Comedy.ogg" id="19_sshml"]
 [ext_resource type="AudioStream" uid="uid://5r5kiepbk2oj" path="res://basic-ui/assets/Sounds/impactPlate_medium_000.ogg" id="20_btpul"]
@@ -27,25 +27,28 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dkuow"]
 bg_color = Color(7.7608867, 2.821938, 2.9962537, 0.25882354)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_nwqqt"]
-shader = ExtResource("8_x3o65")
-shader_parameter/outline_enabled = false
-shader_parameter/outline_color = Color(1, 0.8, 0, 1)
-shader_parameter/outline_width = 2.0
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f1m3e"]
 shader = ExtResource("8_x3o65")
 shader_parameter/outline_enabled = false
 shader_parameter/outline_color = Color(1, 0.8, 0, 1)
 shader_parameter/outline_width = 2.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_balwp"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jllt1"]
+load_path = "res://.godot/imported/bibi.png-639baa44bc729dcf802b1e0ca819ad51.ctex"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1mhqg"]
 shader = ExtResource("8_x3o65")
 shader_parameter/outline_enabled = false
 shader_parameter/outline_color = Color(1, 0.8, 0, 1)
 shader_parameter/outline_width = 2.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1mhqg"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nwqqt"]
+shader = ExtResource("8_x3o65")
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 0.8, 0, 1)
+shader_parameter/outline_width = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_balwp"]
 shader = ExtResource("8_x3o65")
 shader_parameter/outline_enabled = false
 shader_parameter/outline_color = Color(1, 0.8, 0, 1)
@@ -598,120 +601,205 @@ popup/item_2/text = "ManaPotion"
 popup/item_2/icon = ExtResource("7_f1m3e")
 popup/item_2/id = 2
 
-[node name="GhostSprite" type="Sprite2D" parent="." unique_id=1922640718]
-position = Vector2(174.99997, 401.99997)
-scale = Vector2(0.4464668, 0.4464668)
-texture = ExtResource("9_1mhqg")
-flip_h = true
-metadata/_edit_group_ = true
+[node name="HeroesSpriteContainer" type="VBoxContainer" parent="." unique_id=1745165465]
+custom_minimum_size = Vector2(600, 600)
+custom_maximum_size = Vector2(600, 600)
+propagate_maximum_size = false
+clip_contents = true
+offset_left = 928.0
+offset_top = 230.0
+offset_right = 1528.0
+offset_bottom = 830.0
+script = ExtResource("9_snmxj")
 
-[node name="GhostButton" type="TextureButton" parent="GhostSprite" unique_id=769390055]
-material = SubResource("ShaderMaterial_nwqqt")
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -467.0
-offset_top = -495.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_default_cursor_shape = 2
-action_mode = 0
-texture_normal = ExtResource("9_1mhqg")
-flip_h = true
-metadata/_edit_use_anchors_ = true
+[node name="TopHBoxContainer" type="HBoxContainer" parent="HeroesSpriteContainer" unique_id=556064136]
+custom_minimum_size = Vector2(600, 300)
+custom_maximum_size = Vector2(600, 300)
+layout_mode = 2
 
-[node name="DarkKnightSprite" type="Sprite2D" parent="." unique_id=512512611]
-position = Vector2(481, 727)
-scale = Vector2(0.40785912, 0.40785912)
-texture = ExtResource("7_nwqqt")
-flip_h = true
-metadata/_edit_group_ = true
-
-[node name="DarkKnightButton" type="TextureButton" parent="DarkKnightSprite" unique_id=585924417]
-material = SubResource("ShaderMaterial_f1m3e")
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -738.0
-offset_top = -880.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_default_cursor_shape = 2
-action_mode = 0
-texture_normal = ExtResource("7_nwqqt")
-flip_h = true
-metadata/_edit_use_anchors_ = true
-
-[node name="GobelinSprite" type="Sprite2D" parent="." unique_id=1663666325]
-position = Vector2(109, 754)
-scale = Vector2(0.5217984, 0.5217984)
-texture = ExtResource("8_f1m3e")
-flip_h = true
-metadata/_edit_group_ = true
-
-[node name="GobelinButton" type="TextureButton" parent="GobelinSprite" unique_id=1832520421]
-material = SubResource("ShaderMaterial_balwp")
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -367.0
-offset_top = -454.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_default_cursor_shape = 2
-action_mode = 0
-texture_normal = ExtResource("8_f1m3e")
-flip_h = true
-metadata/_edit_use_anchors_ = true
-
-[node name="BlobSprite" type="Sprite2D" parent="." unique_id=894565598]
-position = Vector2(461, 367)
-scale = Vector2(0.672524, 0.672524)
-texture = ExtResource("10_vc7yv")
-flip_h = true
-metadata/_edit_group_ = true
-
-[node name="BlobButton" type="TextureButton" parent="BlobSprite" unique_id=2137980315]
-material = SubResource("ShaderMaterial_1mhqg")
-offset_left = -184.0
-offset_top = -156.5
-offset_right = 184.0
-offset_bottom = 156.5
-mouse_default_cursor_shape = 2
-action_mode = 0
-texture_normal = ExtResource("10_vc7yv")
-flip_h = true
-metadata/_edit_use_anchors_ = true
-
-[node name="BibiSprite" type="Sprite2D" parent="." unique_id=1068234819]
-position = Vector2(1212, 716)
-scale = Vector2(0.46557376, 0.46557376)
-texture = ExtResource("11_3j1g4")
-script = ExtResource("12_hqdwo")
-
-[node name="SteinerSprite" type="Sprite2D" parent="." unique_id=389491613]
-position = Vector2(1144, 464.99997)
-scale = Vector2(0.6847085, 0.68470854)
+[node name="SteinerSprite" type="TextureRect" parent="HeroesSpriteContainer/TopHBoxContainer" unique_id=138460611]
+layout_mode = 2
 texture = ExtResource("13_5648d")
+expand_mode = 2
+stretch_mode = 5
 script = ExtResource("14_upfy7")
 
-[node name="DaggaSprite" type="Sprite2D" parent="." unique_id=1187875726]
-position = Vector2(1409.9999, 591)
-scale = Vector2(0.7344827, 0.7344829)
+[node name="SteinerButton" type="TextureButton" parent="HeroesSpriteContainer/TopHBoxContainer/SteinerSprite" unique_id=838235304]
+material = SubResource("ShaderMaterial_f1m3e")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+action_mode = 0
+
+[node name="BibiSprite" type="TextureRect" parent="HeroesSpriteContainer/TopHBoxContainer" unique_id=2086341470]
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_jllt1")
+expand_mode = 2
+stretch_mode = 5
+script = ExtResource("12_hqdwo")
+
+[node name="BibiButton" type="TextureButton" parent="HeroesSpriteContainer/TopHBoxContainer/BibiSprite" unique_id=1717549014]
+material = SubResource("ShaderMaterial_1mhqg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+action_mode = 0
+
+[node name="BotHBoxContainer" type="HBoxContainer" parent="HeroesSpriteContainer" unique_id=521553047]
+custom_minimum_size = Vector2(600, 300)
+custom_maximum_size = Vector2(600, 300)
+layout_mode = 2
+
+[node name="DjidaneSprite" type="TextureRect" parent="HeroesSpriteContainer/BotHBoxContainer" unique_id=211793523]
+layout_mode = 2
+texture = ExtResource("17_dxg1v")
+expand_mode = 2
+stretch_mode = 5
+script = ExtResource("18_mbfv3")
+
+[node name="DjidaneButton" type="TextureButton" parent="HeroesSpriteContainer/BotHBoxContainer/DjidaneSprite" unique_id=1565999074]
+material = SubResource("ShaderMaterial_nwqqt")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+action_mode = 0
+
+[node name="DaggaSprite" type="TextureRect" parent="HeroesSpriteContainer/BotHBoxContainer" unique_id=942476659]
+layout_mode = 2
 texture = ExtResource("15_vckhy")
+stretch_mode = 5
 script = ExtResource("16_h11eq")
 
-[node name="DjidaneSprite" type="Sprite2D" parent="." unique_id=522043962]
-position = Vector2(980, 647)
-scale = Vector2(0.4217627, 0.42176262)
-texture = ExtResource("17_dxg1v")
+[node name="DaggaButton" type="TextureButton" parent="HeroesSpriteContainer/BotHBoxContainer/DaggaSprite" unique_id=669315952]
+material = SubResource("ShaderMaterial_balwp")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+action_mode = 0
+
+[node name="EnemiesSpriteContainer" type="VBoxContainer" parent="." unique_id=355951596]
+custom_minimum_size = Vector2(600, 600)
+custom_maximum_size = Vector2(600, 600)
+propagate_maximum_size = false
+clip_contents = true
+offset_left = 108.0
+offset_top = 230.0
+offset_right = 708.0
+offset_bottom = 830.0
+script = ExtResource("9_snmxj")
+
+[node name="TopHBoxContainer" type="HBoxContainer" parent="EnemiesSpriteContainer" unique_id=1011736754]
+custom_minimum_size = Vector2(600, 300)
+custom_maximum_size = Vector2(600, 300)
+layout_mode = 2
+
+[node name="BlackNight" type="TextureRect" parent="EnemiesSpriteContainer/TopHBoxContainer" unique_id=1725490094]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.2, 1.2)
+texture = ExtResource("7_nwqqt")
+expand_mode = 2
+stretch_mode = 5
+flip_h = true
+script = ExtResource("14_upfy7")
+
+[node name="SteinerButton" type="TextureButton" parent="EnemiesSpriteContainer/TopHBoxContainer/BlackNight" unique_id=628714140]
+material = SubResource("ShaderMaterial_f1m3e")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+action_mode = 0
+
+[node name="BlobSprite" type="TextureRect" parent="EnemiesSpriteContainer/TopHBoxContainer" unique_id=846975833]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_vc7yv")
+expand_mode = 2
+stretch_mode = 5
+flip_h = true
+script = ExtResource("12_hqdwo")
+
+[node name="BlobButton" type="TextureButton" parent="EnemiesSpriteContainer/TopHBoxContainer/BlobSprite" unique_id=101736688]
+material = SubResource("ShaderMaterial_1mhqg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+action_mode = 0
+
+[node name="BotHBoxContainer" type="HBoxContainer" parent="EnemiesSpriteContainer" unique_id=86570190]
+custom_minimum_size = Vector2(600, 300)
+custom_maximum_size = Vector2(600, 300)
+layout_mode = 2
+
+[node name="GhostSprite" type="TextureRect" parent="EnemiesSpriteContainer/BotHBoxContainer" unique_id=1667699108]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.7, 0.7)
+texture = ExtResource("9_1mhqg")
+expand_mode = 2
+stretch_mode = 5
+flip_h = true
 script = ExtResource("18_mbfv3")
+
+[node name="GhostButton" type="TextureButton" parent="EnemiesSpriteContainer/BotHBoxContainer/GhostSprite" unique_id=826408902]
+material = SubResource("ShaderMaterial_nwqqt")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+action_mode = 0
+
+[node name="GobelinSprite" type="TextureRect" parent="EnemiesSpriteContainer/BotHBoxContainer" unique_id=631309159]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.7, 0.7)
+texture = ExtResource("8_f1m3e")
+stretch_mode = 5
+flip_h = true
+script = ExtResource("16_h11eq")
+
+[node name="GobelinButton" type="TextureButton" parent="EnemiesSpriteContainer/BotHBoxContainer/GobelinSprite" unique_id=334515746]
+material = SubResource("ShaderMaterial_balwp")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+action_mode = 0
 
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1716712335]
 stream = ExtResource("19_sshml")
@@ -729,11 +817,19 @@ volume_db = -80.0
 
 [connection signal="draw" from="TourMessage" to="TourMessage" method="_on_draw"]
 [connection signal="pressed" from="ACTIONS/AttackButton" to="." method="_on_attack_button_pressed"]
-[connection signal="mouse_entered" from="GhostSprite/GhostButton" to="GhostSprite/GhostButton" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="GhostSprite/GhostButton" to="GhostSprite/GhostButton" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="DarkKnightSprite/DarkKnightButton" to="DarkKnightSprite/DarkKnightButton" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="DarkKnightSprite/DarkKnightButton" to="DarkKnightSprite/DarkKnightButton" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="GobelinSprite/GobelinButton" to="GobelinSprite/GobelinButton" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="GobelinSprite/GobelinButton" to="GobelinSprite/GobelinButton" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="BlobSprite/BlobButton" to="BlobSprite/BlobButton" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="BlobSprite/BlobButton" to="BlobSprite/BlobButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="HeroesSpriteContainer/TopHBoxContainer/SteinerSprite/SteinerButton" to="HeroesSpriteContainer/TopHBoxContainer/SteinerSprite/SteinerButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="HeroesSpriteContainer/TopHBoxContainer/SteinerSprite/SteinerButton" to="HeroesSpriteContainer/TopHBoxContainer/SteinerSprite/SteinerButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="HeroesSpriteContainer/TopHBoxContainer/BibiSprite/BibiButton" to="HeroesSpriteContainer/TopHBoxContainer/BibiSprite/BibiButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="HeroesSpriteContainer/TopHBoxContainer/BibiSprite/BibiButton" to="HeroesSpriteContainer/TopHBoxContainer/BibiSprite/BibiButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="HeroesSpriteContainer/BotHBoxContainer/DjidaneSprite/DjidaneButton" to="HeroesSpriteContainer/BotHBoxContainer/DjidaneSprite/DjidaneButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="HeroesSpriteContainer/BotHBoxContainer/DjidaneSprite/DjidaneButton" to="HeroesSpriteContainer/BotHBoxContainer/DjidaneSprite/DjidaneButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="HeroesSpriteContainer/BotHBoxContainer/DaggaSprite/DaggaButton" to="HeroesSpriteContainer/BotHBoxContainer/DaggaSprite/DaggaButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="HeroesSpriteContainer/BotHBoxContainer/DaggaSprite/DaggaButton" to="HeroesSpriteContainer/BotHBoxContainer/DaggaSprite/DaggaButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="EnemiesSpriteContainer/TopHBoxContainer/BlackNight/SteinerButton" to="EnemiesSpriteContainer/TopHBoxContainer/BlackNight/SteinerButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="EnemiesSpriteContainer/TopHBoxContainer/BlackNight/SteinerButton" to="EnemiesSpriteContainer/TopHBoxContainer/BlackNight/SteinerButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="EnemiesSpriteContainer/TopHBoxContainer/BlobSprite/BlobButton" to="EnemiesSpriteContainer/TopHBoxContainer/BlobSprite/BlobButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="EnemiesSpriteContainer/TopHBoxContainer/BlobSprite/BlobButton" to="EnemiesSpriteContainer/TopHBoxContainer/BlobSprite/BlobButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="EnemiesSpriteContainer/BotHBoxContainer/GhostSprite/GhostButton" to="EnemiesSpriteContainer/BotHBoxContainer/GhostSprite/GhostButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="EnemiesSpriteContainer/BotHBoxContainer/GhostSprite/GhostButton" to="EnemiesSpriteContainer/BotHBoxContainer/GhostSprite/GhostButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="EnemiesSpriteContainer/BotHBoxContainer/GobelinSprite/GobelinButton" to="EnemiesSpriteContainer/BotHBoxContainer/GobelinSprite/GobelinButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="EnemiesSpriteContainer/BotHBoxContainer/GobelinSprite/GobelinButton" to="EnemiesSpriteContainer/BotHBoxContainer/GobelinSprite/GobelinButton" method="_on_mouse_exited"]

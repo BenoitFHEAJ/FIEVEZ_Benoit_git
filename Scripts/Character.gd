@@ -4,7 +4,7 @@ extends RefCounted
 var isplayer: bool
 var isalive: bool = true
 var isdefending: bool = false
-var position: Vector2
+var pos_vec2: Vector2
 var name: String 
 var hp: int
 var max_hp: int
@@ -13,9 +13,9 @@ var max_mp: int
 var weapon: String = "Rien"
 var weapon_damage: int = 1
 
-func _init(p_isplayer:bool,p_vec2:Vector2, p_name:String, p_max_hp:int, p_max_mp:int):
+func _init(p_isplayer:bool,p_pos_vec2:Vector2, p_name:String, p_max_hp:int, p_max_mp:int):
 	isplayer = p_isplayer
-	position = p_vec2
+	pos_vec2 = p_pos_vec2
 	name = p_name
 	hp = p_max_hp
 	max_hp = p_max_hp
@@ -24,7 +24,7 @@ func _init(p_isplayer:bool,p_vec2:Vector2, p_name:String, p_max_hp:int, p_max_mp
 
 func get_status():
 	print(
-	"Position", position,
+	"pos_vec2", pos_vec2,
 	"Status : \t", name,
 	"\t HP ", str(hp), "/", str(max_hp),
 	"\t MP ", str(mp), "/", str(max_mp),

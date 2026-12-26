@@ -1,6 +1,6 @@
 extends Node2D
 
-# TO DO générer les array de stat hero name via fichier
+# TODO générer les array de stat hero name via fichier
 # Variables heros
 var hero_name_array: Array[String] = ["Djidane", "Bibi", "Steiner", "Dagga"]
 var hero_node_array: Array[Node]
@@ -11,7 +11,7 @@ var weapons_damages_array: Array[int] = [6, 2, 8, 4]
 # Variables enemies
 var enemy_name_array: Array[String] = ["Blob"] #"Gobelin", "Ghost", "Dark Knight"]
 var enemy_node_array: Array[Node]
-var enemy_health_array: Array[int] = [10, 30, 50, 150]
+var enemy_health_array: Array[int] = [20, 30, 50, 150]
 var enemy_mana_array: Array[int] = [0, 0, 0, 0]
 var fixed_damages_array: Array[int] = [5, 10, 15, 25]
 #var fixed_damages_array: Array[int] = [100, 100,100, 100] # Hard Mode LOL
@@ -20,11 +20,49 @@ var heroes: Array[Character]
 var enemies: Array[Character]
 
 func _ready():
-	hero_node_array = [$DjidaneSprite, $BibiSprite, $SteinerSprite, $DaggaSprite]
-	enemy_node_array = [$BlobSprite, $GobelinSprite, $GhostSprite, $DarkKnightSprite]
 	
-	# Initialisation instance Character et remplissage du tableau heroes
+	set_var_heroes() # Work In Progress Not Used
+	set_var_enemies() # Work In Progress Not Used
+	init_character_heroes() # Initalisation Character et tableau heroes
+	init_character_enemies() # Initalisation Character et tableau enemies
+	equip_weapon() # Equipements des armes 
+	init_UI_heroes() # Initialisation de l'UI des Heros
+	init_UI_enemies() # Initialisation de l'UI des Ennemis
+	
+	# Montre les stats des héros
+	print("\n")
+	for h in heroes.size():
+		heroes.get(h).get_status()
+	
+	# Démarrage du combat avec la fonction "turn" 
+	turn()
+	
+func set_var_heroes():
+	# TODO
+	#hero_name_array = ["Djidane", "Bibi", "Steiner", "Dagga"]
+	#hero_node_array: Array[Node]
+	#hero_health_array: Array[int] = [100, 80, 120, 70]
+	#hero_mana_array: Array[int] = [50, 150, 30, 120]
+	#weapons_array: Array[String] = ["Dague", "Baton", "Epee", "Masse"]
+	#weapons_damages_array: Array[int] = [6, 2, 8, 4]
+	pass
+func set_var_enemies():
+	# TODO
+	 #enemy_name_array: Array[String] = ["Blob"] #"Gobelin", "Ghost", "Dark Knight"]
+	 #enemy_node_array: Array[Node]
+	 #enemy_health_array: Array[int] = [20, 30, 50, 150]
+	 #enemy_mana_array: Array[int] = [0, 0, 0, 0]
+	 #fixed_damages_array: Array[int] = [5, 10, 15, 25]
+	 #fixed_damages_array: Array[int] = [100, 100,100, 100] # Hard Mode LOL
+	pass
+
+# Initialisation des instances Character des heroes et remplissage du tableau heroes
+func init_character_heroes():
+	# TODO changer la facon de faire et placer le node dans Character
+	hero_node_array = [$DjidaneSprite, $BibiSprite, $SteinerSprite, $DaggaSprite]
+	
 	for h in hero_name_array.size():
+
 		var name: String = hero_name_array.get(h)
 		var node = hero_node_array.get(h) 
 		var vec2: Vector2 = node.global_position
@@ -32,8 +70,11 @@ func _ready():
 		var max_mp: int  = hero_mana_array.get(h)
 		var hero := Character.new(true, vec2, name, max_hp, max_mp)
 		heroes.append(hero)
+
+# Initialisation des instances Character des enemies et remplissage du tableau enemies
+func init_character_enemies():
+	enemy_node_array = [$BlobSprite, $GobelinSprite, $GhostSprite, $DarkKnightSprite]
 	
-	# Initialisation instance Character et remplissage du tableau ennemies
 	for e in enemy_name_array.size():
 		var name: String = enemy_name_array.get(e)
 		var node = enemy_node_array.get(e) 
@@ -42,8 +83,10 @@ func _ready():
 		var max_mp: int  = enemy_mana_array.get(e)
 		var enemy := Character.new(false, vec2, name, max_hp, max_mp)
 		enemies.append(enemy)
-	
-	# Equipements des armes 
+
+# Equipements des armes 
+func equip_weapon():
+
 	# Je sépare du init pour avoir une seul fonction qui mets l'arme à jour
 	for w in heroes.size():
 		var weapon_name = weapons_array.get(w)
@@ -55,8 +98,11 @@ func _ready():
 		var weapon_name = "Rien"
 		var weapon_damage = fixed_damages_array.get(w)
 		enemies.get(w).equip_weapon(weapon_name, weapon_damage)
+
+# Initialisation de l'UI des Heros
+func init_UI_heroes():
 	
-	# Initialisation de l'UI des Heros
+	# Boucle pour parcourir tableau heroes
 	for h in heroes.size(): #b : 1 pour fichier importé
 		# Récupère de facon dynamique les noeuds HboxContainer pour chaque joueur
 		var dynamic_node = get_node("PlayerUI/Player %d" % (h + 1))
@@ -65,8 +111,9 @@ func _ready():
 		dynamic_node.get_node("PlayerName").text = hero_name_array.get(h)
 		dynamic_node.get_node("HP_Text").text = str(hero_health_array.get(h)) + "/" + str(hero_health_array.get(h))
 		dynamic_node.get_node("MP_Text").text = str(hero_mana_array.get(h)) + "/" + str(hero_mana_array.get(h))
-		
-	# Initialisation de l'UI des Ennemis
+
+# Initialisation de l'UI des Ennemis
+func init_UI_enemies():
 	for e in enemies.size(): #b : 1 pour fichier importé
 		# Récupère de facon dynamique les noeuds HboxContainer pour chaque ennemi
 		var dynamic_node = get_node("EnemyUI/Enemy %d" % (e + 1))
@@ -74,14 +121,7 @@ func _ready():
 		dynamic_node.visible = true
 		dynamic_node.get_node("EnemyName").text = enemy_name_array.get(e)
 		dynamic_node.get_node("HP_Text_Enemy").text = str(enemy_health_array.get(e))
-	
-	# Montre les stats des héros
-	print("\n")
-	for w in heroes.size():
-		heroes.get(w).get_status()
-	
-	# Démarrage du combat avec la fonction "turn" 
-	turn()
+
 
 func turn():
 	
@@ -155,7 +195,7 @@ func atk(p_character: Character):
 	else:
 		target_array = heroes
 	
-	# To Do Appliquer une priorité d'attaque en fonction des PV
+	# TODO Appliquer une priorité d'attaque en fonction des PV
 	# var weights = PackedFloat32Array([1, 0.25]) 
 	
 	# Choix d'une cible aléatoire
@@ -168,11 +208,28 @@ func atk(p_character: Character):
 	attacker.name, " attaque ", target.name, " ! ",
 	attacker.name, " inflige ", attacker.weapon_damage, " dégâts...",
 	)
+	anim_atk(attacker, target)
 	
 	# Les PV de la cible vont etre changé dans la classe
 	target.healthchange(dmg_done) 
 	if target.isalive == false:
 		target_array.erase(target) # Efface la cible du tableau
+
+func anim_atk(p_attacker: Character, p_target: Character):
+	var attacker = p_attacker
+	var target = p_target
+	var vec2_initial = attacker.p_pos_vec2
+	var SPEED: float = 100
+	var x: float = attacker.p_pos_vec2.x         
+	var y: float = attacker.p_pos_vec2.y   
+	look_at(target.pos_vec2)
+	await get_tree().create_timer(3.0).timeout
+	# move_toward(attacker.pos_vec2, target.pos_vec2, SPEED)
+	
+
+	# move_toward(attacker.pos_vec2, vec2_initial, SPEED)
+	
+	pass
 
 func def(p_character: Character):
 	print(p_character.name, " Se défend")
@@ -185,8 +242,10 @@ func magie(p_character: Character):
 	pass
 
 func popo(p_character: Character):
-	#Rend X pv a target
+	# Rend X pv a target
 	pass
+
+
 
 func win():
 	# award level
@@ -199,6 +258,8 @@ func win():
 func lose():
 	print ("Bouuuh t'as perdu...")
 	get_tree().change_scene_to_file("res://Scenes/gameover.tscn")
+
+
 	
 # Signal
 func _on_attack_button_pressed() -> void:
