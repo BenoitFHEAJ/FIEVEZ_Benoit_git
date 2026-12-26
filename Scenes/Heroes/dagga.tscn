@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dnxyout66hphw"]
 
 [ext_resource type="Texture2D" uid="uid://dvev3aipu1dpe" path="res://assets/Sprites/dagga.png" id="1_ws70e"]
-[ext_resource type="Script" uid="uid://shtiyge2cuym" path="res://Scripts/dagga.gd" id="2_fnere"]
-[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scripts/outline.gdshader" id="3_tgamw"]
+[ext_resource type="Script" uid="uid://shtiyge2cuym" path="res://Scripts/Heroes/dagga.gd" id="2_fnere"]
+[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scripts/UI/outline.gdshader" id="3_tgamw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_balwp"]
 shader = ExtResource("3_tgamw")

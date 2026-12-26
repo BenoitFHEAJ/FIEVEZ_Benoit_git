@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dvx1igrx25hc6"]
 
 [ext_resource type="Texture2D" uid="uid://b2q10dvtbsm88" path="res://assets/Sprites/RO_Goblin229.webp" id="1_13iqu"]
-[ext_resource type="Script" uid="uid://shtiyge2cuym" path="res://Scripts/dagga.gd" id="2_cdfvg"]
-[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scripts/outline.gdshader" id="3_tw1ms"]
+[ext_resource type="Script" uid="uid://dcit6fneo5rk4" path="res://Scripts/Enemies/gobelin.gd" id="2_47rgh"]
+[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scripts/UI/outline.gdshader" id="3_tw1ms"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_balwp"]
 shader = ExtResource("3_tw1ms")
@@ -16,7 +16,7 @@ offset_transform_scale = Vector2(0.7, 0.7)
 texture = ExtResource("1_13iqu")
 stretch_mode = 5
 flip_h = true
-script = ExtResource("2_cdfvg")
+script = ExtResource("2_47rgh")
 
 [node name="GobelinButton" type="TextureButton" parent="." unique_id=1158925012]
 material = SubResource("ShaderMaterial_balwp")

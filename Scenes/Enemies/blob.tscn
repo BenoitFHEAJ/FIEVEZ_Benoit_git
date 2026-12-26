@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bvglvsni1hidm"]
 
 [ext_resource type="Texture2D" uid="uid://d2nphpug2e4ps" path="res://assets/Sprites/RO_Poring29.webp" id="1_tqd60"]
-[ext_resource type="Script" uid="uid://bk148dp3ce803" path="res://Scripts/bibi.gd" id="2_jc5ra"]
-[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scripts/outline.gdshader" id="3_gxvcn"]
+[ext_resource type="Script" uid="uid://xqoepiib2m3" path="res://Scripts/Enemies/blob.gd" id="2_b1ttr"]
+[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scripts/UI/outline.gdshader" id="3_gxvcn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1mhqg"]
 shader = ExtResource("3_gxvcn")
@@ -17,7 +17,7 @@ texture = ExtResource("1_tqd60")
 expand_mode = 2
 stretch_mode = 5
 flip_h = true
-script = ExtResource("2_jc5ra")
+script = ExtResource("2_b1ttr")
 
 [node name="BlobButton" type="TextureButton" parent="." unique_id=942760251]
 material = SubResource("ShaderMaterial_1mhqg")

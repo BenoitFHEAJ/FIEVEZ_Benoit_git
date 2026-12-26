@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://wf03ocadwabl"]
 
 [ext_resource type="Texture2D" uid="uid://q3fxdj3hkhua" path="res://assets/Sprites/RO_KnightOfAbyss29.webp" id="1_8upe8"]
-[ext_resource type="Script" uid="uid://dqdigffcl2fg2" path="res://Scripts/steiner.gd" id="2_546vb"]
-[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scripts/outline.gdshader" id="3_7f2p1"]
+[ext_resource type="Script" uid="uid://dy7vxbygqsta0" path="res://Scripts/Enemies/black_knight.gd" id="2_kx7cr"]
+[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scripts/UI/outline.gdshader" id="3_7f2p1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f1m3e"]
 shader = ExtResource("3_7f2p1")
@@ -17,7 +17,7 @@ texture = ExtResource("1_8upe8")
 expand_mode = 2
 stretch_mode = 5
 flip_h = true
-script = ExtResource("2_546vb")
+script = ExtResource("2_kx7cr")
 
 [node name="BlackKnightButton" type="TextureButton" parent="." unique_id=1561585129]
 material = SubResource("ShaderMaterial_f1m3e")

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://l8501eel7eo0"]
 
 [ext_resource type="Texture2D" uid="uid://d3b1ldwpue7jd" path="res://assets/Sprites/RO_Whisper29.webp" id="1_108wt"]
-[ext_resource type="Script" uid="uid://cpxtp0sc5dv5w" path="res://Scripts/djidane.gd" id="2_3btnm"]
-[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scripts/outline.gdshader" id="3_taxxh"]
+[ext_resource type="Script" uid="uid://b24ihfaa8mk23" path="res://Scripts/Enemies/ghost.gd" id="2_6lnoi"]
+[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scripts/UI/outline.gdshader" id="3_taxxh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nwqqt"]
 shader = ExtResource("3_taxxh")
@@ -17,7 +17,7 @@ texture = ExtResource("1_108wt")
 expand_mode = 2
 stretch_mode = 5
 flip_h = true
-script = ExtResource("2_3btnm")
+script = ExtResource("2_6lnoi")
 
 [node name="GhostButton" type="TextureButton" parent="." unique_id=812994804]
 material = SubResource("ShaderMaterial_nwqqt")

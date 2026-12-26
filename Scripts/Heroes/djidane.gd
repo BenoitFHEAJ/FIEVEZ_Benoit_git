@@ -1,15 +1,14 @@
 extends TextureRect
 
-@export var character_name: String = "Bibi"
-@export var health: int = 80
-@export var mana: int = 150
-@export var weapon_name: String = "Baton"
-@export var weapon_damage: int = 2
+@export var character_name: String = "Djidane"
+@export var health: int = 100
+@export var mana: int = 50
+@export var weapon_name: String = "Dague"
+@export var weapon_damage: int = 6
 
-#func magie_noir
-#feu
-#glace
-#foudre
+#func Thief_Skill
+#Vol
+#Vitesse
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cnbeixq2qg2x6"]
 
 [ext_resource type="Texture2D" uid="uid://4po2sbgdw5i8" path="res://assets/Sprites/steiner.png" id="1_0laec"]
-[ext_resource type="Script" uid="uid://dqdigffcl2fg2" path="res://Scripts/steiner.gd" id="2_j1867"]
-[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scripts/outline.gdshader" id="3_82yun"]
+[ext_resource type="Script" uid="uid://dqdigffcl2fg2" path="res://Scripts/Heroes/steiner.gd" id="2_j1867"]
+[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scripts/UI/outline.gdshader" id="3_82yun"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f1m3e"]
 shader = ExtResource("3_82yun")

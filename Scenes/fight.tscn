@@ -3,18 +3,18 @@
 [ext_resource type="Script" uid="uid://bltoaxx84sle4" path="res://Scripts/fight.gd" id="1_b1qpm"]
 [ext_resource type="Texture2D" uid="uid://bh5d7eemilwge" path="res://assets/Sprites/nauris-amatnieks-forestbattlebackground.jpg" id="2_x3o65"]
 [ext_resource type="Theme" uid="uid://ddy7x27cldfhc" path="res://basic-ui/ButtonBlueTheme.tres" id="3_ie2cm"]
-[ext_resource type="PackedScene" uid="uid://bbmucq5rgl3jh" path="res://Scenes/player_ui.tscn" id="3_snmxj"]
-[ext_resource type="PackedScene" uid="uid://cj2y0xn1o03fy" path="res://Scenes/enemy_ui.tscn" id="4_k0v31"]
+[ext_resource type="PackedScene" uid="uid://bbmucq5rgl3jh" path="res://Scenes/UI/player_ui.tscn" id="3_snmxj"]
+[ext_resource type="PackedScene" uid="uid://cj2y0xn1o03fy" path="res://Scenes/UI/enemy_ui.tscn" id="4_k0v31"]
 [ext_resource type="Texture2D" uid="uid://bbbgrirhvo6tp" path="res://assets/Micro Roguelike/Tiles/Colored/tile_0135.png" id="7_f1m3e"]
-[ext_resource type="Script" uid="uid://bqc3m5ykj75f6" path="res://Scripts/tour_message.gd" id="7_snmxj"]
-[ext_resource type="PackedScene" uid="uid://cnbeixq2qg2x6" path="res://Scenes/steiner.tscn" id="8_etm4k"]
-[ext_resource type="PackedScene" uid="uid://d3ong7lhp3sc2" path="res://Scenes/bibi.tscn" id="9_uaijm"]
-[ext_resource type="PackedScene" uid="uid://dxhm33l7atjki" path="res://Scenes/djidane.tscn" id="10_b1qpm"]
-[ext_resource type="PackedScene" uid="uid://dnxyout66hphw" path="res://Scenes/dagga.tscn" id="11_x3o65"]
-[ext_resource type="PackedScene" uid="uid://bvglvsni1hidm" path="res://Scenes/blob.tscn" id="12_ie2cm"]
-[ext_resource type="PackedScene" uid="uid://wf03ocadwabl" path="res://Scenes/black_knight.tscn" id="13_snmxj"]
-[ext_resource type="PackedScene" uid="uid://l8501eel7eo0" path="res://Scenes/ghost.tscn" id="14_jllt1"]
-[ext_resource type="PackedScene" uid="uid://dvx1igrx25hc6" path="res://Scenes/gobelin.tscn" id="15_balwp"]
+[ext_resource type="Script" uid="uid://bqc3m5ykj75f6" path="res://Scripts/UI/tour_message.gd" id="7_snmxj"]
+[ext_resource type="PackedScene" uid="uid://cnbeixq2qg2x6" path="res://Scenes/Heroes/steiner.tscn" id="8_etm4k"]
+[ext_resource type="PackedScene" uid="uid://d3ong7lhp3sc2" path="res://Scenes/Heroes/bibi.tscn" id="9_uaijm"]
+[ext_resource type="PackedScene" uid="uid://dxhm33l7atjki" path="res://Scenes/Heroes/djidane.tscn" id="10_b1qpm"]
+[ext_resource type="PackedScene" uid="uid://dnxyout66hphw" path="res://Scenes/Heroes/dagga.tscn" id="11_x3o65"]
+[ext_resource type="PackedScene" uid="uid://bvglvsni1hidm" path="res://Scenes/Enemies/blob.tscn" id="12_ie2cm"]
+[ext_resource type="PackedScene" uid="uid://wf03ocadwabl" path="res://Scenes/Enemies/black_knight.tscn" id="13_snmxj"]
+[ext_resource type="PackedScene" uid="uid://l8501eel7eo0" path="res://Scenes/Enemies/ghost.tscn" id="14_jllt1"]
+[ext_resource type="PackedScene" uid="uid://dvx1igrx25hc6" path="res://Scenes/Enemies/gobelin.tscn" id="15_balwp"]
 [ext_resource type="AudioStream" uid="uid://2p610xlycenv" path="res://basic-ui/assets/Sounds/Retro Comedy.ogg" id="19_sshml"]
 [ext_resource type="AudioStream" uid="uid://5r5kiepbk2oj" path="res://basic-ui/assets/Sounds/impactPlate_medium_000.ogg" id="20_btpul"]
 
@@ -23,6 +23,14 @@ bg_color = Color(7.7608867, 2.821938, 2.9962537, 0.25882354)
 
 [node name="FightScene" type="Node2D" unique_id=39613130]
 script = ExtResource("1_b1qpm")
+hero_1 = ExtResource("10_b1qpm")
+hero_2 = ExtResource("9_uaijm")
+hero_3 = ExtResource("8_etm4k")
+hero_4 = ExtResource("11_x3o65")
+enemy_1 = ExtResource("12_ie2cm")
+enemy_2 = ExtResource("12_ie2cm")
+enemy_3 = ExtResource("12_ie2cm")
+enemy_4 = ExtResource("12_ie2cm")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1161308365]
 position = Vector2(803, 448)
@@ -124,9 +132,11 @@ custom_maximum_size = Vector2(600, 300)
 layout_mode = 2
 
 [node name="SteinerSprite" parent="HeroesSpriteContainer/TopHBoxContainer" unique_id=1525079387 instance=ExtResource("8_etm4k")]
+visible = false
 layout_mode = 2
 
 [node name="BibiSprite" parent="HeroesSpriteContainer/TopHBoxContainer" unique_id=1883307887 instance=ExtResource("9_uaijm")]
+visible = false
 layout_mode = 2
 
 [node name="BotHBoxContainer" type="HBoxContainer" parent="HeroesSpriteContainer" unique_id=521553047]
@@ -135,9 +145,11 @@ custom_maximum_size = Vector2(600, 300)
 layout_mode = 2
 
 [node name="DjidaneSprite" parent="HeroesSpriteContainer/BotHBoxContainer" unique_id=995769544 instance=ExtResource("10_b1qpm")]
+visible = false
 layout_mode = 2
 
 [node name="DaggaSprite" parent="HeroesSpriteContainer/BotHBoxContainer" unique_id=594861158 instance=ExtResource("11_x3o65")]
+visible = false
 layout_mode = 2
 
 [node name="EnemiesSpriteContainer" type="VBoxContainer" parent="." unique_id=355951596]
@@ -156,9 +168,11 @@ custom_maximum_size = Vector2(600, 300)
 layout_mode = 2
 
 [node name="BlobSprite" parent="EnemiesSpriteContainer/TopHBoxContainer" unique_id=35825020 instance=ExtResource("12_ie2cm")]
+visible = false
 layout_mode = 2
 
 [node name="BlackKnightSprite" parent="EnemiesSpriteContainer/TopHBoxContainer" unique_id=1745213313 instance=ExtResource("13_snmxj")]
+visible = false
 layout_mode = 2
 
 [node name="BotHBoxContainer" type="HBoxContainer" parent="EnemiesSpriteContainer" unique_id=86570190]
@@ -167,9 +181,11 @@ custom_maximum_size = Vector2(600, 300)
 layout_mode = 2
 
 [node name="GhostSprite" parent="EnemiesSpriteContainer/BotHBoxContainer" unique_id=1866763339 instance=ExtResource("14_jllt1")]
+visible = false
 layout_mode = 2
 
 [node name="GobelinSprite" parent="EnemiesSpriteContainer/BotHBoxContainer" unique_id=396736659 instance=ExtResource("15_balwp")]
+visible = false
 layout_mode = 2
 
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1716712335]

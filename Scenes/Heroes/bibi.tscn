@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d3ong7lhp3sc2"]
 
-[ext_resource type="Script" uid="uid://bk148dp3ce803" path="res://Scripts/bibi.gd" id="1_ysopy"]
-[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scripts/outline.gdshader" id="2_wqwhv"]
+[ext_resource type="Script" uid="uid://bk148dp3ce803" path="res://Scripts/Heroes/bibi.gd" id="1_ysopy"]
+[ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scripts/UI/outline.gdshader" id="2_wqwhv"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jllt1"]
 load_path = "res://.godot/imported/bibi.png-639baa44bc729dcf802b1e0ca819ad51.ctex"
