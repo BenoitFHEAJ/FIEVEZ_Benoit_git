@@ -1,17 +1,23 @@
 extends Node2D
 
-@export var hero_1 : PackedScene
-@export var hero_2 : PackedScene
-@export var hero_3 : PackedScene
-@export var hero_4 : PackedScene
+@export var hero_scene_1 : PackedScene
+@export var hero_scene_2 : PackedScene
+@export var hero_scene_3 : PackedScene
+@export var hero_scene_4: PackedScene
 
-@export var enemy_1 : PackedScene
-@export var enemy_2 : PackedScene
-@export var enemy_3 : PackedScene
-@export var enemy_4 : PackedScene
+@export var enemy_scene_1 : PackedScene
+@export var enemy_scene_2 : PackedScene
+@export var enemy_scene_3 : PackedScene
+@export var enemy_scene_4 : PackedScene
 
 # TODO générer les array de stat hero name via fichier
 # Variables heros
+
+var hero_1:Character 
+var hero_2:Character 
+var hero_3:Character 
+var hero_4:Character 
+
 var hero_name_array: Array[String] = ["Djidane", "Bibi", "Steiner", "Dagga"]
 var hero_health_array: Array[int] = [100, 80, 120, 70]
 var hero_mana_array: Array[int] = [50, 150, 30, 120]
@@ -47,7 +53,15 @@ func _ready():
 	
 func set_var_heroes():
 	# TODO
-	#hero_name_array = ["Djidane", "Bibi", "Steiner", "Dagga"]
+	
+	for h in range(4):
+		var hero = get("hero_scene_%d" % (h + 1))
+		heroes.append(hero)
+		print(hero) 
+		hero.instantiate()
+		add_child(hero)
+
+	hero_name_array = ["Djidane", "Bibi", "Steiner", "Dagga"]
 	#hero_node_array: Array[Node]
 	#hero_health_array: Array[int] = [100, 80, 120, 70]
 	#hero_mana_array: Array[int] = [50, 150, 30, 120]

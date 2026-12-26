@@ -23,14 +23,6 @@ bg_color = Color(7.7608867, 2.821938, 2.9962537, 0.25882354)
 
 [node name="FightScene" type="Node2D" unique_id=39613130]
 script = ExtResource("1_b1qpm")
-hero_1 = ExtResource("10_b1qpm")
-hero_2 = ExtResource("9_uaijm")
-hero_3 = ExtResource("8_etm4k")
-hero_4 = ExtResource("11_x3o65")
-enemy_1 = ExtResource("12_ie2cm")
-enemy_2 = ExtResource("12_ie2cm")
-enemy_3 = ExtResource("12_ie2cm")
-enemy_4 = ExtResource("12_ie2cm")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1161308365]
 position = Vector2(803, 448)
