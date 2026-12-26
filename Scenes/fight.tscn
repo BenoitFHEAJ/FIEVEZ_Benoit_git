@@ -13,13 +13,13 @@
 [ext_resource type="Shader" uid="uid://cmu5aie30iexv" path="res://Scenes/outline.gdshader" id="8_x3o65"]
 [ext_resource type="Texture2D" uid="uid://d3b1ldwpue7jd" path="res://assets/Sprites/RO_Whisper29.webp" id="9_1mhqg"]
 [ext_resource type="Script" uid="uid://bjvd3kmlaw320" path="res://Scenes/heroes_sprite_container.gd" id="9_snmxj"]
+[ext_resource type="Texture2D" uid="uid://4po2sbgdw5i8" path="res://assets/Sprites/steiner.png" id="10_snmxj"]
 [ext_resource type="Texture2D" uid="uid://d2nphpug2e4ps" path="res://assets/Sprites/RO_Poring29.webp" id="10_vc7yv"]
 [ext_resource type="Script" uid="uid://bk148dp3ce803" path="res://Scripts/bibi.gd" id="12_hqdwo"]
-[ext_resource type="Texture2D" uid="uid://p5rwo07sx0gy" path="res://assets/Sprites/SteinerMirror-FFIX.PNG.webp" id="13_5648d"]
 [ext_resource type="Script" uid="uid://dqdigffcl2fg2" path="res://Scripts/steiner.gd" id="14_upfy7"]
-[ext_resource type="Texture2D" uid="uid://dvev3aipu1dpe" path="res://assets/Sprites/Garnet_Til_Alexandros_XVII_character.png" id="15_vckhy"]
+[ext_resource type="Texture2D" uid="uid://dvev3aipu1dpe" path="res://assets/Sprites/dagga.png" id="15_vckhy"]
 [ext_resource type="Script" uid="uid://shtiyge2cuym" path="res://Scripts/dagga.gd" id="16_h11eq"]
-[ext_resource type="Texture2D" uid="uid://bxawea7ptv3kx" path="res://assets/Sprites/Djidane.png" id="17_dxg1v"]
+[ext_resource type="Texture2D" uid="uid://jy53km41tmyx" path="res://assets/Sprites/djidane.png" id="17_dxg1v"]
 [ext_resource type="Script" uid="uid://cpxtp0sc5dv5w" path="res://Scripts/djidane.gd" id="18_mbfv3"]
 [ext_resource type="AudioStream" uid="uid://2p610xlycenv" path="res://basic-ui/assets/Sounds/Retro Comedy.ogg" id="19_sshml"]
 [ext_resource type="AudioStream" uid="uid://5r5kiepbk2oj" path="res://basic-ui/assets/Sounds/impactPlate_medium_000.ogg" id="20_btpul"]
@@ -619,7 +619,9 @@ layout_mode = 2
 
 [node name="SteinerSprite" type="TextureRect" parent="HeroesSpriteContainer/TopHBoxContainer" unique_id=138460611]
 layout_mode = 2
-texture = ExtResource("13_5648d")
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.2, 1.2)
+texture = ExtResource("10_snmxj")
 expand_mode = 2
 stretch_mode = 5
 script = ExtResource("14_upfy7")
@@ -637,6 +639,8 @@ action_mode = 0
 
 [node name="BibiSprite" type="TextureRect" parent="HeroesSpriteContainer/TopHBoxContainer" unique_id=2086341470]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.9, 0.9)
 texture = SubResource("CompressedTexture2D_jllt1")
 expand_mode = 2
 stretch_mode = 5
@@ -662,6 +666,8 @@ layout_mode = 2
 
 [node name="DjidaneSprite" type="TextureRect" parent="HeroesSpriteContainer/BotHBoxContainer" unique_id=211793523]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.1, 1.1)
 texture = ExtResource("17_dxg1v")
 expand_mode = 2
 stretch_mode = 5
@@ -680,6 +686,8 @@ action_mode = 0
 
 [node name="DaggaSprite" type="TextureRect" parent="HeroesSpriteContainer/BotHBoxContainer" unique_id=942476659]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.9, 0.9)
 texture = ExtResource("15_vckhy")
 stretch_mode = 5
 script = ExtResource("16_h11eq")

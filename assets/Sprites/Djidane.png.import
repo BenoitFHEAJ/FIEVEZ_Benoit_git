@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxawea7ptv3kx"
-path="res://.godot/imported/Djidane.png-802652ebce097417f9a6fc92b010cb82.ctex"
+uid="uid://jy53km41tmyx"
+path="res://.godot/imported/djidane.png-7fd6024487c33781243589af38726ba2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/Djidane.png"
-dest_files=["res://.godot/imported/Djidane.png-802652ebce097417f9a6fc92b010cb82.ctex"]
+source_file="res://assets/Sprites/djidane.png"
+dest_files=["res://.godot/imported/djidane.png-7fd6024487c33781243589af38726ba2.ctex"]
 
 [params]
 

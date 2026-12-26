@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://p5rwo07sx0gy"
-path="res://.godot/imported/SteinerMirror-FFIX.PNG.webp-8395df2e27c7e015efbc9d299b5d14f0.ctex"
+uid="uid://4po2sbgdw5i8"
+path="res://.godot/imported/steiner.png-4c70a567b37e91e2244322d43ef088f4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/SteinerMirror-FFIX.PNG.webp"
-dest_files=["res://.godot/imported/SteinerMirror-FFIX.PNG.webp-8395df2e27c7e015efbc9d299b5d14f0.ctex"]
+source_file="res://assets/Sprites/steiner.png"
+dest_files=["res://.godot/imported/steiner.png-4c70a567b37e91e2244322d43ef088f4.ctex"]
 
 [params]
 
