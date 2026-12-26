@@ -1,4 +1,4 @@
-extends Sprite2D
+extends TextureRect
 
 #func Thief_Skill
 #Vol

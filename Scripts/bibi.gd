@@ -1,4 +1,4 @@
-extends Sprite2D
+extends TextureRect
 
 #func magie_noir
 #feu

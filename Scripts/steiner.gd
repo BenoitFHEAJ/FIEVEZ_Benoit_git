@@ -1,4 +1,5 @@
-extends Sprite2D
+extends TextureRect
+
 
 #func MagiLame
 #feu

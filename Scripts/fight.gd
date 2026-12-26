@@ -3,14 +3,12 @@ extends Node2D
 # TODO générer les array de stat hero name via fichier
 # Variables heros
 var hero_name_array: Array[String] = ["Djidane", "Bibi", "Steiner", "Dagga"]
-var hero_node_array: Array[Node]
 var hero_health_array: Array[int] = [100, 80, 120, 70]
 var hero_mana_array: Array[int] = [50, 150, 30, 120]
 var weapons_array: Array[String] = ["Dague", "Baton", "Epee", "Masse"]
 var weapons_damages_array: Array[int] = [6, 2, 8, 4]
 # Variables enemies
-var enemy_name_array: Array[String] = ["Blob"] #"Gobelin", "Ghost", "Dark Knight"]
-var enemy_node_array: Array[Node]
+var enemy_name_array: Array[String] = ["Blob",] #"Gobelin", "Ghost", "Dark Knight"]
 var enemy_health_array: Array[int] = [20, 30, 50, 150]
 var enemy_mana_array: Array[int] = [0, 0, 0, 0]
 var fixed_damages_array: Array[int] = [5, 10, 15, 25]
@@ -58,14 +56,21 @@ func set_var_enemies():
 
 # Initialisation des instances Character des heroes et remplissage du tableau heroes
 func init_character_heroes():
-	# TODO changer la facon de faire et placer le node dans Character
-	hero_node_array = [$DjidaneSprite, $BibiSprite, $SteinerSprite, $DaggaSprite]
+	#TODO trouver une méthode moins crade pour remplir node_array
+	var node_array: Array[String] = [
+	"HeroesSpriteContainer/BotHBoxContainer/DjidaneSprite",
+	"HeroesSpriteContainer/TopHBoxContainer/BibiSprite",
+	"HeroesSpriteContainer/TopHBoxContainer/SteinerSprite",
+	"HeroesSpriteContainer/BotHBoxContainer/DaggaSprite",
+	]
 	
 	for h in hero_name_array.size():
-
 		var name: String = hero_name_array.get(h)
-		var node = hero_node_array.get(h) 
+		# Le nommage des noeuds de sprite est super important à cause de la ligne suivante
+		var node = get_node(node_array.get(h))
+		print (node)
 		var vec2: Vector2 = node.global_position
+		print (name, " : ",vec2)
 		var max_hp: int = hero_health_array.get(h)
 		var max_mp: int  = hero_mana_array.get(h)
 		var hero := Character.new(true, vec2, name, max_hp, max_mp)
@@ -73,12 +78,20 @@ func init_character_heroes():
 
 # Initialisation des instances Character des enemies et remplissage du tableau enemies
 func init_character_enemies():
-	enemy_node_array = [$BlobSprite, $GobelinSprite, $GhostSprite, $DarkKnightSprite]
+	#TODO trouver une méthode moins crade pour remplir node_array
+	var node_array: Array[String] = [
+	"EnemiesSpriteContainer/TopHBoxContainer/BlobSprite",
+	"EnemiesSpriteContainer/BotHBoxContainer/GobelinSprite",
+	"EnemiesSpriteContainer/BotHBoxContainer/GhostSprite",
+	"EnemiesSpriteContainer/TopHBoxContainer/BlackNightSprite",
+	]
 	
+	# On ajoute un nombre d'enemies par apport au nombre de noms présents dans enemy_name_array
 	for e in enemy_name_array.size():
 		var name: String = enemy_name_array.get(e)
-		var node = enemy_node_array.get(e) 
+		var node = get_node(node_array.get(e))
 		var vec2: Vector2 = node.global_position
+		print (name, " : ",vec2)
 		var max_hp: int = enemy_health_array.get(e)
 		var max_mp: int  = enemy_mana_array.get(e)
 		var enemy := Character.new(false, vec2, name, max_hp, max_mp)
@@ -218,14 +231,13 @@ func atk(p_character: Character):
 func anim_atk(p_attacker: Character, p_target: Character):
 	var attacker = p_attacker
 	var target = p_target
-	var vec2_initial = attacker.p_pos_vec2
+	var vec2_initial = attacker.pos_vec2
 	var SPEED: float = 100
-	var x: float = attacker.p_pos_vec2.x         
-	var y: float = attacker.p_pos_vec2.y   
+	var x: float = attacker.pos_vec2.x         
+	var y: float = attacker.pos_vec2.y   
 	look_at(target.pos_vec2)
 	await get_tree().create_timer(3.0).timeout
 	# move_toward(attacker.pos_vec2, target.pos_vec2, SPEED)
-	
 
 	# move_toward(attacker.pos_vec2, vec2_initial, SPEED)
 	
