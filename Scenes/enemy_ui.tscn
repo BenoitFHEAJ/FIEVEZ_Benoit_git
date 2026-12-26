@@ -1,0 +1,180 @@
+[gd_scene format=3 uid="uid://cj2y0xn1o03fy"]
+
+[ext_resource type="Theme" uid="uid://ddy7x27cldfhc" path="res://basic-ui/ButtonBlueTheme.tres" id="1_7njev"]
+[ext_resource type="Texture2D" uid="uid://blii8dlgubf82" path="res://assets/UI Adventure Pack/PNG/barBack_horizontalMid.png" id="2_uhf7h"]
+[ext_resource type="Texture2D" uid="uid://cibkrfhaqbty4" path="res://assets/UI Adventure Pack/PNG/barGreen_horizontalMid.png" id="3_blped"]
+
+[node name="EnemyUI" type="VBoxContainer" unique_id=1315698215]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 520.0
+offset_bottom = 96.0
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxEnemyHUD" type="HBoxContainer" parent="." unique_id=67091709]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxEnemyHUD" unique_id=1262584605]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
+theme_override_font_sizes/font_size = 24
+text = "NAME"
+
+[node name="HSplitContainer" type="HSplitContainer" parent="HBoxEnemyHUD" unique_id=976186081]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="HBoxEnemyHUD" unique_id=1565141772]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
+theme_override_font_sizes/font_size = 24
+text = "HEALTH"
+horizontal_alignment = 2
+
+[node name="Enemy 1" type="HBoxContainer" parent="." unique_id=133973450]
+layout_mode = 2
+theme = ExtResource("1_7njev")
+
+[node name="EnemyName" type="Label" parent="Enemy 1" unique_id=867506042]
+custom_minimum_size = Vector2(150, 0)
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("1_7njev")
+theme_override_font_sizes/font_size = 24
+text = "ENEMY 1"
+
+[node name="HSplitContainer" type="HSplitContainer" parent="Enemy 1" unique_id=667639289]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+
+[node name="HealthBar" type="TextureProgressBar" parent="Enemy 1" unique_id=646993199]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+texture_under = ExtResource("2_uhf7h")
+texture_over = ExtResource("3_blped")
+texture_progress = ExtResource("3_blped")
+
+[node name="HP_Text_Enemy" type="Label" parent="Enemy 1" unique_id=1267111075]
+custom_minimum_size = Vector2(150, 0)
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "100/100"
+horizontal_alignment = 2
+
+[node name="Enemy 2" type="HBoxContainer" parent="." unique_id=41190296]
+layout_mode = 2
+theme = ExtResource("1_7njev")
+
+[node name="EnemyName" type="Label" parent="Enemy 2" unique_id=1153457926]
+custom_minimum_size = Vector2(150, 0)
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("1_7njev")
+theme_override_font_sizes/font_size = 24
+text = "ENEMY 2"
+
+[node name="HSplitContainer" type="HSplitContainer" parent="Enemy 2" unique_id=1152269371]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+
+[node name="HealthBar" type="TextureProgressBar" parent="Enemy 2" unique_id=968909954]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+texture_under = ExtResource("2_uhf7h")
+texture_over = ExtResource("3_blped")
+texture_progress = ExtResource("3_blped")
+
+[node name="HP_Text_Enemy" type="Label" parent="Enemy 2" unique_id=1358259154]
+custom_minimum_size = Vector2(150, 0)
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "100/100"
+horizontal_alignment = 2
+
+[node name="Enemy 3" type="HBoxContainer" parent="." unique_id=1538634079]
+layout_mode = 2
+theme = ExtResource("1_7njev")
+
+[node name="EnemyName" type="Label" parent="Enemy 3" unique_id=1098985930]
+custom_minimum_size = Vector2(150, 0)
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("1_7njev")
+theme_override_font_sizes/font_size = 24
+text = "ENEMY 3"
+
+[node name="HSplitContainer" type="HSplitContainer" parent="Enemy 3" unique_id=1439604570]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+
+[node name="HealthBar" type="TextureProgressBar" parent="Enemy 3" unique_id=1158602969]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+texture_under = ExtResource("2_uhf7h")
+texture_over = ExtResource("3_blped")
+texture_progress = ExtResource("3_blped")
+
+[node name="HP_Text_Enemy" type="Label" parent="Enemy 3" unique_id=1896863887]
+custom_minimum_size = Vector2(150, 0)
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "100/100"
+horizontal_alignment = 2
+
+[node name="Enemy 4" type="HBoxContainer" parent="." unique_id=347050683]
+layout_mode = 2
+theme = ExtResource("1_7njev")
+
+[node name="EnemyName" type="Label" parent="Enemy 4" unique_id=530474986]
+custom_minimum_size = Vector2(150, 0)
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("1_7njev")
+theme_override_font_sizes/font_size = 24
+text = "ENEMY 4"
+
+[node name="HSplitContainer" type="HSplitContainer" parent="Enemy 4" unique_id=1491542211]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+
+[node name="HealthBar" type="TextureProgressBar" parent="Enemy 4" unique_id=658518241]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+texture_under = ExtResource("2_uhf7h")
+texture_over = ExtResource("3_blped")
+texture_progress = ExtResource("3_blped")
+
+[node name="HP_Text_Enemy" type="Label" parent="Enemy 4" unique_id=1400448121]
+custom_minimum_size = Vector2(150, 0)
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.40392157, 1, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "100/100"
+horizontal_alignment = 2
