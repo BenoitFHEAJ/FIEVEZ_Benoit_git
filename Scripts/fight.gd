@@ -2,6 +2,7 @@ extends Node2D
 
 # Variables des heros
 # Export pour choisir a la main des instances de hero
+# Les Scenes sont choisies dans l'inspecteur
 @export var hero_scene_1 : PackedScene
 @export var hero_scene_2 : PackedScene
 @export var hero_scene_3 : PackedScene
@@ -18,6 +19,7 @@ var hero_weapons_damages_array: Array[int]
 
 # Variables des enemy
 # Export pour choisir a la main des instances de enemy
+# Les Scenes sont choisies dans l'inspecteur
 @export var enemy_scene_1 : PackedScene
 @export var enemy_scene_2 : PackedScene
 @export var enemy_scene_3 : PackedScene
@@ -38,11 +40,13 @@ func _ready() -> void:
 	set_var_enemy() # Rempli les différents enemy_*_array
 	init_character_hero() # Initalisation Character et tableau hero_Chara_array
 	init_character_enemy() # Initalisation Character et tableau enemy_Chara_array
+	print (">>>Initialisation des personnages terminée !<<<\n")
 	equip_weapon() # Equipements des armes 
+	print (">>>Equipments des armes pour les personnages terminé !<<<\n")
 	init_ui_hero() # Initialisation de l'UI des Heros
 	init_ui_enemy() # Initialisation de l'UI des Ennemis
-	#var hero := Character.new(true, vec2, name, max_hp, max_mp)
-	#var enemy := Character.new(false, vec2, name, max_hp, max_mp)
+	print (">>>UI initialisée !<<<\n")
+	turn() # Débute le tour
 
 # Rempli les différents variables hero_*_array
 func set_var_hero():
@@ -118,6 +122,28 @@ func set_var_hero():
 	for h in range(hero_vec2_array.size()):
 		print (h + 1, ") ", hero_vec2_array.get(h))
 
+
+	# On alimente le tableau hero_weapons_array
+	for h in range(hero_node_array.size()):
+		var node = hero_node_array.get(h)
+		var weapon_name = node.hero_weapon_name
+		hero_weapons_array.append(weapon_name)
+	# Print debug hero_weapons_array
+	print("Hero Weapons :")
+	for h in range(hero_weapons_array.size()):
+		print (h + 1, ") ", hero_weapons_array.get(h))
+
+
+	# On alimente le tableau hero_weapons_damages_array
+	for h in range(hero_node_array.size()):
+		var node = hero_node_array.get(h)
+		var weapon_dmg = node.hero_weapon_damage
+		hero_weapons_damages_array.append(weapon_dmg)
+	# Print debug hero_weapons_damages_array
+	print("Hero Weapons Damages :")
+	for h in range(hero_weapons_damages_array.size()):
+		print (h + 1, ") ", hero_weapons_damages_array.get(h))
+
 # Rempli les différents variables enemy_*_array
 func set_var_enemy():
 
@@ -127,7 +153,7 @@ func set_var_enemy():
 		if scene != null:
 			enemy_scenes_array.append(scene)
 	# Print debug enemy_scenes_array
-	print("enemy Scenes :")
+	print("Enemy Scenes :")
 	for h in range(enemy_scenes_array.size()):
 		print(h + 1, ") ", enemy_scenes_array.get(h))
 		
@@ -192,7 +218,27 @@ func set_var_enemy():
 	print("Enemy Vec2 :")
 	for h in range(enemy_vec2_array.size()):
 		print (h + 1, ") ", enemy_vec2_array.get(h))
+		
+	# On alimente le tableau enemy_weapons_array
+	for h in range(enemy_node_array.size()):
+		var node = enemy_node_array.get(h)
+		var weapon_name = node.enemy_weapon_name
+		enemy_weapons_array.append(weapon_name)
+	# Print debug enemy_weapons_array
+	print("Enemy Weapons :")
+	for h in range(enemy_weapons_array.size()):
+		print (h + 1, ") ", enemy_weapons_array.get(h))
 
+
+	# On alimente le tableau enemy_weapons_damages_array
+	for h in range(enemy_node_array.size()):
+		var node = enemy_node_array.get(h)
+		var weapon_dmg = node.enemy_weapon_damage
+		enemy_weapons_damages_array.append(weapon_dmg)
+	# Print debug enemy_weapons_damages_array
+	print("Enemy Weapons Damages :")
+	for h in range(enemy_weapons_damages_array.size()):
+		print (h + 1, ") ", enemy_weapons_damages_array.get(h))
 
 # Crée les personnages dans la class Character avec ishero = TRUE
 func init_character_hero():
@@ -254,19 +300,186 @@ func init_ui_enemy():
 		# dynamic_node.get_node("Mana_Text").text = str(enemy.mana) + "/" + str(enemy.max_mana)
 
 # Equipements des armes 
+# Je sépare pour avoir une fonction dédiée à la mise à jour des armes
 func equip_weapon():
+	
+	# Assignation Hero
+	for w in hero_Chara_array.size():
+		var hero = hero_Chara_array.get(w)
+		var weapon_name = hero_weapons_array.get(w)
+		var weapon_damage = hero_weapons_damages_array.get(w)
+		hero.equip_weapon(weapon_name, weapon_damage)
+		
+	# Assignation Enemy
+	for w in enemy_Chara_array.size():
+		var enemy = enemy_Chara_array.get(w)
+		var weapon_name = enemy_weapons_array.get(w)
+		var weapon_damage = enemy_weapons_damages_array.get(w)
+		enemy.equip_weapon(weapon_name, weapon_damage)
+		
+func turn():
+	# Check si une équipe est éliminée #TODO amelio => func wincheck
+	if enemy_Chara_array.size() == 0:
+		win()
+		return
+	elif hero_Chara_array.size() == 0:
+		lose()
+		return
+	# Fusionne les 2 tableaux pour compter le nombre total de character en jeu
+	# Je garde ces variables ici pour moduler en fonction des morts ou nombres de character
+	var everyone: Array[Character] = hero_Chara_array + enemy_Chara_array
+	# Pour pouvoir diminuer le tableau sans compromettre le nombre de boucles
+	var character_number: int = everyone.size() 
+	var initiative: Array[Character]
+	
+	# On choisit un Character aléatoire dans la tableau fusionné
+	# On le retire du tableau 'everyone' pour ne plus resélectionner le meme
+	# On ajoute l'élement retirer au second tableau 'initiative'
+	print ("\nOrdre d'initiative : ")
+	for c in range(character_number):
+		var chosen_name = everyone[randi() % everyone.size()]
+		initiative.append(chosen_name)
+		everyone.erase(chosen_name)
+		print(c + 1,") ", initiative[c].name)
+	
+	# Annonce le début du tour
+	print ("\nLe tour commence : ")
+	$TourMessage.text = "Le tour commence !!!"
+	$TourMessage.visible = true
+	
+	# Chaque character effectue 1 action par tour
+	for i in range(character_number):
+		# Check si une équipe est éliminée #TODO amelio => func wincheck
+		if enemy_Chara_array.size() == 0:
+			win()
+			return
+		elif hero_Chara_array.size() == 0:
+			lose()
+			return
+		else:
+			# Ajout de variable "active_character" pour simplifier la lecture du code
+			var active_character = initiative.get(i)
+			print("C'est au tour de ", active_character.name, " ! ")
+			# Remove buff def si le personnage se défendait
+			active_character.isdefending = false
+			
+			# On vérifie si le character est un joueur
+			if active_character.ishero == true:
+				hero_turn(active_character)
+			# Sinon l'ennemi joue		 
+			else:
+				enemy_turn(active_character)
+
+	# Recommence un tour
+	await get_tree().create_timer(5.0).timeout
+	turn()
+	
+func atk(p_character: Character, p_target_array):
+	var attacker = p_character
+	var target_array = p_target_array
+	
+	# Choix d'une cible aléatoire
+	var target = target_array[randi() % target_array.size()] # Cible Alea
+	# Rempli la variable avec les dégats de l'arme de attacker stocké dans Character
+	var dmg_done:int = attacker.weapon_damage 
+	
+	#Affiche Un message indiquant qui tape qui et les dégats
+	print( 
+	attacker.name, " attaque ", target.name, " ! ",
+	attacker.name, " inflige ", attacker.weapon_damage, " dégâts...",
+	)
+	# Joue une animation d'attaque
+	anim_atk(attacker, target)
+	
+	# Les PV de la cible vont etre changé dans la classe
+	target.healthchange(dmg_done) 
+	update_ui()
+	# Si la cible retourne un faux pour isalive => retirer du tableau
+	if target.isalive == false:
+		target_array.erase(target) # Efface la cible du tableau
+
+func anim_atk(p_attacker: Character, p_target: Character):
+	var attacker = p_attacker.node
+	var target = p_target.node
+	var start_position = p_attacker.position_vec2
+
+ 	# Tourner vers la cible
+	attacker.pivot_offset = attacker.size / 2
+	var attacker_center = attacker.get_global_transform() * (attacker.size / 2)
+	var target_center = target.get_global_transform() * (target.size / 2)
+	var direction = target_center - attacker_center
+	attacker.rotation = direction.angle()  
+	
+	await get_tree().create_timer(1.0).timeout
+	
+	# Avancer
+	var tween = create_tween()
+	tween.tween_property(attacker, "position", start_position + direction * 0.8, 0.4)
+	await tween.finished
+
+func def(p_character: Character):
+	print(p_character.name, " Se défend")
+	# Quand la variable isdefending est vrai le joueur recevra moitié moins de dégats.
+	p_character.isdefending = true
+
+func magie(p_character: Character):
+	#DMG const contre targets
+	#DMG augmente avec niveaux +1 par NIV
 	pass
-	# Je sépare du init pour avoir une seul fonction qui mets l'arme à jour
-	#for w in hero_Chara_array.size():
-		#var weapon_name = hero_weapons_array.get(w)
-		#var weapon_damage = hero_weapons_damages_array.get(w)
-		#hero_Chara_array.get(w).equip_weapon(weapon_name, weapon_damage)
-	#
-	## Assignation des dégats pour les ennemies
-	#for w in enemy_Chara_array.size():
-		#var weapon_name = enemy_weapons_array.get(w)
-		#var weapon_damage = enemy_weapons_damages_array.get(w)
-		#enemy_Chara_array.get(w).equip_weapon(weapon_name, weapon_damage)
+
+func popo(p_character: Character):
+	# Rend X pv a target
+	pass
+
+func hero_turn(p_character):
+	$Sounds/HeroTurn.playing = true
+	$TourMessage.text = "A votre tour !"
+	$TourMessage.visible = true
+	$ACTIONS.visible = true
+	await get_tree().create_timer(1.0).timeout
+
+func enemy_turn(p_character):
+	$Sounds/EnemiesTurn.playing = true
+	$TourMessage.text = "Au tour ennemi !"
+	$TourMessage.visible = true
+	$ACTIONS.visible = false 
+	await get_tree().create_timer(1.0).timeout
+	
+	var active_character = p_character
+	var attacker = p_character
+	var target_array = hero_Chara_array
+	
+	## Fonction aléatoire pour choisir quel sera l'action a effectué
+	var rng = RandomNumberGenerator.new()
+	# Possibilité d'actions
+	var actions_array = [atk(active_character, target_array), def(active_character)]
+	# Poids/Chance de faire les actions en question
+	var weights = PackedFloat32Array([1, 0.25])
+	# Plus de chance d'attaquer que se défendre grace aux weights et rand_weighted
+	actions_array[rng.rand_weighted(weights)]
+	
+	# TODO Appliquer une priorité d'attaque en fonction des PV
+	# var weights = PackedFloat32Array([1, 0.25]) 
+
+func update_ui():
+	for h in hero_Chara_array.size():
+		var hero = hero_Chara_array.get(h)
+		var dynamic_node = get_node("HeroUI/Hero %d" % (h + 1))
+	
+		dynamic_node.get_node("Health_Text").text = str(hero.health) + "/" + str(hero.max_health)
+		dynamic_node.get_node("Mana_Text").text = str(hero.mana) + "/" + str(hero.max_mana)
+		# Indique KO quand HP atteigne 0
+		if hero.health == 0:
+			dynamic_node.get_node("Health_Text").text = "K.O"
+			
+	for h in enemy_Chara_array.size():
+		var enemy = enemy_Chara_array.get(h)
+		var dynamic_node = get_node("EnemyUI/Enemy %d" % (h + 1))
+		dynamic_node.get_node("Health_Text").text = str(enemy.health) + "/" + str(enemy.max_health)
+		# Cache la ligne quand les HP atteigne 0
+		if enemy.health == 0:
+			dynamic_node.visible = false
+		
 		
 func win():
 	# award level

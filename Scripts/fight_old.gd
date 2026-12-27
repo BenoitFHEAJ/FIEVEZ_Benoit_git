@@ -167,8 +167,8 @@ func init_UI_enemies():
 		#dynamic_node.get_node("HP_Text_Enemy").text = str(enemy_health_array.get(e))
 #
 #
-#func turn():
-	#
+func turn():
+	pass
 	## Check si une équipe est éliminée
 	#if enemies.size() == 0:
 		#win()
@@ -228,7 +228,8 @@ func init_UI_enemies():
 	## Recommence un tour
 	#turn()
 		#
-#func atk(p_character: Character):
+func atk(p_character: Character):
+	pass
 	#var attacker = p_character
 	#var target_array
 #

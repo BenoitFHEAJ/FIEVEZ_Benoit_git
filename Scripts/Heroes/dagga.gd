@@ -1,6 +1,7 @@
 class_name White_Mage
 extends TextureRect
 
+# Je donne des valeurs par défaut mais on peux ajuster soi meme dans inspecteur
 @export var hero_name: String = "Dagga"
 @export var hero_health: int = 70
 @export var hero_mana: int = 120

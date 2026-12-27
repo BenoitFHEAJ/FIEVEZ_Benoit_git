@@ -1,6 +1,7 @@
 class_name Knight
 extends TextureRect
 
+# Je donne des valeurs par défaut mais on peux ajuster soi meme dans inspecteur
 @export var hero_name: String = "Steiner"
 @export var hero_health: int = 120
 @export var hero_mana: int = 30
