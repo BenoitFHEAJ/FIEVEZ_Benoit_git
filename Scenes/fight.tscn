@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bvdj7p2cupx8p"]
 
-[ext_resource type="Script" uid="uid://bltoaxx84sle4" path="res://Scripts/fight.gd" id="1_b1qpm"]
+[ext_resource type="Script" uid="uid://bltoaxx84sle4" path="res://Scripts/fight_old.gd" id="1_b1qpm"]
 [ext_resource type="Texture2D" uid="uid://bh5d7eemilwge" path="res://assets/Sprites/nauris-amatnieks-forestbattlebackground.jpg" id="2_x3o65"]
 [ext_resource type="Theme" uid="uid://ddy7x27cldfhc" path="res://basic-ui/ButtonBlueTheme.tres" id="3_ie2cm"]
-[ext_resource type="PackedScene" uid="uid://bbmucq5rgl3jh" path="res://Scenes/UI/player_ui.tscn" id="3_snmxj"]
+[ext_resource type="PackedScene" uid="uid://bbmucq5rgl3jh" path="res://Scenes/UI/hero_ui.tscn" id="3_snmxj"]
 [ext_resource type="PackedScene" uid="uid://cj2y0xn1o03fy" path="res://Scenes/UI/enemy_ui.tscn" id="4_k0v31"]
 [ext_resource type="Texture2D" uid="uid://bbbgrirhvo6tp" path="res://assets/Micro Roguelike/Tiles/Colored/tile_0135.png" id="7_f1m3e"]
 [ext_resource type="Script" uid="uid://bqc3m5ykj75f6" path="res://Scripts/UI/tour_message.gd" id="7_snmxj"]

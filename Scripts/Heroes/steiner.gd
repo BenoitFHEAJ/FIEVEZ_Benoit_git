@@ -1,5 +1,5 @@
-extends Character
 class_name Knight
+extends TextureRect
 
 @export var hero_name: String = "Steiner"
 @export var hero_health: int = 120
@@ -18,7 +18,6 @@ class_name Knight
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

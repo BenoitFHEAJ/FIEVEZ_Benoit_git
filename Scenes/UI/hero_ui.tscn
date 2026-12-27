@@ -5,48 +5,48 @@
 [ext_resource type="Texture2D" uid="uid://cibkrfhaqbty4" path="res://assets/UI Adventure Pack/PNG/barGreen_horizontalMid.png" id="3_jbpjp"]
 [ext_resource type="Texture2D" uid="uid://c8luj65fvkh1q" path="res://assets/UI Adventure Pack/PNG/barBlue_horizontalBlue.png" id="4_uflt7"]
 
-[node name="PlayerUI" type="VBoxContainer" unique_id=1818909360]
+[node name="HeroUI" type="VBoxContainer" unique_id=1818909360]
 offset_left = 980.0
 offset_top = 6.0
 offset_right = 1574.0
 offset_bottom = 90.0
-metadata/_edit_use_anchors_ = true
 
-[node name="HBoxPlayerHUD" type="HBoxContainer" parent="." unique_id=832016296]
+[node name="HBoxHeroHUD" type="HBoxContainer" parent="." unique_id=832016296]
 layout_mode = 2
 
-[node name="NAME" type="Label" parent="HBoxPlayerHUD" unique_id=672370074]
+[node name="NAME" type="Label" parent="HBoxHeroHUD" unique_id=672370074]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
 theme_override_font_sizes/font_size = 24
 text = "NAME"
 
-[node name="HSplitContainer3" type="HSplitContainer" parent="HBoxPlayerHUD" unique_id=160340909]
+[node name="HSplitContainer3" type="HSplitContainer" parent="HBoxHeroHUD" unique_id=160340909]
 custom_minimum_size = Vector2(185, 0)
 layout_mode = 2
 
-[node name="HEALTH" type="Label" parent="HBoxPlayerHUD" unique_id=522731032]
+[node name="HEALTH" type="Label" parent="HBoxHeroHUD" unique_id=522731032]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
 theme_override_font_sizes/font_size = 24
 text = "HEALTH"
 
-[node name="HSplitContainer4" type="HSplitContainer" parent="HBoxPlayerHUD" unique_id=999445183]
+[node name="HSplitContainer4" type="HSplitContainer" parent="HBoxHeroHUD" unique_id=999445183]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 
-[node name="MANA" type="Label" parent="HBoxPlayerHUD" unique_id=2108886174]
+[node name="MANA" type="Label" parent="HBoxHeroHUD" unique_id=2108886174]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 0.99607843, 1)
 theme_override_font_sizes/font_size = 24
 text = "MANA"
 horizontal_alignment = 2
 
-[node name="Player 1" type="HBoxContainer" parent="." unique_id=1080184116]
+[node name="Hero 1" type="HBoxContainer" parent="." unique_id=1080184116]
+visible = false
 layout_mode = 2
 theme = ExtResource("1_46yqn")
 
-[node name="PlayerName" type="Label" parent="Player 1" unique_id=1501803963]
+[node name="HeroName" type="Label" parent="Hero 1" unique_id=1501803963]
 custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(150, -1)
 layout_mode = 2
@@ -55,11 +55,11 @@ theme = ExtResource("1_46yqn")
 theme_override_font_sizes/font_size = 24
 text = "PLAYER 1 "
 
-[node name="HSplitContainer" type="HSplitContainer" parent="Player 1" unique_id=1122382691]
+[node name="HSplitContainer" type="HSplitContainer" parent="Hero 1" unique_id=1122382691]
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
 
-[node name="HealthBar" type="TextureProgressBar" parent="Player 1" unique_id=722305112]
+[node name="HealthBar" type="TextureProgressBar" parent="Hero 1" unique_id=722305112]
 visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -69,7 +69,7 @@ texture_under = ExtResource("2_vi3dy")
 texture_over = ExtResource("3_jbpjp")
 texture_progress = ExtResource("3_jbpjp")
 
-[node name="HP_Text" type="Label" parent="Player 1" unique_id=776992642]
+[node name="Health_Text" type="Label" parent="Hero 1" unique_id=776992642]
 custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(150, -1)
 clip_contents = true
@@ -80,11 +80,11 @@ theme_override_font_sizes/font_size = 24
 text = "100/100"
 horizontal_alignment = 2
 
-[node name="HSplitContainer2" type="HSplitContainer" parent="Player 1" unique_id=1376176304]
+[node name="HSplitContainer2" type="HSplitContainer" parent="Hero 1" unique_id=1376176304]
 custom_minimum_size = Vector2(45, 0)
 layout_mode = 2
 
-[node name="ManaBar" type="TextureProgressBar" parent="Player 1" unique_id=1846746376]
+[node name="ManaBar" type="TextureProgressBar" parent="Hero 1" unique_id=1846746376]
 visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -94,7 +94,7 @@ texture_under = ExtResource("2_vi3dy")
 texture_over = ExtResource("4_uflt7")
 texture_progress = ExtResource("4_uflt7")
 
-[node name="MP_Text" type="Label" parent="Player 1" unique_id=637138632]
+[node name="Mana_Text" type="Label" parent="Hero 1" unique_id=637138632]
 custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(150, -1)
 clip_contents = true
@@ -105,11 +105,12 @@ theme_override_font_sizes/font_size = 24
 text = "100/100"
 horizontal_alignment = 2
 
-[node name="Player 2" type="HBoxContainer" parent="." unique_id=1100823335]
+[node name="Hero 2" type="HBoxContainer" parent="." unique_id=1100823335]
+visible = false
 layout_mode = 2
 theme = ExtResource("1_46yqn")
 
-[node name="PlayerName" type="Label" parent="Player 2" unique_id=1617997172]
+[node name="HeroName" type="Label" parent="Hero 2" unique_id=1617997172]
 custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(150, -1)
 layout_mode = 2
@@ -118,11 +119,11 @@ theme = ExtResource("1_46yqn")
 theme_override_font_sizes/font_size = 24
 text = "PLAYER 2"
 
-[node name="HSplitContainer" type="HSplitContainer" parent="Player 2" unique_id=1561747663]
+[node name="HSplitContainer" type="HSplitContainer" parent="Hero 2" unique_id=1561747663]
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
 
-[node name="HealthBar" type="TextureProgressBar" parent="Player 2" unique_id=1566431820]
+[node name="HealthBar" type="TextureProgressBar" parent="Hero 2" unique_id=1566431820]
 visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -132,7 +133,7 @@ texture_under = ExtResource("2_vi3dy")
 texture_over = ExtResource("3_jbpjp")
 texture_progress = ExtResource("3_jbpjp")
 
-[node name="HP_Text" type="Label" parent="Player 2" unique_id=1672091970]
+[node name="Health_Text" type="Label" parent="Hero 2" unique_id=1672091970]
 custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(150, -1)
 clip_contents = true
@@ -143,11 +144,11 @@ theme_override_font_sizes/font_size = 24
 text = "100/100"
 horizontal_alignment = 2
 
-[node name="HSplitContainer2" type="HSplitContainer" parent="Player 2" unique_id=1942562840]
+[node name="HSplitContainer2" type="HSplitContainer" parent="Hero 2" unique_id=1942562840]
 custom_minimum_size = Vector2(45, 0)
 layout_mode = 2
 
-[node name="ManaBar" type="TextureProgressBar" parent="Player 2" unique_id=364401015]
+[node name="ManaBar" type="TextureProgressBar" parent="Hero 2" unique_id=364401015]
 visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -157,7 +158,7 @@ texture_under = ExtResource("2_vi3dy")
 texture_over = ExtResource("4_uflt7")
 texture_progress = ExtResource("4_uflt7")
 
-[node name="MP_Text" type="Label" parent="Player 2" unique_id=1302984000]
+[node name="Mana_Text" type="Label" parent="Hero 2" unique_id=1302984000]
 custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(150, -1)
 clip_contents = true
@@ -168,11 +169,12 @@ theme_override_font_sizes/font_size = 24
 text = "100/100"
 horizontal_alignment = 2
 
-[node name="Player 3" type="HBoxContainer" parent="." unique_id=59373814]
+[node name="Hero 3" type="HBoxContainer" parent="." unique_id=59373814]
+visible = false
 layout_mode = 2
 theme = ExtResource("1_46yqn")
 
-[node name="PlayerName" type="Label" parent="Player 3" unique_id=2075131311]
+[node name="HeroName" type="Label" parent="Hero 3" unique_id=2075131311]
 custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(150, -1)
 layout_mode = 2
@@ -181,11 +183,11 @@ theme = ExtResource("1_46yqn")
 theme_override_font_sizes/font_size = 24
 text = "PLAYER 3"
 
-[node name="HSplitContainer" type="HSplitContainer" parent="Player 3" unique_id=1605819697]
+[node name="HSplitContainer" type="HSplitContainer" parent="Hero 3" unique_id=1605819697]
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
 
-[node name="HealthBar" type="TextureProgressBar" parent="Player 3" unique_id=806065459]
+[node name="HealthBar" type="TextureProgressBar" parent="Hero 3" unique_id=806065459]
 visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -195,7 +197,7 @@ texture_under = ExtResource("2_vi3dy")
 texture_over = ExtResource("3_jbpjp")
 texture_progress = ExtResource("3_jbpjp")
 
-[node name="HP_Text" type="Label" parent="Player 3" unique_id=1101075630]
+[node name="Health_Text" type="Label" parent="Hero 3" unique_id=1101075630]
 custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(150, -1)
 clip_contents = true
@@ -206,11 +208,11 @@ theme_override_font_sizes/font_size = 24
 text = "100/100"
 horizontal_alignment = 2
 
-[node name="HSplitContainer2" type="HSplitContainer" parent="Player 3" unique_id=1002723535]
+[node name="HSplitContainer2" type="HSplitContainer" parent="Hero 3" unique_id=1002723535]
 custom_minimum_size = Vector2(45, 0)
 layout_mode = 2
 
-[node name="ManaBar" type="TextureProgressBar" parent="Player 3" unique_id=719543861]
+[node name="ManaBar" type="TextureProgressBar" parent="Hero 3" unique_id=719543861]
 visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -220,7 +222,7 @@ texture_under = ExtResource("2_vi3dy")
 texture_over = ExtResource("4_uflt7")
 texture_progress = ExtResource("4_uflt7")
 
-[node name="MP_Text" type="Label" parent="Player 3" unique_id=1371484066]
+[node name="Mana_Text" type="Label" parent="Hero 3" unique_id=1371484066]
 custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(150, -1)
 clip_contents = true
@@ -231,11 +233,12 @@ theme_override_font_sizes/font_size = 24
 text = "100/100"
 horizontal_alignment = 2
 
-[node name="Player 4" type="HBoxContainer" parent="." unique_id=572500223]
+[node name="Hero 4" type="HBoxContainer" parent="." unique_id=572500223]
+visible = false
 layout_mode = 2
 theme = ExtResource("1_46yqn")
 
-[node name="PlayerName" type="Label" parent="Player 4" unique_id=356328483]
+[node name="HeroName" type="Label" parent="Hero 4" unique_id=356328483]
 custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(150, -1)
 layout_mode = 2
@@ -244,11 +247,11 @@ theme = ExtResource("1_46yqn")
 theme_override_font_sizes/font_size = 24
 text = "PLAYER 4 "
 
-[node name="HSplitContainer" type="HSplitContainer" parent="Player 4" unique_id=631049095]
+[node name="HSplitContainer" type="HSplitContainer" parent="Hero 4" unique_id=631049095]
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
 
-[node name="Health" type="TextureProgressBar" parent="Player 4" unique_id=94435724]
+[node name="Health" type="TextureProgressBar" parent="Hero 4" unique_id=94435724]
 visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -258,7 +261,7 @@ texture_under = ExtResource("2_vi3dy")
 texture_over = ExtResource("3_jbpjp")
 texture_progress = ExtResource("3_jbpjp")
 
-[node name="HP_Text" type="Label" parent="Player 4" unique_id=366192330]
+[node name="Health_Text" type="Label" parent="Hero 4" unique_id=366192330]
 custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(150, -1)
 clip_contents = true
@@ -269,11 +272,11 @@ theme_override_font_sizes/font_size = 24
 text = "100/100"
 horizontal_alignment = 2
 
-[node name="HSplitContainer2" type="HSplitContainer" parent="Player 4" unique_id=1173737649]
+[node name="HSplitContainer2" type="HSplitContainer" parent="Hero 4" unique_id=1173737649]
 custom_minimum_size = Vector2(45, 0)
 layout_mode = 2
 
-[node name="ManaBar" type="TextureProgressBar" parent="Player 4" unique_id=412067336]
+[node name="ManaBar" type="TextureProgressBar" parent="Hero 4" unique_id=412067336]
 visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -283,7 +286,7 @@ texture_under = ExtResource("2_vi3dy")
 texture_over = ExtResource("4_uflt7")
 texture_progress = ExtResource("4_uflt7")
 
-[node name="MP_Text" type="Label" parent="Player 4" unique_id=520301102]
+[node name="Mana_Text" type="Label" parent="Hero 4" unique_id=520301102]
 custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(150, -1)
 clip_contents = true

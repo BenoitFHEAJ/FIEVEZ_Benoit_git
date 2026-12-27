@@ -1,5 +1,5 @@
-extends Character
 class_name White_Mage
+extends TextureRect
 
 @export var hero_name: String = "Dagga"
 @export var hero_health: int = 70

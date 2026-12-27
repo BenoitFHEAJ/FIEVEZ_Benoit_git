@@ -32,6 +32,7 @@ text = "HEALTH"
 horizontal_alignment = 2
 
 [node name="Enemy 1" type="HBoxContainer" parent="." unique_id=133973450]
+visible = false
 layout_mode = 2
 theme = ExtResource("1_7njev")
 
@@ -58,7 +59,7 @@ texture_under = ExtResource("2_uhf7h")
 texture_over = ExtResource("3_blped")
 texture_progress = ExtResource("3_blped")
 
-[node name="HP_Text_Enemy" type="Label" parent="Enemy 1" unique_id=1267111075]
+[node name="Health_Text" type="Label" parent="Enemy 1" unique_id=1267111075]
 custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(150, -1)
 layout_mode = 2
@@ -69,6 +70,7 @@ text = "100/100"
 horizontal_alignment = 2
 
 [node name="Enemy 2" type="HBoxContainer" parent="." unique_id=41190296]
+visible = false
 layout_mode = 2
 theme = ExtResource("1_7njev")
 
@@ -95,7 +97,7 @@ texture_under = ExtResource("2_uhf7h")
 texture_over = ExtResource("3_blped")
 texture_progress = ExtResource("3_blped")
 
-[node name="HP_Text_Enemy" type="Label" parent="Enemy 2" unique_id=1358259154]
+[node name="Health_Text" type="Label" parent="Enemy 2" unique_id=1358259154]
 custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(150, -1)
 layout_mode = 2
@@ -106,6 +108,7 @@ text = "100/100"
 horizontal_alignment = 2
 
 [node name="Enemy 3" type="HBoxContainer" parent="." unique_id=1538634079]
+visible = false
 layout_mode = 2
 theme = ExtResource("1_7njev")
 
@@ -132,7 +135,7 @@ texture_under = ExtResource("2_uhf7h")
 texture_over = ExtResource("3_blped")
 texture_progress = ExtResource("3_blped")
 
-[node name="HP_Text_Enemy" type="Label" parent="Enemy 3" unique_id=1896863887]
+[node name="Health_Text" type="Label" parent="Enemy 3" unique_id=1896863887]
 custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(150, -1)
 layout_mode = 2
@@ -143,6 +146,7 @@ text = "100/100"
 horizontal_alignment = 2
 
 [node name="Enemy 4" type="HBoxContainer" parent="." unique_id=347050683]
+visible = false
 layout_mode = 2
 theme = ExtResource("1_7njev")
 
@@ -169,7 +173,7 @@ texture_under = ExtResource("2_uhf7h")
 texture_over = ExtResource("3_blped")
 texture_progress = ExtResource("3_blped")
 
-[node name="HP_Text_Enemy" type="Label" parent="Enemy 4" unique_id=1400448121]
+[node name="Health_Text" type="Label" parent="Enemy 4" unique_id=1400448121]
 custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(150, -1)
 layout_mode = 2

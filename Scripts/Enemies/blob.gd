@@ -1,5 +1,11 @@
 extends TextureRect
 
+@export var enemy_name: String = "Blob"
+@export var enemy_health: int = 10
+@export var enemy_mana: int = 0
+@export var enemy_weapon_name: String = "Son corps"
+@export var enemy_weapon_damage: int = 1
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
