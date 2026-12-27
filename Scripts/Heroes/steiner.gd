@@ -1,10 +1,11 @@
-extends TextureRect
+extends Character
+class_name Knight
 
-@export var character_name: String = "Steiner"
-@export var health: int = 120
-@export var mana: int = 30
-@export var weapon_name: String = "Epee"
-@export var weapon_damage: int = 8
+@export var hero_name: String = "Steiner"
+@export var hero_health: int = 120
+@export var hero_mana: int = 30
+@export var hero_weapon_name: String = "Epee"
+@export var hero_weapon_damage: int = 8
 
 #func MagiLame
 #feu

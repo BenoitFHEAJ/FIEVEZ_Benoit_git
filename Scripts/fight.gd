@@ -3,7 +3,7 @@ extends Node2D
 @export var hero_scene_1 : PackedScene
 @export var hero_scene_2 : PackedScene
 @export var hero_scene_3 : PackedScene
-@export var hero_scene_4: PackedScene
+@export var hero_scene_4 : PackedScene
 
 @export var enemy_scene_1 : PackedScene
 @export var enemy_scene_2 : PackedScene
@@ -13,16 +13,17 @@ extends Node2D
 # TODO générer les array de stat hero name via fichier
 # Variables heros
 
-var hero_1:Character 
-var hero_2:Character 
-var hero_3:Character 
-var hero_4:Character 
+#var hero_1:Character 
+#var hero_2:Character 
+#var hero_3:Character 
+#var hero_4:Character 
 
-var hero_name_array: Array[String] = ["Djidane", "Bibi", "Steiner", "Dagga"]
-var hero_health_array: Array[int] = [100, 80, 120, 70]
-var hero_mana_array: Array[int] = [50, 150, 30, 120]
-var weapons_array: Array[String] = ["Dague", "Baton", "Epee", "Masse"]
-var weapons_damages_array: Array[int] = [6, 2, 8, 4]
+var hero_node_array: Array[Node]
+var hero_name_array: Array[String]
+var hero_health_array: Array[int]
+var hero_mana_array: Array[int]
+var weapons_array: Array[String]
+var weapons_damages_array: Array[int]
 # Variables enemies
 var enemy_name_array: Array[String] = ["Blob",] #"Gobelin", "Ghost", "Dark Knight"]
 var enemy_health_array: Array[int] = [20, 30, 50, 150]
@@ -54,20 +55,24 @@ func _ready():
 func set_var_heroes():
 	# TODO
 	
-	for h in range(4):
+	# Pas d'instantiate pour hero car unique + conserver level
+	for h in range(heroes.size()):
 		var hero = get("hero_scene_%d" % (h + 1))
-		heroes.append(hero)
-		print(hero) 
-		hero.instantiate()
-		add_child(hero)
 
-	hero_name_array = ["Djidane", "Bibi", "Steiner", "Dagga"]
-	#hero_node_array: Array[Node]
-	#hero_health_array: Array[int] = [100, 80, 120, 70]
-	#hero_mana_array: Array[int] = [50, 150, 30, 120]
-	#weapons_array: Array[String] = ["Dague", "Baton", "Epee", "Masse"]
-	#weapons_damages_array: Array[int] = [6, 2, 8, 4]
-	pass
+		hero_name_array.append(hero)
+		hero_node_array.append(hero)
+		hero_health_array.append(hero)
+		hero_mana_array.append(hero)
+		weapons_array.append(hero)
+		weapons_damages_array.append(hero)
+
+		
+		print(hero) 
+		if h <= 1: # Ajout dans les 2 premiers d'emplacement de sprite
+			$HeroesSpriteContainer/TopHBoxContainer.add_child(hero)
+		elif h >= 2: # Ajout dans les 2 emplacement de sprite suivant
+			$HeroesSpriteContainer/BotHBoxContainer.add_child(hero)
+		
 func set_var_enemies():
 	# TODO
 	 #enemy_name_array: Array[String] = ["Blob"] #"Gobelin", "Ghost", "Dark Knight"]
@@ -115,7 +120,6 @@ func init_character_enemies():
 		var name: String = enemy_name_array.get(e)
 		var node = get_node(node_array.get(e))
 		var vec2: Vector2 = node.global_position
-		print (name, " : ",vec2)
 		var max_hp: int = enemy_health_array.get(e)
 		var max_mp: int  = enemy_mana_array.get(e)
 		var enemy := Character.new(false, vec2, name, max_hp, max_mp)

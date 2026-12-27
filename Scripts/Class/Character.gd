@@ -5,7 +5,7 @@ var isplayer: bool
 var isalive: bool = true
 var isdefending: bool = false
 var pos_vec2: Vector2
-var name: String 
+var name: String
 var hp: int
 var max_hp: int
 var mp: int
