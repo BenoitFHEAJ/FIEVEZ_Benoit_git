@@ -1,8 +1,9 @@
 extends TextureRect
 
+# Je donne des valeurs par défaut mais on peux ajuster soi meme dans inspecteur
 @export var enemy_name: String = "Blob"
 @export var enemy_health: int = 10
-@export var enemy_mana: int = 0
+@export var enemy_mana: int = 1
 @export var enemy_weapon_name: String = "Son corps"
 @export var enemy_weapon_damage: int = 1
 
