@@ -9,13 +9,16 @@ extends Control
 
 # PLAY BUTTON
 func _on_play_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://game.tscn")
+	# get_tree().change_scene_to_file("res://game.tscn")
+	# Adaptation pour rendu
+	get_tree().change_scene_to_file("res://Scenes/fight.tscn")
 
 # OPTION BUTTON
 func _on_options_button_pressed() -> void:
 	$Panel/VBoxOptions.visible = true
 	$Panel/VBoxMenu.visible = false
-	
+
+# Coupe la musique du menu quand éteint
 func _on_check_button_toggled(toggled_on: bool) -> void:
 	if toggled_on :
 		$MusicMenu.playing = false

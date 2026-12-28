@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://buqwbc64dcos5"]
 
-[ext_resource type="Script" uid="uid://d4jj87jhwncws" path="res://Scripts/intro_scene.gd" id="1_2oltb"]
+[ext_resource type="Script" uid="uid://du4yeyt36f7if" path="res://Scripts/gameover.gd" id="1_2oltb"]
 [ext_resource type="AudioStream" uid="uid://brq6qr05074hu" path="res://basic-ui/assets/Sounds/Game Over.ogg" id="3_2oltb"]
 [ext_resource type="Texture2D" uid="uid://dun8f1c181lou" path="res://assets/Sprites/nauris-amatnieks-plainscastlelandscape4x.jpg" id="3_vnjje"]
 
@@ -136,7 +136,6 @@ text = "Quit"
 oversampling_override = 1.0
 initial_position = 1
 size = Vector2i(400, 150)
-visible = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=720649922]
 stream = ExtResource("3_2oltb")
